@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Elysium — Luxury Car Rentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  @font-face{
+    font-family:"Bigtimes";
+    src:url("uploads/fonts/bigtimes/Bigtimes.otf") format("opentype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  @font-face{
+    font-family:"Blacksword";
+    src:url("uploads/fonts/blacksword/Blacksword.otf") format("opentype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  @font-face{
+    font-family:"Barett Street";
+    src:url("uploads/fonts/barett_street/Barett Street.ttf") format("truetype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  /* Homepage-specific */
+  .home-catch{position:relative}
+  .home-catch::before{
+    content:"";position:absolute;left:50%;top:-46px;transform:translateX(-50%);
+    width:1px;height:36px;background:var(--gold);
+  }
+  .home-catch::after{
+    content:"";position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);
+    width:1px;height:36px;background:var(--gold);
+  }
+
+  /* Perks — membership experience (ivory) */
+  .perks .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid rgba(138,106,54,.32);border-bottom:1px solid rgba(138,106,54,.32);
+    margin-bottom:64px;
+  }
+  .perks{background:#171717}
+  .perk{
+    padding:56px 36px;text-align:center;border-left:1px solid rgba(138,106,54,.32);
+    display:flex;flex-direction:column;align-items:center;gap:22px;
+    transition:background .35s ease;
+  }
+  .perk:first-child{border-left:0}
+  .perk:hover{background:rgba(138,106,54,.06)}
+  .perk svg.icon{width:48px;height:48px;color:#8a6a36;stroke-width:1.2}
+  .perk .title{font-family:var(--serif);font-size:20px;letter-spacing:.04em;line-height:1.2;color:var(--ivory);white-space:nowrap}
+  .perk .desc{font-size:12px;letter-spacing:.04em;color:rgba(242,239,233,.6);max-width:200px;line-height:1.75;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .perks .cta-row{display:flex;justify-content:center}
+
+  /* Fleet teaser */
+  .fleet-teaser{background:#111111;overflow:hidden;position:relative}
+  .teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .teaser{position:relative;cursor:pointer;display:block}
+  .teaser .poster-wrap{
+    position:relative;aspect-ratio:3/4.4;overflow:hidden;background:#111111;
+  }
+  .teaser .poster-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    transition:opacity .6s ease;
+  }
+  .teaser:hover .poster-wrap img{opacity:0}
+  .teaser .poster-wrap::after{
+    content:"";position:absolute;inset:0;z-index:2;
+    background:linear-gradient(180deg, rgba(17,17,17,0) 50%, rgba(17,17,17,.4) 100%);
+    pointer-events:none;
+  }
+  .teaser-cta{display:flex;justify-content:center;margin-top:72px}
+
+  /* App download section */
+  .app-download{
+    background:var(--ivory);
+    color:#1f1a15;
+    border-top:1px solid rgba(138,106,54,.22);
+    border-bottom:1px solid rgba(138,106,54,.22);
+  }
+  .app-download .container{
+    display:grid;grid-template-columns:1fr 1.05fr;gap:88px;align-items:center;
+  }
+  .app-download .eyebrow{color:#8a6a36}
+  .app-download h2{font-size:clamp(40px,4.5vw,68px);line-height:1.06}
+  .app-perks{display:grid;gap:14px;margin-top:32px}
+  .app-perk{
+    display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+    padding:14px 14px;border:1px solid rgba(138,106,54,.42);
+    background:#171717;
+    transition:all .38s ease;
+    position:relative;
+    clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  }
+  .app-perk.active{
+    background:#171717;
+    border-color:#cba66a;
+    box-shadow:0 10px 24px rgba(0,0,0,.3);
+  }
+  .app-perk .icon-wrap{
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(203,166,106,.35);color:var(--gold);
+  }
+  .app-perk.active .icon-wrap{border-color:var(--gold)}
+  .app-perk svg{width:20px;height:20px}
+  .app-perk .title{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#cba66a}
+  .app-perk .desc{
+    margin-top:4px;font-size:14px;color:#ffffff;line-height:1.6;
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .42s ease,opacity .32s ease;
+  }
+  .app-perk.active .desc{max-height:82px;opacity:1}
+  .store-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .store-badge{display:inline-flex;align-items:center;transition:transform .2s ease}
+  .store-badge:hover{transform:translateY(-2px)}
+  .store-badge img{height:48px;width:auto;display:block}
+  .app-visual{position:relative;display:flex;justify-content:flex-end;align-items:center}
+  .app-visual img{width:min(100%,760px);height:auto;display:block;object-fit:contain}
+
+  /* Closing reserve strip */
+  .reserve-strip{background:var(--charcoal);padding:160px 56px;text-align:center;position:relative}
+  .reserve-strip .display{font-size:clamp(48px,6vw,96px);margin-bottom:24px}
+  .reserve-strip .body{max-width:540px;margin:0 auto 48px}
+
+  /* Newsletter section */
+  .newsletter{
+    background:
+      linear-gradient(180deg, rgba(10,10,12,.16) 0%, rgba(10,10,12,.16) 100%),
+      url("images/newsletter-hero.png") center 72%/cover no-repeat;
+    padding:80px 56px;
+    position:relative;
+    min-height:560px;
+    display:flex;align-items:center;
+  }
+  .newsletter::before{
+    content:none;
+    pointer-events:none;
+  }
+  .newsletter::after{
+    content:none;
+    pointer-events:none;
+  }
+  .newsletter .container{
+    max-width:1480px;position:relative;z-index:1;width:100%;
+  }
+  .newsletter-wrap{
+    display:flex;align-items:center;justify-content:flex-end;width:100%;gap:60px;
+  }
+  .newsletter-form{
+    max-width:500px;
+    background:rgba(17,17,17,.85);
+    border:1px solid rgba(203,166,106,.18);
+    padding:28px 30px;
+  }
+  .newsletter-form input,
+  .newsletter-form input:focus{
+    background:#E8DFCB !important;
+    color:#111 !important;
+    border-color:rgba(0,0,0,.2) !important;
+  }
+  @media (max-width:1100px){
+    .newsletter{padding:90px 32px;min-height:500px;background-position:center 65%}
+    .newsletter-wrap{justify-content:center;text-align:center}
+  }
+  @media (max-width:640px){
+    .newsletter{padding:56px 14px;min-height:420px;background-position:center 62%}
+    .newsletter-wrap{min-height:280px;display:block;width:100%;padding:0 !important}
+    .newsletter-form{max-width:100%;padding:16px 14px}
+    .newsletter-form{width:100%;max-width:none;min-width:100% !important;display:block}
+    .newsletter-form h2{font-size:clamp(28px,9vw,40px) !important;line-height:1.12}
+    .newsletter-form p.body{max-width:none !important}
+    .newsletter-form h2,.newsletter-form p,.newsletter-form form{width:100%}
+    .newsletter-form .body{font-size:14px;line-height:1.6}
+    .newsletter-form form{display:grid !important;grid-template-columns:1fr;gap:10px}
+    .newsletter-form input{min-width:0 !important;width:100%}
+    .newsletter-form button{width:100%;justify-content:center;padding:14px 16px;letter-spacing:.24em}
+    .newsletter-form input{font-size:12px;padding:12px 16px}
+    .newsletter-form p:last-child{font-size:10px !important;letter-spacing:.18em !important;line-height:1.45}
+  }
+
+  @media (max-width:1100px){
+    .perks .grid{grid-template-columns:repeat(2,1fr)}
+    .teaser-grid{grid-template-columns:repeat(2,1fr)}
+    .perk:nth-child(3){border-left:0;border-top:1px solid var(--gold-line)}
+    .perk:nth-child(4){border-top:1px solid var(--gold-line)}
+    .app-download .container{grid-template-columns:1fr;gap:44px}
+    .app-visual{max-width:620px;margin:0 auto;justify-content:center}
+    .reserve-strip{padding:100px 32px}
+    .newsletter-wrap{padding:0}
+  }
+  @media (max-width:640px){
+    .perks .grid{grid-template-columns:1fr}
+    .teaser-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .perk{border-left:0 !important;border-top:1px solid var(--gold-line)}
+    .perk:first-child{border-top:0}
+    .app-download .container{gap:26px}
+    .app-visual{order:-1;max-width:360px;margin:0 auto 10px}
+    .app-download h2{font-size:clamp(28px,10vw,44px);line-height:1.14}
+    .app-perk{grid-template-columns:36px 1fr;gap:12px}
+    .app-perk .icon-wrap{width:36px;height:36px}
+    .app-perk .title{letter-spacing:.16em}
+    .app-perk .desc{font-size:12px;line-height:1.55;max-height:none;opacity:1}
+    .store-row{gap:10px;margin-top:24px}
+    .store-badge img{height:40px}
+    .reserve-strip{padding:72px 22px}
+  }
+</style>
+</head>
+<body>
+
+<div id="nav-host"></div>
+
+<!-- ════ HERO ════ -->
+<header class="hero" data-screen-label="Hero">
+  <div class="video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="uploads/about-us-hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="scrim"></div>
+
+  <div class="deco-frame" aria-hidden="true">
+    <span class="edge top"></span><span class="edge bottom"></span>
+    <span class="edge left"></span><span class="edge right"></span>
+    <svg class="corner tl"><use href="#deco-corner"/></svg>
+    <svg class="corner tr"><use href="#deco-corner"/></svg>
+    <svg class="corner bl"><use href="#deco-corner"/></svg>
+    <svg class="corner br"><use href="#deco-corner"/></svg>
+  </div>
+
+  <div class="hero-inner">
+    <h1 class="catchline">
+      Prestige In Motion
+    </h1>
+    <p class="sub">Luxury Club Hub</p>
+    <div class="hero-reserve-wrap">
+      <svg class="hero-orn left" aria-hidden="true" viewBox="0 0 36 8"><use href="#rule-orn"/></svg>
+      <a class="btn-solid hero-reserve" href="#reserve">Reserve</a>
+      <svg class="hero-orn right" aria-hidden="true" viewBox="0 0 36 8"><use href="#rule-orn"/></svg>
+    </div>
+    <svg class="hero-scroll-icon" aria-hidden="true" viewBox="0 0 24 48">
+      <path d="M12 24 Q14 32, 12 40" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+</header>
+
+<section class="logo-strip" aria-label="Luxury marques" data-screen-label="Luxury marques">
+  <div class="logo-marquee" aria-hidden="true">
+    <div class="logo-track">
+      <img src="images/logos/porsche.svg" alt="" />
+      <img src="images/logos/ferrari.svg" alt="" />
+      <img src="images/logos/lamborghini.svg" alt="" />
+      <img src="images/logos/mclaren.svg" alt="" />
+      <img src="images/logos/astonmartin.svg" alt="" />
+      <img src="images/logos/bentley.svg" alt="" />
+      <img src="images/logos/bugatti.svg" alt="" />
+      <img src="images/logos/audi.svg" alt="" />
+      <img src="images/logos/bmw.svg" alt="" />
+      <img src="images/logos/maserati.svg" alt="" />
+      <img src="images/logos/porsche.svg" alt="" />
+      <img src="images/logos/ferrari.svg" alt="" />
+      <img src="images/logos/lamborghini.svg" alt="" />
+      <img src="images/logos/mclaren.svg" alt="" />
+      <img src="images/logos/astonmartin.svg" alt="" />
+      <img src="images/logos/bentley.svg" alt="" />
+      <img src="images/logos/bugatti.svg" alt="" />
+      <img src="images/logos/audi.svg" alt="" />
+      <img src="images/logos/bmw.svg" alt="" />
+      <img src="images/logos/maserati.svg" alt="" />
+    </div>
+    <div class="logo-track" aria-hidden="true">
+      <img src="images/logos/porsche.svg" alt="" />
+      <img src="images/logos/ferrari.svg" alt="" />
+      <img src="images/logos/lamborghini.svg" alt="" />
+      <img src="images/logos/mclaren.svg" alt="" />
+      <img src="images/logos/astonmartin.svg" alt="" />
+      <img src="images/logos/bentley.svg" alt="" />
+      <img src="images/logos/bugatti.svg" alt="" />
+      <img src="images/logos/audi.svg" alt="" />
+      <img src="images/logos/bmw.svg" alt="" />
+      <img src="images/logos/maserati.svg" alt="" />
+      <img src="images/logos/porsche.svg" alt="" />
+      <img src="images/logos/ferrari.svg" alt="" />
+      <img src="images/logos/lamborghini.svg" alt="" />
+      <img src="images/logos/mclaren.svg" alt="" />
+      <img src="images/logos/astonmartin.svg" alt="" />
+      <img src="images/logos/bentley.svg" alt="" />
+      <img src="images/logos/bugatti.svg" alt="" />
+      <img src="images/logos/audi.svg" alt="" />
+      <img src="images/logos/bmw.svg" alt="" />
+      <img src="images/logos/maserati.svg" alt="" />
+    </div>
+  </div>
+</section>
+
+<!-- ════ PERKS / MEMBERSHIP EXPERIENCE ════ -->
+<section class="perks" data-screen-label="Perks">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">The Elysium Standard</span>
+      <h2 class="display">Some cars are rented. Others are experienced.</h2>
+      <svg style="width:48px;height:8px;color:var(--gold);margin-top:8px"><use href="#rule-orn"/></svg>
+    </div>
+
+    <div class="grid">
+      <div class="perk">
+        <svg class="icon"><use href="#icon-key"/></svg>
+        <div class="title">Hand Delivery</div>
+        <p class="desc">Your motorcar is brought to you — kerbside, courtyard, or hotel forecourt.</p>
+      </div>
+      <div class="perk">
+        <svg class="icon"><use href="#icon-fleet"/></svg>
+        <div class="title">Curated Fleet</div>
+        <p class="desc">A fastidiously kept roster of the world's most desired marques.</p>
+      </div>
+      <div class="perk">
+        <svg class="icon"><use href="#icon-concierge"/></svg>
+        <div class="title">Concierge at Hand</div>
+        <p class="desc">Reservations, ateliers, drivers' clubs — quietly arranged at any hour.</p>
+      </div>
+      <div class="perk">
+        <svg class="icon"><use href="#icon-route"/></svg>
+        <div class="title">Composed Routes</div>
+        <p class="desc">Private itineraries plotted by our drivers — from Mayfair to the Riviera.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-solid" href="membership.html">Discover Membership
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FLEET TEASER (4 from brand sheet) ════ -->
+<section class="fleet-teaser" data-screen-label="Fleet teaser">
+  <div class="deco-frame deco-frame--section" aria-hidden="true">
+    <svg class="corner tl"><use href="#deco-corner"/></svg>
+    <svg class="corner tr"><use href="#deco-corner"/></svg>
+    <svg class="corner bl"><use href="#deco-corner"/></svg>
+    <svg class="corner br"><use href="#deco-corner"/></svg>
+  </div>
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">The Collection</span>
+      <h2 class="display">Our Luxury Car Fleet.</h2>
+    </div>
+
+    <div class="teaser-grid">
+      <!-- data-vid: replace each YouTube ID with a short ambient clip for that car -->
+      <a class="teaser" href="fleet.html#porsche">
+        <div class="poster-wrap">
+          <img src="images/fleet-porsche.png" alt="Porsche 911 Turbo S" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+      <a class="teaser" href="fleet.html#mclaren">
+        <div class="poster-wrap">
+          <img src="images/fleet-mclaren.png" alt="McLaren 720S" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+      <a class="teaser" href="fleet.html#aston">
+        <div class="poster-wrap">
+          <img src="images/fleet-aston.png" alt="Aston Martin DB12" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+      <a class="teaser" href="fleet.html#rolls">
+        <div class="poster-wrap">
+          <img src="images/fleet-rolls.png" alt="Rolls-Royce Cullinan" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+      <a class="teaser" href="fleet.html#ferrari">
+        <div class="poster-wrap">
+          <img src="images/fleet-mclaren.png" alt="Ferrari F8 Tributo" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+      <a class="teaser" href="fleet.html#lamborghini">
+        <div class="poster-wrap">
+          <img src="images/fleet-porsche.png" alt="Lamborghini Revuelto" loading="lazy"/>
+          <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="teaser-cta">
+      <a class="btn-deco" href="fleet.html">Discover the fleet
+        <svg width="20" height="8" viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ APP DOWNLOAD ════ -->
+<section class="app-download" data-screen-label="App download">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Download The Elysium App</span>
+      <h2 class="display" style="margin-top:18px">The elite experience,<br/>in your hands.</h2>
+      <div class="app-perks">
+        <div class="app-perk">
+          <div class="icon-wrap"><svg><use href="#icon-fleet"/></svg></div>
+          <div>
+            <div class="title">Curate Your Drive</div>
+            <p class="desc">Explore an exclusive collection of the world's finest vehicles.</p>
+          </div>
+        </div>
+        <div class="app-perk">
+          <div class="icon-wrap"><svg><use href="#icon-route"/></svg></div>
+          <div>
+            <div class="title">Book Seamlessly</div>
+            <p class="desc">Flexible booking options tailored to your schedule.</p>
+          </div>
+        </div>
+        <div class="app-perk">
+          <div class="icon-wrap"><svg><use href="#icon-key"/></svg></div>
+          <div>
+            <div class="title">Delivered To You</div>
+            <p class="desc">White-glove delivery service right to your doorstep.</p>
+          </div>
+        </div>
+        <div class="app-perk">
+          <div class="icon-wrap"><svg><use href="#icon-concierge"/></svg></div>
+          <div>
+            <div class="title">Exclusive & Secure</div>
+            <p class="desc">Premium concierge support with complete privacy and peace of mind.</p>
+          </div>
+        </div>
+      </div>
+      <div class="store-row">
+        <a class="store-badge" href="#" aria-label="Download on the App Store">
+          <img src="images/badge-appstore.svg" alt="Download on the App Store" />
+        </a>
+        <a class="store-badge" href="#" aria-label="Get it on Google Play">
+          <img src="images/badge-googleplay.svg" alt="Get it on Google Play" />
+        </a>
+      </div>
+    </div>
+    <div class="app-visual">
+      <img src="images/app.png" alt="Elysium app preview in hand" />
+    </div>
+  </div>
+</section>
+
+<!-- ════ NEWSLETTER ════ -->
+<section class="newsletter" id="reserve" data-screen-label="Newsletter">
+  <div class="container">
+    <div class="newsletter-wrap">
+      <div class="newsletter-form">
+        <span class="eyebrow">Stay in Touch</span>
+        <h2 class="display" style="margin-top:18px;font-size:clamp(36px,4vw,56px)">Curated&nbsp;quietly.</h2>
+        <p class="body" style="margin-top:20px;max-width:420px">Receive invitations to new arrivals, private events, and the journeys only Elysium members know about.</p>
+        <form style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+          <input type="email" placeholder="your@email.com" required style="flex:1;min-width:240px;padding:14px 20px;background:#E8DFCB;border:1px solid rgba(0,0,0,.2);color:#111;font-family:var(--sans);font-size:13px;letter-spacing:.04em;transition:border-color .25s" />
+          <button type="submit" class="btn-solid">Subscribe
+            <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+          </button>
+        </form>
+        <p class="body" style="margin-top:14px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,239,233,.45)">We respect your privacy. Unsubscribe at any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+  mountPartials('home');
+
+  // Fleet teaser: play local video on hover
+  document.querySelectorAll('.teaser').forEach(card => {
+    const overlay = card.querySelector('.vid-overlay');
+    const video = card.querySelector('.vid-overlay video');
+    if (!overlay || !video) return;
+    video.src = 'uploads/video-1.mp4';
+    card.addEventListener('mouseenter', () => {
+      overlay.classList.add('active');
+      video.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      overlay.classList.remove('active');
+      video.pause();
+      video.currentTime = 0;
+    });
+  });
+
+  // App perks: rotate active block on a timer
+  const appPerks = Array.from(document.querySelectorAll('.app-perk'));
+  if (appPerks.length) {
+    let activeIndex = 0;
+    const setActive = (idx) => {
+      appPerks.forEach((el, i) => el.classList.toggle('active', i === idx));
+    };
+    setActive(activeIndex);
+    setInterval(() => {
+      activeIndex = (activeIndex + 1) % appPerks.length;
+      setActive(activeIndex);
+    }, 2100);
+  }
+</script>
+</body>
+</html>
+

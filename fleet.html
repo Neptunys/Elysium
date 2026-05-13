@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fleet — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Hero strip */
+  .fleet-hero{
+    height:46vh;min-height:360px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:0 56px;
+    background:
+      linear-gradient(180deg, rgba(17,17,17,.72) 0%, rgba(17,17,17,.48) 42%, rgba(17,17,17,.82) 100%),
+      radial-gradient(ellipse at 50% 70%, rgba(203,166,106,.12), transparent 60%),
+      url("images/fleet-hero-castle.png") center/cover no-repeat;
+  }
+  .fleet-hero::before{
+    display:none;
+  }
+  .fleet-hero .deco-frame{inset:24px}
+  .fleet-hero .inner{position:relative;z-index:2;max-width:900px}
+  .fleet-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,124px);letter-spacing:.04em;line-height:1;color:var(--ivory)}
+  .fleet-hero h1 em{font-style:italic;color:var(--gold)}
+  .fleet-hero .sub{margin-top:24px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--sand)}
+  .fleet-hero .body{margin-top:32px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* Filter rail */
+  .filter-rail{
+    border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint);
+    padding:24px 56px;background:var(--graphite-2);
+    display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+    position:sticky;top:0;z-index:50;
+  }
+  .filter-rail button{
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(242,239,233,.6);padding:6px 2px;transition:color .25s;
+    border-bottom:1px solid transparent;
+  }
+  .filter-rail button.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .filter-rail button:hover{color:var(--gold)}
+
+  /* Fleet grid */
+  .fleet-section{background:var(--charcoal);padding:120px 56px 160px}
+  .fleet-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:36px;
+    max-width:1480px;margin:0 auto;
+  }
+  .fleet-card{position:relative;cursor:pointer;outline:none}
+  .fleet-card:focus-visible .poster-wrap{box-shadow:0 0 0 1px var(--gold)}
+  .fleet-card .poster-wrap{
+    position:relative;aspect-ratio:3/4.4;overflow:hidden;background:#171717;
+  }
+  .fleet-card .poster-wrap img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform 6s ease;transform:scale(1.02);
+  }
+  /* "hover plays video" — Ken-Burns + sheen as a stand-in for motion */
+  .fleet-card:hover .poster-wrap img{transform:scale(1.12) translate(-1%, -1%)}
+  .fleet-card .poster-wrap::after{
+    content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;
+    background:linear-gradient(120deg, transparent 30%, rgba(203,166,106,.18) 50%, transparent 70%);
+    transform:skewX(-12deg);transition:left 1.6s ease;pointer-events:none;
+  }
+  .fleet-card:hover .poster-wrap::after{left:120%}
+  .fleet-card .poster-wrap::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(17,17,17,0) 50%, rgba(17,17,17,.55) 100%);
+    pointer-events:none;z-index:1;
+  }
+
+  /* For the 8 CSS-rendered cards (no real photo) */
+  .fleet-card .css-poster{
+    position:absolute;inset:0;background:linear-gradient(180deg,#1d1f23 0%, #171717 100%);
+    overflow:hidden;
+  }
+  .fleet-card .css-poster::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(110deg, rgba(203,166,106,.05) 0 1px, transparent 1px 14px);
+  }
+  .fleet-card .css-poster .swatch{
+    position:absolute;width:78%;height:42%;bottom:18%;left:11%;
+    border-radius:50%;filter:blur(38px);opacity:.55;
+    transition:transform 1.4s ease;
+  }
+  .fleet-card:hover .css-poster .swatch{transform:scale(1.15) translateY(-4%)}
+  .fleet-card .css-poster .silhouette{
+    position:absolute;bottom:0;left:0;right:0;height:60%;
+    background:radial-gradient(ellipse at 50% 100%, rgba(17,17,17,.75) 0%, transparent 60%);
+  }
+  .fleet-card .css-poster .marque{
+    position:absolute;top:36px;left:0;right:0;text-align:center;
+    font-size:10px;letter-spacing:.4em;color:rgba(242,239,233,.78);text-transform:uppercase;
+  }
+  .fleet-card .css-poster .model{
+    position:absolute;top:58px;left:0;right:0;text-align:center;
+    font-family:var(--serif);font-size:30px;letter-spacing:.08em;color:var(--ivory);line-height:1.1;
+  }
+  .fleet-card .css-poster .divider{
+    position:absolute;top:104px;left:50%;transform:translateX(-50%);
+    width:30px;height:1px;background:var(--gold);
+  }
+  .fleet-card .css-poster .crest{
+    position:absolute;bottom:54px;left:50%;transform:translateX(-50%);
+    width:34px;height:34px;color:var(--gold);
+  }
+  .fleet-card .css-poster.bentley   .swatch{background:#1a2238}
+  .fleet-card .css-poster.ferrari   .swatch{background:#8a1a1a}
+  .fleet-card .css-poster.lambo     .swatch{background:#f4d35e}
+  .fleet-card .css-poster.amg       .swatch{background:#171717;opacity:.85}
+  .fleet-card .css-poster.vantage   .swatch{background:#6a1d2b}
+  .fleet-card .css-poster.range     .swatch{background:#2b3a36}
+  .fleet-card .css-poster.maybach   .swatch{background:#1c1f24;opacity:.85}
+  .fleet-card .css-poster.f296      .swatch{background:#d4b65a}
+
+  /* Hover deco overlay — a play affordance */
+  .fleet-card .play-badge{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:88px;height:88px;border:1px solid var(--gold);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:2;
+    background:rgba(17,17,17,.4);backdrop-filter:blur(4px);
+  }
+  .fleet-card .play-badge::before{
+    content:"";width:0;height:0;border-style:solid;
+    border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--gold);
+    margin-left:4px;
+  }
+  .fleet-card:hover .play-badge{opacity:1}
+
+  .fleet-card .vid-overlay{
+    position:absolute;inset:0;z-index:10;
+    opacity:0;pointer-events:none;
+    transition:opacity .4s ease;
+    overflow:hidden;
+    background:#171717;
+  }
+  .fleet-card .vid-overlay.active{opacity:1}
+  .fleet-card .vid-overlay video{
+    width:100%;height:100%;object-fit:cover;display:block;background:#171717;
+  }
+
+  .fleet-card .meta{
+    margin-top:18px;text-align:center;
+  }
+  .fleet-card .meta .marque{
+    font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(242,239,233,.55);
+  }
+  .fleet-card .meta .model{
+    font-family:var(--serif);font-size:26px;letter-spacing:.06em;margin-top:8px;color:var(--ivory);
+  }
+  .fleet-card .meta .stats{
+    margin-top:14px;display:flex;justify-content:center;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,239,233,.7);
+  }
+  .fleet-card .meta .stats .dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+
+  /* Closing */
+  .fleet-close{padding:120px 56px;text-align:center;background:var(--graphite)}
+  .fleet-close .display{font-size:clamp(40px,5vw,72px)}
+  .fleet-close .body{max-width:520px;margin:24px auto 40px}
+
+  @media (max-width:1100px){
+    .fleet-grid{grid-template-columns:repeat(2,1fr)}
+    .filter-rail{gap:24px;padding:18px 24px}
+  }
+  @media (max-width:640px){
+    .fleet-grid{grid-template-columns:1fr;gap:28px}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<header class="fleet-hero" data-screen-label="Fleet hero">
+  <div class="deco-frame" aria-hidden="true">
+    <span class="edge top"></span><span class="edge bottom"></span>
+    <span class="edge left"></span><span class="edge right"></span>
+    <svg class="corner tl"><use href="#deco-corner"/></svg>
+    <svg class="corner tr"><use href="#deco-corner"/></svg>
+    <svg class="corner bl"><use href="#deco-corner"/></svg>
+    <svg class="corner br"><use href="#deco-corner"/></svg>
+  </div>
+  <div class="inner">
+    <span class="eyebrow" style="display:block;margin-bottom:20px">The Collection</span>
+    <h1>The <em>Fleet.</em></h1>
+    <p class="sub">Twelve Motorcars · Curated Quietly</p>
+  </div>
+</header>
+
+<div class="filter-rail" id="filters">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="grand-tourer">Grand Tourer</button>
+  <button data-filter="supercar">Supercar</button>
+  <button data-filter="saloon">Saloon</button>
+  <button data-filter="suv">SUV</button>
+</div>
+
+<section class="fleet-section" data-screen-label="Fleet grid">
+  <div class="fleet-grid" id="fleet-grid">
+
+    <!-- Four with brand-sheet posters -->
+    <a class="fleet-card" id="porsche" data-cat="supercar" href="#">
+      <div class="poster-wrap">
+        <img src="images/fleet-porsche.png" alt="Porsche 911 Turbo S" />
+        <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Porsche</div>
+        <div class="model">911 Turbo S</div>
+        <div class="stats"><span>650 HP</span><span class="dot"></span><span>3.7s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" id="mclaren" data-cat="supercar" href="#">
+      <div class="poster-wrap">
+        <img src="images/fleet-mclaren.png" alt="McLaren 720S" />
+        <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">McLaren</div>
+        <div class="model">720S</div>
+        <div class="stats"><span>710 HP</span><span class="dot"></span><span>2.9s</span><span class="dot"></span><span>RWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" id="aston" data-cat="grand-tourer" href="#">
+      <div class="poster-wrap">
+        <img src="images/fleet-aston.png" alt="Aston Martin DB12" />
+        <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Aston Martin</div>
+        <div class="model">DB12</div>
+        <div class="stats"><span>680 HP</span><span class="dot"></span><span>3.6s</span><span class="dot"></span><span>RWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" id="rolls" data-cat="suv" href="#">
+      <div class="poster-wrap">
+        <img src="images/fleet-rolls.png" alt="Rolls-Royce Cullinan" />
+        <div class="vid-overlay" aria-hidden="true"><video muted playsinline></video></div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Rolls-Royce</div>
+        <div class="model">Cullinan</div>
+        <div class="stats"><span>563 HP</span><span class="dot"></span><span>5.1s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <!-- Eight stylised cards -->
+    <a class="fleet-card" data-cat="grand-tourer" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster bentley">
+          <div class="marque">Bentley</div>
+          <div class="model">Continental GT</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Bentley</div><div class="model">Continental GT</div>
+        <div class="stats"><span>626 HP</span><span class="dot"></span><span>3.5s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="grand-tourer" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster ferrari">
+          <div class="marque">Ferrari</div>
+          <div class="model">Roma</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Ferrari</div><div class="model">Roma</div>
+        <div class="stats"><span>612 HP</span><span class="dot"></span><span>3.4s</span><span class="dot"></span><span>RWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="supercar" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster lambo">
+          <div class="marque">Lamborghini</div>
+          <div class="model">Huracán Evo</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Lamborghini</div><div class="model">Huracán Evo</div>
+        <div class="stats"><span>631 HP</span><span class="dot"></span><span>3.2s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="grand-tourer" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster amg">
+          <div class="marque">Mercedes-AMG</div>
+          <div class="model">SL 63</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Mercedes-AMG</div><div class="model">SL 63</div>
+        <div class="stats"><span>577 HP</span><span class="dot"></span><span>3.5s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="grand-tourer" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster vantage">
+          <div class="marque">Aston Martin</div>
+          <div class="model">Vantage</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Aston Martin</div><div class="model">Vantage</div>
+        <div class="stats"><span>656 HP</span><span class="dot"></span><span>3.4s</span><span class="dot"></span><span>RWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="suv" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster range">
+          <div class="marque">Range Rover</div>
+          <div class="model">SV Autobiography</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Range Rover</div><div class="model">SV Autobiography</div>
+        <div class="stats"><span>523 HP</span><span class="dot"></span><span>4.5s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="saloon" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster maybach">
+          <div class="marque">Mercedes-Maybach</div>
+          <div class="model">S 680</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Mercedes-Maybach</div><div class="model">S 680</div>
+        <div class="stats"><span>621 HP</span><span class="dot"></span><span>4.4s</span><span class="dot"></span><span>AWD</span></div>
+      </div>
+    </a>
+
+    <a class="fleet-card" data-cat="supercar" href="#">
+      <div class="poster-wrap">
+        <div class="css-poster f296">
+          <div class="marque">Ferrari</div>
+          <div class="model">296 GTB</div>
+          <div class="divider"></div>
+          <div class="swatch"></div><div class="silhouette"></div>
+          <svg class="crest"><use href="#crest"/></svg>
+        </div>
+        <div class="play-badge"></div>
+      </div>
+      <div class="meta">
+        <div class="marque">Ferrari</div><div class="model">296 GTB</div>
+        <div class="stats"><span>819 HP</span><span class="dot"></span><span>2.9s</span><span class="dot"></span><span>RWD</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="fleet-close" data-screen-label="Fleet close">
+  <span class="eyebrow">Not seeing your motorcar?</span>
+  <h2 class="display" style="margin-top:18px">Bespoke arrangements,<br/>by request.</h2>
+  <p class="body">Members may request a particular marque for a particular occasion. We will see what can be quietly arranged.</p>
+  <a class="btn-solid" href="membership.html">Become a Member
+    <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+  </a>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+  mountPartials('fleet');
+  // Filter rail
+  const filters = document.getElementById('filters');
+  const cards = document.querySelectorAll('.fleet-card');
+  filters.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    filters.querySelectorAll('button').forEach(x => x.classList.toggle('active', x===b));
+    const f = b.dataset.filter;
+    cards.forEach(c => {
+      const show = f==='all' || c.dataset.cat===f;
+      c.style.display = show ? '' : 'none';
+    });
+  });
+
+  // Fleet cards: play local video on hover
+  document.querySelectorAll('.fleet-card').forEach(card => {
+    const overlay = card.querySelector('.vid-overlay');
+    const video = card.querySelector('.vid-overlay video');
+    if (!overlay || !video) return;
+    video.src = 'uploads/video-1.mp4';
+    card.addEventListener('mouseenter', () => {
+      overlay.classList.add('active');
+      video.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      overlay.classList.remove('active');
+      video.pause();
+      video.currentTime = 0;
+    });
+  });
+</script>
+</body>
+</html>

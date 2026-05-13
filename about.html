@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The House — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .about-hero{
+    height:46vh;min-height:400px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:0 56px;
+  }
+  .about-hero img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  }
+  .about-hero .scrim{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.4) 50%, rgba(17,17,17,.95) 100%);
+  }
+  .about-hero .inner{position:relative;z-index:2}
+  .about-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(56px,8vw,140px);letter-spacing:.04em;line-height:1}
+  .about-hero h1 em{font-style:italic;color:var(--gold)}
+  .about-hero .sub{margin-top:22px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--sand)}
+
+  /* Manifesto on ivory */
+  .manifesto.section-ivory .container{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:96px;align-items:center;position:relative;z-index:1;
+  }
+  .manifesto h2{font-size:clamp(44px,5vw,76px)}
+  .manifesto .lead{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(28px,3vw,40px);line-height:1.35;color:#2a2520;
+  }
+
+  /* Origin story panel */
+  .origin{background:var(--charcoal);padding-top:140px;padding-bottom:140px}
+  .origin .container{display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center}
+  .origin h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.6vw,54px);letter-spacing:.02em;line-height:1.1;margin-bottom:28px}
+  .origin .body{max-width:520px}
+  .origin .body + .body{margin-top:18px}
+  .origin .visual{aspect-ratio:4/5;position:relative;background:#15171b}
+  .origin .visual img{width:100%;height:100%;object-fit:cover}
+  .origin .visual .deco-edge{position:absolute;inset:14px;pointer-events:none;color:var(--gold)}
+  .origin .visual .deco-edge .e{position:absolute;background:var(--gold);opacity:.9}
+  .origin .visual .deco-edge .e.t,.origin .visual .deco-edge .e.b{height:1px;left:40px;right:40px}
+  .origin .visual .deco-edge .e.t{top:0}.origin .visual .deco-edge .e.b{bottom:0}
+  .origin .visual .deco-edge .e.l,.origin .visual .deco-edge .e.r{width:1px;top:40px;bottom:40px}
+  .origin .visual .deco-edge .e.l{left:0}.origin .visual .deco-edge .e.r{right:0}
+  .origin .visual .deco-edge .c{position:absolute;width:40px;height:40px}
+  .origin .visual .deco-edge .c.tl{top:0;left:0}
+  .origin .visual .deco-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .origin .visual .deco-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .origin .visual .deco-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+
+  /* Standards strip */
+  .standards{background:var(--graphite);border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint);padding:120px 56px}
+  .standards .head{margin-bottom:64px}
+  .standards .list{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:1100px;margin:0 auto;
+    border-top:1px solid var(--gold-line);
+  }
+  .standard{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:30px 8px;border-bottom:1px solid var(--gold-line);
+  }
+  .standard:nth-child(odd){border-right:1px solid var(--gold-line);padding-right:32px}
+  .standard:nth-child(even){padding-left:32px}
+  .standard .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px;margin-right:24px}
+  .standard .name{flex:1;font-family:var(--serif);font-size:24px;letter-spacing:.04em}
+  .standard .meta{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+
+  /* Locations */
+  .locations{background:var(--charcoal);padding:140px 56px}
+  .loc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
+  .loc{
+    text-align:center;padding:36px 24px;
+    border:1px solid var(--gold-faint);
+    position:relative;
+  }
+  .loc::before, .loc::after{
+    content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);
+  }
+  .loc::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .loc::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .loc .city{font-family:var(--serif);font-size:28px;letter-spacing:.06em;margin-bottom:10px}
+  .loc .district{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .loc .desc{margin-top:18px;font-size:13px;color:rgba(242,239,233,.65);line-height:1.7}
+
+  @media (max-width:1100px){
+    .manifesto.section-ivory .container,
+    .origin .container{grid-template-columns:1fr;gap:60px}
+    .standards .list{grid-template-columns:1fr}
+    .standard:nth-child(odd){border-right:0;padding-right:8px}
+    .standard:nth-child(even){padding-left:8px}
+    .loc-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .loc-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<header class="about-hero" data-screen-label="About hero">
+  <img src="images/brand-hero.png" alt="" />
+  <div class="scrim"></div>
+  <div class="deco-frame" aria-hidden="true">
+    <span class="edge top"></span><span class="edge bottom"></span>
+    <span class="edge left"></span><span class="edge right"></span>
+    <svg class="corner tl"><use href="#deco-corner"/></svg>
+    <svg class="corner tr"><use href="#deco-corner"/></svg>
+    <svg class="corner bl"><use href="#deco-corner"/></svg>
+    <svg class="corner br"><use href="#deco-corner"/></svg>
+  </div>
+  <div class="inner">
+    <span class="eyebrow" style="display:block;margin-bottom:18px">The House · Est. MMXXIII</span>
+    <h1>The <em>House.</em></h1>
+    <p class="sub">By appointment · In confidence</p>
+  </div>
+</header>
+
+<!-- Manifesto — ivory -->
+<section class="manifesto section-ivory" data-screen-label="Manifesto">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Our Manifesto</span>
+      <h2 class="display" style="margin-top:18px">Arrival, considered<br/>a discipline.</h2>
+      <div class="rule-short" style="margin-top:32px"></div>
+    </div>
+    <div>
+      <p class="lead">"Elysium is not a fleet for hire. It is a small private house, kept quietly, for those who treat the drive as part of the destination."</p>
+      <p class="body" style="margin-top:28px;font-style:italic;color:#8a6a36">— A. Marleigh-Vaux, founder</p>
+    </div>
+  </div>
+</section>
+
+<!-- Origin -->
+<section class="origin" data-screen-label="Origin">
+  <div class="container">
+    <div class="visual">
+      <img src="images/stationery.png" alt="Elysium stationery" />
+      <div class="deco-edge" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">The Origin</span>
+      <h3 style="margin-top:18px">A stable<br/>kept on Mount Street.</h3>
+      <p class="body">Elysium began with three motorcars, a corner garage in Mayfair, and an answering service. The principle, then as now: keep the collection small, the people quieter, and the work unmistakable.</p>
+      <p class="body">Today the house operates from four cities — London, Paris, Monaco and Como — by appointment only. Every reservation is taken by hand. Every key is delivered by name.</p>
+      <div style="margin-top:36px">
+        <a class="btn-deco" href="membership.html">Become a member
+          <svg width="20" height="8" viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Standards -->
+<section class="standards" data-screen-label="Standards">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">The Standards</span>
+      <h2 class="display">A house, by&nbsp;our own&nbsp;hand.</h2>
+      <svg style="width:48px;height:8px;color:var(--gold);margin-top:8px"><use href="#rule-orn"/></svg>
+    </div>
+    <div class="list">
+      <div class="standard"><span class="num">I.</span><span class="name">Delivered by name, kerbside.</span><span class="meta">Always</span></div>
+      <div class="standard"><span class="num">II.</span><span class="name">Full tank. Single owner.</span><span class="meta">Always</span></div>
+      <div class="standard"><span class="num">III.</span><span class="name">No counter. No queue.</span><span class="meta">Always</span></div>
+      <div class="standard"><span class="num">IV.</span><span class="name">Routes plotted by a driver.</span><span class="meta">By request</span></div>
+      <div class="standard"><span class="num">V.</span><span class="name">Concierge line, 24 hours.</span><span class="meta">Always</span></div>
+      <div class="standard"><span class="num">VI.</span><span class="name">Discretion, written into contract.</span><span class="meta">Always</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Locations -->
+<section class="locations" data-screen-label="Locations">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">The Houses</span>
+      <h2 class="display">Four cities. One standard.</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc">
+        <div class="city">London</div>
+        <div class="district">Mount Street · Mayfair</div>
+        <p class="desc">The founding house. Walking distance from the Connaught and the Audley.</p>
+      </div>
+      <div class="loc">
+        <div class="city">Paris</div>
+        <div class="district">Rue de Rivoli · VIII<sup>e</sup></div>
+        <p class="desc">Delivered to your hotel or directly to the courtyard, at any hour.</p>
+      </div>
+      <div class="loc">
+        <div class="city">Monaco</div>
+        <div class="district">Boulevard Albert I<sup>er</sup></div>
+        <p class="desc">The Riviera house. Cross-border delivery to Antibes and Saint-Tropez.</p>
+      </div>
+      <div class="loc">
+        <div class="city">Como</div>
+        <div class="district">Bellagio · Lakeside</div>
+        <p class="desc">A garage of grand tourers, kept for the long road to Saint-Moritz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>mountPartials('about');</script>
+</body>
+</html>
