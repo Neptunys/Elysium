@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Scottish Highlands Expedition — Elysium Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  /* ───────── HERO ───────── */
+  .e-hero{
+    height:100vh;min-height:760px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#0a0a0a;
+  }
+  .e-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55}
+  .e-hero .scrim{
+    position:absolute;inset:0;z-index:1;
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.1), rgba(0,0,0,.7) 70%),
+      linear-gradient(180deg, rgba(23,23,23,.45) 0%, rgba(23,23,23,.4) 50%, rgba(23,23,23,.95) 100%);
+  }
+  .e-hero::after{
+    content:"";position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);
+    width:1400px;height:1400px;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(203,166,106,.06) 0deg 1.5deg, transparent 1.5deg 8deg);
+    border-radius:50%;opacity:.55;pointer-events:none;z-index:1;
+    mask-image:radial-gradient(circle, #000 30%, transparent 70%);
+  }
+  .e-hero .inner{position:relative;z-index:3;max-width:1100px;padding:140px 56px 80px}
+  .e-hero .badge{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--gold);padding:9px 20px;border:1px solid rgba(203,166,106,.5);
+    background:rgba(0,0,0,.45);backdrop-filter:blur(8px);
+  }
+  .e-hero .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .e-hero .ornament{margin:36px auto 0;display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold)}
+  .e-hero .ornament svg{width:48px;height:8px}
+  .e-hero .ornament span{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.06em}
+  .e-hero h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(56px,7.6vw,140px);letter-spacing:.04em;line-height:.98;
+    color:var(--ivory);margin-top:18px;
+  }
+  .e-hero h1 em{font-style:italic;color:var(--gold)}
+  .e-hero .roman-divider{
+    margin:30px auto 0;font-family:var(--serif);font-style:italic;color:var(--gold);
+    font-size:18px;letter-spacing:.4em;
+  }
+  .e-hero .meta{
+    margin-top:40px;display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap;
+    font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--sand);
+  }
+  .e-hero .meta .sep{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .e-hero .cta{margin-top:52px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+
+  /* ───────── DECO BREAK ───────── */
+  .deco-break{
+    display:flex;align-items:center;justify-content:center;gap:24px;
+    padding:80px 56px 0;color:var(--gold);
+  }
+  .deco-break .line{flex:0 1 240px;height:1px;background:linear-gradient(90deg, transparent, var(--gold), transparent);opacity:.7}
+  .deco-break .orn{width:44px;height:44px;color:var(--gold)}
+  .deco-break .mark{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:.08em;color:var(--gold)}
+
+  /* ───────── STATS STRIP ───────── */
+  .stats-strip{padding:60px 56px;background:#171717;border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint)}
+  .stats-row{display:grid;grid-template-columns:repeat(5,1fr);max-width:1280px;margin:0 auto;gap:0}
+  .stats-cell{text-align:center;padding:0 16px;border-left:1px solid var(--gold-line)}
+  .stats-cell:first-child{border-left:0}
+  .stats-cell .n{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,56px);color:var(--ivory);line-height:1;letter-spacing:.02em}
+  .stats-cell .n .u{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-left:6px;vertical-align:top;font-weight:400}
+  .stats-cell .l{margin-top:12px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.55)}
+
+  /* ───────── OVERVIEW (ivory) ───────── */
+  .overview.section-ivory{padding:140px 56px}
+  .overview .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:96px;align-items:center;position:relative;z-index:1}
+  .overview h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,4.6vw,68px);line-height:1.05;color:#1c1812;letter-spacing:.02em}
+  .overview h2 em{font-style:italic;color:#8a6a36}
+  .overview .body{color:rgba(34,28,20,.78);font-size:16px;line-height:1.9}
+  .overview .body + .body{margin-top:18px}
+  .overview .pillars{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(138,106,54,.4)}
+  .overview .pillar{padding:24px 8px;border-bottom:1px solid rgba(138,106,54,.4);display:flex;gap:16px;align-items:flex-start}
+  .overview .pillar:nth-child(odd){border-right:1px solid rgba(138,106,54,.4);padding-right:20px}
+  .overview .pillar:nth-child(even){padding-left:20px}
+  .overview .pillar .num{font-family:var(--serif);font-style:italic;color:#8a6a36;font-size:14px;letter-spacing:.08em;flex:0 0 28px;padding-top:4px}
+  .overview .pillar .t{font-family:var(--serif);font-size:18px;letter-spacing:.02em;color:#1c1812;line-height:1.3}
+  .overview .pillar .d{margin-top:6px;font-size:13px;line-height:1.6;color:rgba(34,28,20,.65)}
+
+  /* ───────── ITINERARY ───────── */
+  .itinerary{padding:140px 56px;background:#171717}
+  .itin-head{text-align:center;max-width:760px;margin:0 auto 80px}
+  .itin-head .eyebrow{display:block;margin-bottom:18px}
+  .itin-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,5.4vw,88px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .itin-head h2 em{font-style:italic;color:var(--gold)}
+  .itin-head .lede{margin-top:26px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
+
+  .day{max-width:1440px;margin:0 auto 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .day:nth-child(even) .day-media{order:2}
+  .day:nth-child(even) .day-body{order:1}
+
+  .day-media{position:relative;aspect-ratio:5/4;background:#0e0e0e;overflow:hidden;border:1px solid var(--gold-faint)}
+  .day-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s}
+  .day-media:hover img{transform:scale(1.04)}
+  .day-media .frame{position:absolute;inset:14px;pointer-events:none;color:var(--gold);z-index:2}
+  .day-media .frame .e{position:absolute;background:var(--gold);opacity:.7}
+  .day-media .frame .e.t,.day-media .frame .e.b{height:1px;left:36px;right:36px}
+  .day-media .frame .e.t{top:0}.day-media .frame .e.b{bottom:0}
+  .day-media .frame .e.l,.day-media .frame .e.r{width:1px;top:36px;bottom:36px}
+  .day-media .frame .e.l{left:0}.day-media .frame .e.r{right:0}
+  .day-media .frame .c{position:absolute;width:36px;height:36px}
+  .day-media .frame .c.tl{top:0;left:0}
+  .day-media .frame .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .day-media .frame .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .day-media .frame .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .day-media .day-num{position:absolute;top:24px;left:24px;z-index:3;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;letter-spacing:.2em}
+  .day-media .day-miles{position:absolute;bottom:28px;right:28px;z-index:3;text-align:right}
+  .day-media .day-miles .v{font-family:var(--serif);font-size:34px;color:var(--ivory);line-height:1}
+  .day-media .day-miles .l{font-family:var(--sans);font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+
+  .day-body .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;letter-spacing:.2em}
+  .day-body h3{margin-top:14px;font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.8vw,56px);letter-spacing:.02em;line-height:1.05;color:var(--ivory)}
+  .day-body h3 em{font-style:italic;color:var(--gold)}
+  .day-body .route{margin-top:22px;font-family:var(--sans);font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--sand)}
+  .day-body .lede{margin-top:26px;font-size:15px;line-height:1.85;color:rgba(242,239,233,.72);max-width:520px}
+  .day-body .moments{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+  .day-body .moments li{list-style:none;display:flex;gap:16px;align-items:flex-start;font-family:var(--sans);font-size:13px;letter-spacing:.04em;color:rgba(242,239,233,.82);line-height:1.5}
+  .day-body .moments li::before{content:"";flex:0 0 16px;height:1px;background:var(--gold);margin-top:10px}
+  .day-body .moments li strong{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--gold);letter-spacing:.04em;font-size:14px;margin-right:6px}
+
+  /* ───────── INCLUSIONS ───────── */
+  .inclusions{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .inc-head{text-align:center;max-width:760px;margin:0 auto 64px}
+  .inc-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .inc-head h2 em{font-style:italic;color:var(--gold)}
+  .inc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:1440px;margin:0 auto;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
+  .inc-card{padding:48px 32px;text-align:center;border-left:1px solid var(--gold-line);display:flex;flex-direction:column;align-items:center;gap:18px}
+  .inc-card:first-child{border-left:0}
+  .inc-card svg{width:44px;height:44px;color:var(--gold);stroke-width:1.2}
+  .inc-card .t{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--ivory);line-height:1.15}
+  .inc-card .d{font-size:12px;color:rgba(242,239,233,.6);line-height:1.7;max-width:200px}
+
+  /* ───────── EXCURSIONS ───────── */
+  .excursions{padding:140px 56px;background:#171717}
+  .ex-head{text-align:center;max-width:760px;margin:0 auto 64px}
+  .ex-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,4.8vw,72px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .ex-head h2 em{font-style:italic;color:var(--gold)}
+  .ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto}
+  .ex-card{position:relative;aspect-ratio:3/4;background:#0e0e0e;overflow:hidden;border:1px solid var(--gold-faint)}
+  .ex-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s}
+  .ex-card:hover img{transform:scale(1.04)}
+  .ex-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 35%, rgba(0,0,0,.85))}
+  .ex-card .label{position:absolute;left:24px;right:24px;bottom:28px;z-index:2}
+  .ex-card .label .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.18em;display:block;margin-bottom:10px}
+  .ex-card .label .t{font-family:var(--serif);font-size:24px;letter-spacing:.04em;color:var(--ivory);line-height:1.1}
+  .ex-card .label .d{margin-top:10px;font-size:12px;line-height:1.6;color:rgba(242,239,233,.78)}
+
+  /* ───────── DINING (ivory) ───────── */
+  .dining.section-ivory{padding:140px 56px}
+  .dining .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:center;position:relative;z-index:1}
+  .dining h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,4.8vw,72px);line-height:1.05;color:#1c1812;letter-spacing:.02em}
+  .dining h2 em{font-style:italic;color:#8a6a36}
+  .dining .body{color:rgba(34,28,20,.75);font-size:16px;line-height:1.9}
+  .dining .body + .body{margin-top:18px}
+  .dining .signature{margin-top:32px;display:flex;align-items:center;gap:18px;font-family:var(--serif);font-style:italic;font-size:18px;color:#8a6a36;letter-spacing:.04em}
+  .dining .signature .rule{flex:0 0 36px;height:1px;background:#8a6a36}
+  .dining .panel{aspect-ratio:4/5;background:#1a1a1a;position:relative;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.4)}
+  .dining .panel img{width:100%;height:100%;object-fit:cover}
+  .dining .panel .deco-edge{position:absolute;inset:14px;pointer-events:none;color:#8a6a36;z-index:2}
+  .dining .panel .deco-edge .e{position:absolute;background:#8a6a36;opacity:.85}
+  .dining .panel .deco-edge .e.t,.dining .panel .deco-edge .e.b{height:1px;left:36px;right:36px}
+  .dining .panel .deco-edge .e.t{top:0}.dining .panel .deco-edge .e.b{bottom:0}
+  .dining .panel .deco-edge .e.l,.dining .panel .deco-edge .e.r{width:1px;top:36px;bottom:36px}
+  .dining .panel .deco-edge .e.l{left:0}.dining .panel .deco-edge .e.r{right:0}
+  .dining .panel .deco-edge .c{position:absolute;width:36px;height:36px}
+  .dining .panel .deco-edge .c.tl{top:0;left:0}
+  .dining .panel .deco-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .dining .panel .deco-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .dining .panel .deco-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .dining .cta-row{margin-top:36px}
+
+  /* ───────── FURTHER (accordions) ───────── */
+  .further{padding:140px 56px;background:#171717}
+  .further .head{text-align:center;max-width:760px;margin:0 auto 64px}
+  .further h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .further h2 em{font-style:italic;color:var(--gold)}
+  .further .list{max-width:1080px;margin:0 auto;border-top:1px solid var(--gold-line)}
+  .acc{border-bottom:1px solid var(--gold-line)}
+  .acc summary{list-style:none;cursor:pointer;padding:32px 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.2vw,32px);letter-spacing:.02em;color:var(--ivory);line-height:1.2;gap:24px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.2em;flex:0 0 80px}
+  .acc summary .title{flex:1}
+  .acc summary .plus{flex:0 0 20px;color:var(--gold);font-family:var(--serif);font-size:32px;line-height:1;transition:transform .3s}
+  .acc[open] summary .plus{transform:rotate(45deg)}
+  .acc .acc-body{padding:0 0 36px;display:grid;grid-template-columns:80px 1fr;gap:24px}
+  .acc .acc-body p{font-size:15px;line-height:1.85;color:rgba(242,239,233,.72);max-width:760px;margin-bottom:14px}
+  .acc .acc-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:14px 0}
+  .acc .acc-body ul li{padding-left:22px;position:relative;font-size:14px;line-height:1.7;color:rgba(242,239,233,.72)}
+  .acc .acc-body ul li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:1px;background:var(--gold)}
+  .acc .acc-body .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .acc .acc-body h4{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin:18px 0 12px;font-weight:400}
+
+  /* ───────── RESERVATION ───────── */
+  .reserve{padding:160px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .reserve .wrap{max-width:920px;margin:0 auto}
+  .reserve .head{text-align:center;margin-bottom:64px}
+  .reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,5.4vw,88px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .reserve h2 em{font-style:italic;color:var(--gold)}
+  .reserve .head .lede{margin-top:28px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7);max-width:600px;margin-left:auto;margin-right:auto}
+  .reserve .card{background:#1c1c1c;padding:64px 56px;position:relative;border:1px solid var(--gold-faint)}
+  .reserve .card::before,.reserve .card::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold)}
+  .reserve .card::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+  .reserve .card::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+  .reserve .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .reserve .field{display:flex;flex-direction:column;gap:10px}
+  .reserve .field.full{grid-column:1/-1}
+  .reserve label{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .reserve input,.reserve select,.reserve textarea{background:transparent;border:0;border-bottom:1px solid var(--gold-line);padding:10px 0 12px;color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:15px;outline:none;appearance:none;resize:vertical}
+  .reserve input:focus,.reserve select:focus,.reserve textarea:focus{border-bottom-color:var(--gold)}
+  .reserve select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23CBA66A' stroke-width='1' fill='none'/></svg>");background-repeat:no-repeat;background-position:right .25rem center;padding-right:20px}
+  .reserve select option{background:#171717;color:var(--ivory)}
+  .reserve textarea{min-height:96px}
+  .reserve .actions{margin-top:40px;display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--gold-faint);gap:24px;flex-wrap:wrap}
+  .reserve .hint{font-size:11px;letter-spacing:.18em;color:rgba(242,239,233,.55)}
+  .reserve .confirmation{display:none;text-align:center;padding-top:24px}
+  .reserve .confirmation.show{display:block}
+  .reserve .contact-foot{margin-top:48px;text-align:center;font-size:12px;letter-spacing:.18em;color:rgba(242,239,233,.55)}
+  .reserve .contact-foot a{color:var(--gold);text-decoration:underline;text-decoration-color:rgba(203,166,106,.3);text-underline-offset:4px}
+
+  @media (max-width:1100px){
+    .e-hero .meta{gap:20px;font-size:10px;letter-spacing:.32em}
+    .stats-row{grid-template-columns:repeat(2,1fr);gap:0}
+    .stats-cell{padding:20px 16px;border-left:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
+    .stats-cell:first-child,.stats-cell:nth-child(odd){border-left:0}
+    .stats-cell:nth-child(odd){border-right:1px solid var(--gold-line)}
+    .overview .wrap{grid-template-columns:1fr;gap:48px}
+    .day{grid-template-columns:1fr;gap:32px}
+    .day:nth-child(even) .day-media,.day:nth-child(even) .day-body{order:initial}
+    .inc-grid{grid-template-columns:repeat(2,1fr)}
+    .inc-card:nth-child(odd){border-left:0}
+    .inc-card{border-top:1px solid var(--gold-line)}
+    .inc-card:nth-child(-n+2){border-top:0}
+    .ex-grid{grid-template-columns:repeat(2,1fr)}
+    .dining .wrap{grid-template-columns:1fr;gap:48px}
+    .reserve .grid{grid-template-columns:1fr}
+    .acc .acc-body{grid-template-columns:1fr}
+    .acc .acc-body .menu-cols{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .e-hero .inner{padding:120px 22px 60px}
+    .stats-strip{padding:32px 22px}
+    .stats-cell{padding:16px 8px}
+    .overview.section-ivory,.itinerary,.inclusions,.excursions,.dining.section-ivory,.further,.reserve{padding:80px 22px}
+    .deco-break{padding:48px 22px 0;gap:12px}
+    .deco-break .line{flex:1}
+    .overview .pillars{grid-template-columns:1fr}
+    .overview .pillar:nth-child(odd){border-right:0;padding-right:8px}
+    .overview .pillar:nth-child(even){padding-left:8px}
+    .inc-grid{grid-template-columns:1fr}
+    .inc-card{border-left:0 !important;border-top:1px solid var(--gold-line)}
+    .inc-card:first-child{border-top:0}
+    .ex-grid{grid-template-columns:1fr;gap:18px}
+    .reserve .card{padding:48px 22px}
+    .acc summary{font-size:18px;gap:14px}
+    .acc summary .roman{flex:0 0 50px;font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<!-- ════ HERO ════ -->
+<header class="e-hero" data-screen-label="Expedition hero">
+  <img class="bg" src="images/event/highland-skyfall.png" alt=""/>
+  <div class="scrim"></div>
+  <div class="deco-frame" aria-hidden="true">
+    <span class="edge top"></span><span class="edge bottom"></span>
+    <span class="edge left"></span><span class="edge right"></span>
+    <svg class="corner tl"><use href="#deco-corner"/></svg>
+    <svg class="corner tr"><use href="#deco-corner"/></svg>
+    <svg class="corner bl"><use href="#deco-corner"/></svg>
+    <svg class="corner br"><use href="#deco-corner"/></svg>
+  </div>
+  <div class="inner">
+    <span class="badge"><span class="dot"></span>By invitation · Fifteen placements only</span>
+    <div class="ornament">
+      <svg><use href="#rule-orn"/></svg>
+      <span>An Elysium Club Hub expedition</span>
+      <svg><use href="#rule-orn"/></svg>
+    </div>
+    <h1>The Scottish<br/>Highlands <em>Expedition.</em></h1>
+    <div class="roman-divider">— NC500 · MMXXVI —</div>
+    <div class="meta">
+      <span>September 2026</span><span class="sep"></span>
+      <span>5 Days · 665 Miles</span><span class="sep"></span>
+      <span>15 Guests</span>
+    </div>
+    <div class="cta">
+      <a class="btn-solid" href="#reserve">Reserve a Placement
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+      <a class="btn-deco" href="#itinerary">View the Itinerary</a>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats-strip" data-screen-label="Stats">
+  <div class="stats-row">
+    <div class="stats-cell"><div class="n">5<span class="u">days</span></div><div class="l">Itinerary</div></div>
+    <div class="stats-cell"><div class="n">15<span class="u">guests</span></div><div class="l">Placements</div></div>
+    <div class="stats-cell"><div class="n">665<span class="u">mi</span></div><div class="l">Driven</div></div>
+    <div class="stats-cell"><div class="n">5<span class="u">cars</span></div><div class="l">Rotated</div></div>
+    <div class="stats-cell"><div class="n">NC<span class="u">500</span></div><div class="l">The Route</div></div>
+  </div>
+</section>
+
+<!-- OVERVIEW IVORY -->
+<section class="overview section-ivory" data-screen-label="Overview">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The Expedition</span>
+      <h2 style="margin-top:18px">A five-day journey,<br/>quietly composed.</h2>
+      <div class="rule-short" style="margin-top:28px;background:#8a6a36"></div>
+      <p class="body" style="margin-top:30px">An extraordinary five-day journey through the breathtaking landscapes of the Scottish Highlands, following the world-renowned North Coast 500. Carefully curated for discerning guests, the expedition combines luxury hospitality, remarkable driving, and the finest of Scotland's rugged beauty into one unforgettable itinerary.</p>
+      <p class="body">Each day, a different motorcar from our Level One and Level Two performance fleet — supercars and hypercars alike — across some of the United Kingdom's most iconic roads. Availability is strictly limited to fifteen guest placements.</p>
+    </div>
+    <div>
+      <div class="pillars">
+        <div class="pillar"><span class="num">I.</span><div><div class="t">Luxury hospitality</div><div class="d">Premium hotels each night, breakfast included.</div></div></div>
+        <div class="pillar"><span class="num">II.</span><div><div class="t">A new motorcar each day</div><div class="d">Five vehicles across the expedition, with insurance.</div></div></div>
+        <div class="pillar"><span class="num">III.</span><div><div class="t">Three meals daily</div><div class="d">Breakfast, lunch, evening dining.</div></div></div>
+        <div class="pillar"><span class="num">IV.</span><div><div class="t">A curated excursion daily</div><div class="d">Falconry, boat tours, country sports.</div></div></div>
+        <div class="pillar"><span class="num">V.</span><div><div class="t">Complimentary drinks</div><div class="d">A premium beverage package throughout.</div></div></div>
+        <div class="pillar"><span class="num">VI.</span><div><div class="t">All routes pre-arranged</div><div class="d">Convoy procedures and briefings on Day One.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAK -->
+<div class="deco-break" aria-hidden="true">
+  <span class="line"></span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 12 L28 20 L20 28 L12 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+  </svg>
+  <span class="mark">The Itinerary</span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 12 L28 20 L20 28 L12 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<!-- ITINERARY -->
+<section class="itinerary" id="itinerary" data-screen-label="Itinerary">
+  <div class="itin-head">
+    <span class="eyebrow">Day by Day</span>
+    <h2>Five days,<br/>across the&nbsp;<em>Highlands.</em></h2>
+    <p class="lede">Each day, a new motorcar. Each evening, a new house. Between the two, some of the most celebrated driving roads in Europe.</p>
+  </div>
+
+  <article class="day">
+    <div class="day-media">
+      <img src="images/event/highland-glen.png" alt="Day One"/>
+      <span class="day-num">— Day I —</span>
+      <div class="day-miles"><div class="v">183</div><div class="l">miles</div></div>
+      <div class="frame" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <span class="roman">— I —</span>
+      <h3>Gleneagles to <em>Brora.</em></h3>
+      <p class="route">Gleneagles · Inverness · Dunrobin · Brora</p>
+      <p class="lede">The expedition opens with a private morning briefing and breakfast at Gleneagles, followed by a 126-mile drive north to Inverness through dramatic, sweeping Highland roads.</p>
+      <ul class="moments">
+        <li><strong>09:00</strong> Arrival &amp; private morning briefing at Gleneagles</li>
+        <li><strong>10:30</strong> Convoy departs northbound for Inverness</li>
+        <li><strong>13:00</strong> Lunch &amp; vehicle handover, Inverness</li>
+        <li><strong>15:00</strong> Private Birds of Prey &amp; Falconry experience</li>
+        <li><strong>18:00</strong> Arrival at the Royal Marine Hotel · evening dining</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-media">
+      <img src="images/event/highland-loch.png" alt="Day Two"/>
+      <span class="day-num">— Day II —</span>
+      <div class="day-miles"><div class="v">94</div><div class="l">miles</div></div>
+      <div class="frame" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <span class="roman">— II —</span>
+      <h3>Dornoch to <em>Lochinver.</em></h3>
+      <p class="route">Dornoch · Loch Shin · Kylesku · Lochinver</p>
+      <p class="lede">Deeper into the Highlands, with a private boat excursion to the foot of Eas a' Chual Aluinn — the highest waterfall in the United Kingdom — and a professional photography stage in the afternoon.</p>
+      <ul class="moments">
+        <li><strong>09:30</strong> Convoy departs Dornoch for Loch Shin</li>
+        <li><strong>11:00</strong> Private Kylesku Boat Tour · waterfall &amp; wildlife</li>
+        <li><strong>13:00</strong> Highland lunch service overlooking the coast</li>
+        <li><strong>14:30</strong> Cinematic photography &amp; aerial drone session</li>
+        <li><strong>17:30</strong> Check-in at Inver Lodge Hotel · evening dining</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-media">
+      <img src="images/event/highland-falconry.png" alt="Day Three"/>
+      <span class="day-num">— Day III —</span>
+      <div class="day-miles"><div class="v">90</div><div class="l">miles</div></div>
+      <div class="frame" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <span class="roman">— III —</span>
+      <h3>Lochinver to <em>Contin.</em></h3>
+      <p class="route">Lochinver · Dingwall · Brahan Estate · Contin</p>
+      <p class="lede">A spirited 74-mile drive south, lunch at the Coul House Restaurant, and a private clay pigeon shooting experience set within the magnificent Brahan Estate. The evening closes with a curated whisky tasting.</p>
+      <ul class="moments">
+        <li><strong>10:00</strong> Depart Lochinver — 74 miles of flowing Highland road</li>
+        <li><strong>12:30</strong> Lunch at the acclaimed Coul House Restaurant</li>
+        <li><strong>14:30</strong> Private clay pigeon shooting · Brahan Estate</li>
+        <li><strong>18:00</strong> Coul House Hotel · dinner</li>
+        <li><strong>21:00</strong> Private whisky tasting experience</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-media">
+      <img src="images/event/highland-bealach.png" alt="Day Four"/>
+      <span class="day-num">— Day IV —</span>
+      <div class="day-miles"><div class="v">182</div><div class="l">miles</div></div>
+      <div class="frame" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <span class="roman">— IV —</span>
+      <h3>Contin · Bealach na Bà · <em>Glencoe.</em></h3>
+      <p class="route">Contin · Tornapress · Applecross · Glencoe</p>
+      <p class="lede">The expedition's defining day. The convoy ascends the 1822 Bealach na Bà — "Pass of the Cattle" — engineered in the style of the Alpine passes, climbing 2,000 feet with 20% gradients and switchbacks revered worldwide.</p>
+      <ul class="moments">
+        <li><strong>09:30</strong> Depart Contin westbound for Tornapress</li>
+        <li><strong>11:30</strong> Ascend Bealach na Bà · 2,000 ft, 20% gradient</li>
+        <li><strong>13:00</strong> Seaside lunch at Applecross Walled Garden</li>
+        <li><strong>15:30</strong> Drive south through Glencoe &amp; Fort William</li>
+        <li><strong>19:00</strong> Arrival at the Hollytree Hotel · evening dining</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-media">
+      <img src="images/event/highland-skyfall.png" alt="Day Five"/>
+      <span class="day-num">— Day V —</span>
+      <div class="day-miles"><div class="v">116</div><div class="l">miles</div></div>
+      <div class="frame" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <span class="roman">— V —</span>
+      <h3>Glencoe to <em>Inverness.</em></h3>
+      <p class="route">Glencoe · Glen Etive · Loch Ness · Inverness</p>
+      <p class="lede">The final day. A morning chairlift across Glencoe, lunch at the renowned Clachaig Inn, then the legendary Skyfall Road through Glen Etive — recognised worldwide from the James Bond film of the same name.</p>
+      <ul class="moments">
+        <li><strong>09:00</strong> Glencoe chairlift &amp; panoramic photography</li>
+        <li><strong>12:30</strong> Lunch at the Clachaig Inn</li>
+        <li><strong>14:30</strong> Skyfall Road · Glen Etive · cinematic stops</li>
+        <li><strong>17:00</strong> Loch Ness Country House Hotel</li>
+        <li><strong>17:30</strong> Farewell afternoon tea &amp; artisan cheese board</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- BREAK -->
+<div class="deco-break" aria-hidden="true">
+  <span class="line"></span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16 Z" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="mark">Included</span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16 Z" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<!-- INCLUSIONS -->
+<section class="inclusions" data-screen-label="Inclusions">
+  <div class="inc-head">
+    <span class="eyebrow">Your placement includes</span>
+    <h2>Comprehensively&nbsp;<em>composed.</em></h2>
+  </div>
+  <div class="inc-grid">
+    <div class="inc-card">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M8 8 L24 4 L40 8 L40 22 C40 32, 32 40, 24 44 C16 40, 8 32, 8 22 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M24 12 L24 30 M18 21 L30 21" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="t">Five motorcars</div>
+      <div class="d">A different supercar or hypercar each day, fully insured.</div>
+    </div>
+    <div class="inc-card">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M6 22 L24 6 L42 22 L42 42 L6 42 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 42 L20 26 L28 26 L28 42" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="t">Premium hotels</div>
+      <div class="d">Four nights of luxury accommodation, breakfast included.</div>
+    </div>
+    <div class="inc-card">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M16 6 L32 6 L30 22 C30 28, 26 32, 24 32 C22 32, 18 28, 18 22 Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M24 32 L24 42 M18 42 L30 42" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div class="t">Three meals daily</div>
+      <div class="d">Breakfast, lunch &amp; evening dining throughout.</div>
+    </div>
+    <div class="inc-card">
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M24 20 L24 30 M14 36 C14 30, 18 26, 24 26 C30 26, 34 30, 34 36" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M10 42 L38 42" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="t">A curated excursion daily</div>
+      <div class="d">Falconry, lochs, country sport &amp; the Skyfall road.</div>
+    </div>
+    <div class="inc-card">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M14 8 L34 8 L32 26 C32 32, 28 36, 24 36 C20 36, 16 32, 16 26 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M24 36 L24 42 M16 42 L32 42" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="t">Premium drinks</div>
+      <div class="d">A complimentary beverage package across the expedition.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXCURSIONS -->
+<section class="excursions" data-screen-label="Excursions">
+  <div class="ex-head">
+    <span class="eyebrow">Curated excursions</span>
+    <h2>One a day,<br/>by private&nbsp;<em>arrangement.</em></h2>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <img src="images/event/highland-falconry.png" alt=""/>
+      <div class="label">
+        <span class="roman">— I —</span>
+        <div class="t">Falconry &amp; Birds of Prey</div>
+        <div class="d">A private Highland session under expert falconers.</div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <img src="images/event/highland-loch.png" alt=""/>
+      <div class="label">
+        <span class="roman">— II —</span>
+        <div class="t">Kylesku Boat Tour</div>
+        <div class="d">A private excursion to the UK's highest waterfall.</div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <img src="images/event/highland-dornoch.png" alt=""/>
+      <div class="label">
+        <span class="roman">— III —</span>
+        <div class="t">Clay Pigeon Shooting</div>
+        <div class="d">A Highland country sport, hosted at Brahan Estate.</div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <img src="images/event/highland-skyfall.png" alt=""/>
+      <div class="label">
+        <span class="roman">— IV —</span>
+        <div class="t">The Skyfall Road</div>
+        <div class="d">Glen Etive · the road from the James Bond film.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAK -->
+<div class="deco-break" aria-hidden="true">
+  <span class="line"></span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 4 L20 12 M20 28 L20 36 M4 20 L12 20 M28 20 L36 20" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="mark">Dining</span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 4 L20 12 M20 28 L20 36 M4 20 L12 20 M28 20 L36 20" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<!-- DINING IVORY -->
+<section class="dining section-ivory" data-screen-label="Dining">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Fine Dining</span>
+      <h2 style="margin-top:18px">A private chef,<br/>through the&nbsp;<em>Highlands.</em></h2>
+      <div class="rule-short" style="margin-top:28px;background:#8a6a36"></div>
+      <p class="body" style="margin-top:30px">The first two days are catered exclusively by our private chef <strong style="font-weight:500">Giuseppe Manzoli</strong> — renowned for his refined approach to fine dining with a distinctive Italian twist. The remaining days are pre-booked at acclaimed Highland venues: Coul House, the Applecross Walled Garden, and the Clachaig Inn.</p>
+      <p class="body">Lunches are served within our personally decorated marquee — tartan accents, rustic Highland styling, Scottish thistle, and professional waiting staff at every service. The full multi-course menu is provided on application.</p>
+      <div class="signature">
+        <span class="rule"></span>
+        <span>— Giuseppe Manzoli · Italian Private Chef, Scotland —</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn-deco" href="#menu">View the dining menu
+          <svg width="20" height="8" viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="panel">
+      <img src="images/event/dinner.png" alt="A private Highland dinner"/>
+      <div class="deco-edge" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAK -->
+<div class="deco-break" aria-hidden="true">
+  <span class="line"></span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="mark">Further Details</span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<!-- FURTHER -->
+<section class="further" id="details" data-screen-label="Further details">
+  <div class="head">
+    <span class="eyebrow">Further details</span>
+    <h2>For those who would&nbsp;<em>know more.</em></h2>
+  </div>
+
+  <div class="list">
+
+    <details class="acc" id="menu">
+      <summary>
+        <span class="roman">— I —</span>
+        <span class="title">The private dining menu</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="acc-body">
+        <span></span>
+        <div>
+          <p>Each guest selects their meal in advance. The menu is set in five parts: canapés (optional welcome reception), starter, main course, two or three sides, and dessert. Vegetarian and vegan options are available throughout — dietary requirements and allergies fully accommodated.</p>
+
+          <h4>I. Canapés — meat &amp; fish</h4>
+          <div class="menu-cols">
+            <ul>
+              <li>Slow-roasted pork belly, crisp crackling</li>
+              <li>Arancini with cheese and Parma ham</li>
+              <li>King prawns wrapped in Parma ham, cherry tomato &amp; basil</li>
+              <li>Tempura of Scottish haddock</li>
+            </ul>
+            <ul>
+              <li>Haggis bon-bons</li>
+              <li>Choux pastry, smoked salmon mousse</li>
+              <li>Smoked salmon &amp; almond balls</li>
+              <li>Puff pastry quiche with bacon</li>
+            </ul>
+          </div>
+
+          <h4>I. Canapés — vegetarian</h4>
+          <div class="menu-cols">
+            <ul>
+              <li>Arancini with pumpkin &amp; sage</li>
+              <li>Mini tarts with roasted vegetables</li>
+              <li>Baked courgette with hummus &amp; cumin</li>
+              <li>Wild mushroom &amp; potato croquettes</li>
+            </ul>
+            <ul>
+              <li>Potato nests with grilled vegetables</li>
+              <li>Cucumber with sundried tomato hummus</li>
+              <li>Choux pastry, ricotta &amp; spinach mousse</li>
+              <li>Puff pastry quiche with char-grilled vegetables</li>
+            </ul>
+          </div>
+
+          <h4>II. Starter — pasta &amp; risotto</h4>
+          <div class="menu-cols">
+            <ul>
+              <li>Homemade mushroom linguine (with or without cream)</li>
+              <li>Handmade ravioli with king prawns, tomato &amp; basil</li>
+              <li>Risotto Milanese — saffron &amp; Parmigiano Reggiano</li>
+              <li>Wild mushroom &amp; Parmigiano risotto</li>
+              <li>Homemade gnocchi with chorizo</li>
+              <li>Homemade beef lasagne</li>
+            </ul>
+            <ul>
+              <li>Char-grilled bruschetta with cheese sauce</li>
+              <li>Ravioli with ricotta &amp; Parmigiano, brown butter &amp; sage</li>
+              <li>Aubergine Parmigiana</li>
+              <li>Puff pastry — caramelised onion, spinach, ricotta</li>
+              <li>Butternut squash velouté</li>
+              <li>Baked courgette roll — sundried tomato, avocado, rocket</li>
+            </ul>
+          </div>
+
+          <h4>II. Starter — meat &amp; fish</h4>
+          <ul>
+            <li>Haddock goujons in beer batter, garlic aioli</li>
+            <li>Pork fillet in cherry tomato &amp; basil sauce</li>
+            <li>Chicken liver pâté, onion chutney, toasted focaccia</li>
+            <li>Mediterranean salad with BBQ chicken</li>
+          </ul>
+
+          <h4>III. Main course</h4>
+          <div class="menu-cols">
+            <ul>
+              <li>Beef fillet — Wellington or sous-vide &amp; pan-fried</li>
+              <li>Venison — Wellington or sous-vide &amp; pan-fried</li>
+              <li>Chicken — Cacciatore, Balmoral, or your preference</li>
+              <li>Lamb — recommended BBQ &amp; oven-finished</li>
+            </ul>
+            <ul>
+              <li>Salmon, prepared to your preference</li>
+              <li>Sea bass, prepared to your preference</li>
+              <li>Sea bream, prepared to your preference</li>
+              <li>Seasonal wild fish, subject to availability</li>
+            </ul>
+          </div>
+
+          <h4>IV. Sides — two or three to accompany</h4>
+          <div class="menu-cols">
+            <ul>
+              <li>Dauphinoise potatoes</li>
+              <li>Grilled potato galette</li>
+              <li>Potato fondants</li>
+              <li>Celeriac purée</li>
+              <li>Honey-roasted carrots</li>
+            </ul>
+            <ul>
+              <li>Roasted aubergine</li>
+              <li>Char-grilled courgettes</li>
+              <li>Wilted spinach</li>
+              <li>Wild mushrooms</li>
+            </ul>
+          </div>
+
+          <h4>V. Dessert — one per guest</h4>
+          <ul>
+            <li>Vanilla crêpe Suzette, Grand Marnier flambé, homemade vanilla bean ice cream</li>
+            <li>Warm chocolate brownie, berries, almond brittle</li>
+            <li>Apple tarte Tatin, vanilla espuma, homemade vanilla ice cream</li>
+            <li>Tiramisu</li>
+            <li>Sticky toffee pudding, homemade vanilla &amp; orange ice cream</li>
+            <li>Panna cotta, slow-cooked berries, almond tuile</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>
+        <span class="roman">— II —</span>
+        <span class="title">The motorcars &amp; the convoy</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="acc-body">
+        <span></span>
+        <div>
+          <p>Each guest experiences a different motorcar each day, drawn from our Level One and Level Two performance fleet — supercars and hypercars. The full vehicle specification list is provided upon securement of booking.</p>
+          <p>Day One opens with a private morning briefing at Gleneagles covering route, driving etiquette, and convoy procedures. All vehicles are professionally refuelled, checked and prepared between stages. A security deposit, fully refundable, is held on each vehicle for the duration of the expedition.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>
+        <span class="roman">— III —</span>
+        <span class="title">Accommodation throughout</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="acc-body">
+        <span></span>
+        <div>
+          <ul>
+            <li>Day One — <strong>The Royal Marine Hotel</strong>, Brora</li>
+            <li>Day Two — <strong>Inver Lodge Hotel</strong>, Lochinver</li>
+            <li>Day Three — <strong>Coul House Hotel</strong>, Contin</li>
+            <li>Day Four — <strong>The Hollytree Hotel</strong>, Glencoe</li>
+            <li>Day Five — <strong>Loch Ness Country House Hotel</strong>, Inverness</li>
+          </ul>
+          <p>All hotels are pre-arranged in advance with breakfast included as part of every stay. Single and twin occupancy available; partner placements may be added on application.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>
+        <span class="roman">— IV —</span>
+        <span class="title">Photography &amp; media</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="acc-body">
+        <span></span>
+        <div>
+          <p>Day Two of the expedition is dedicated, in the afternoon, to professional photography, cinematic videography and aerial drone content featuring both guests and motorcars, set against the dramatic Assynt landscape. Day Five includes additional cinematic stops along the Skyfall Road.</p>
+          <p>All media is prepared and delivered to guests within 30 days of the conclusion of the expedition, in confidence, with full release of usage rights.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>
+        <span class="roman">— V —</span>
+        <span class="title">Terms &amp; booking</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="acc-body">
+        <span></span>
+        <div>
+          <p>The expedition is curated by Elysium Club Hub for distinguished business leaders, entrepreneurs and discerning individuals who value luxury, prestige and meaningful connection.</p>
+          <ul>
+            <li>To secure a placement, the full ticket price is settled at the time of booking — online or by bank transfer.</li>
+            <li>A separate, fully refundable security deposit is held against the vehicles prior to departure.</li>
+            <li>Meal selections must be submitted to the Elysium Club Hub management team by <strong>02 August 2026</strong>.</li>
+            <li>Vegetarian, vegan and all dietary requirements accommodated with advance notice.</li>
+            <li>All enquiries: <a href="mailto:info.eclubhub@gmail.com" style="color:var(--gold)">info.eclubhub@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- BREAK -->
+<div class="deco-break" aria-hidden="true">
+  <span class="line"></span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 12 L28 20 L20 28 L12 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+  </svg>
+  <span class="mark">Reserve</span>
+  <svg class="orn" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" stroke="currentColor" stroke-width="1"/>
+    <path d="M20 12 L28 20 L20 28 L12 20 Z" stroke="currentColor" stroke-width="1"/>
+    <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<!-- RESERVATION -->
+<section class="reserve" id="reserve" data-screen-label="Reserve">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">A placement, in confidence</span>
+      <h2>Reserve your<br/><em>placement.</em></h2>
+      <p class="lede">Availability is strictly limited to fifteen guests. A specialist will respond within twenty-four hours to discuss vehicle preferences, dietary requirements and final arrangements.</p>
+    </div>
+
+    <form class="card" id="reserve-form" autocomplete="off">
+      <div class="grid">
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" required placeholder="As on your passport"/></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@domain.com"/></div>
+        <div class="field"><label for="phone">Telephone</label><input id="phone" type="tel" placeholder="+44 …"/></div>
+        <div class="field">
+          <label for="placements">Placements</label>
+          <select id="placements">
+            <option>1 placement</option>
+            <option>2 placements</option>
+            <option>3 placements</option>
+            <option>4 placements</option>
+          </select>
+        </div>
+        <div class="field"><label for="vehicle">Vehicle preference</label>
+          <select id="vehicle">
+            <option>No preference</option>
+            <option>Level One — Supercar</option>
+            <option>Level Two — Hypercar</option>
+            <option>A balanced rotation across both</option>
+          </select>
+        </div>
+        <div class="field"><label for="dietary">Dietary notes</label><input id="dietary" type="text" placeholder="Optional"/></div>
+        <div class="field full"><label for="notes">Anything else we should know</label><textarea id="notes" placeholder="Optional"></textarea></div>
+      </div>
+      <div class="actions">
+        <span class="hint">A specialist responds within twenty-four hours, in confidence.</span>
+        <button class="btn-solid" type="submit">Reserve a placement
+          <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+      </div>
+      <div class="confirmation" id="reserve-confirm">
+        <div class="display" style="font-size:32px;color:var(--gold);margin-bottom:12px">Reserved.</div>
+        <p class="body">Your enquiry has been received in confidence. The Elysium Club Hub management team will respond within twenty-four hours.</p>
+      </div>
+    </form>
+
+    <p class="contact-foot">
+      For all enquiries: <a href="mailto:info.eclubhub@gmail.com">info.eclubhub@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+mountPartials('events');
+const f = document.getElementById('reserve-form');
+const c = document.getElementById('reserve-confirm');
+f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  c.classList.add('show');
+  f.querySelector('.grid').style.opacity='.25';
+  f.querySelector('.actions').style.display='none';
+});
+</script>
+</body>
+</html>

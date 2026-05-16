@@ -101,32 +101,50 @@ function navHTML(active){
   const isA = name => active === name ? 'active' : '';
   return `
 <nav class="nav" id="nav" data-screen-label="Nav">
+  <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
   <div class="left">
     <a class="link ${isA('fleet')}" href="fleet.html">Fleet</a>
+    <a class="link ${isA('rental')}" href="rental.html">Rental</a>
     <a class="link ${isA('membership')}" href="membership.html">Membership</a>
-    <a class="link ${isA('about')}" href="about.html">House</a>
+    <a class="link ${isA('events')}" href="events.html">Events</a>
   </div>
   <a class="center" href="index.html" aria-label="Elysium home">
     <svg><use href="#crest"/></svg>
     <span class="wordmark">ELYSIUM</span>
   </a>
   <div class="right">
-    <a class="link" href="tel:+442070000000">+44 20 7000 0000</a>
-    <a class="btn-deco" href="#reserve">Reserve</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="link ${isA('blog')}" href="blog.html">Journal</a>
+    <a class="link ${isA('about')}" href="about.html">House</a>
+    <a class="link ${isA('contact')}" href="contact.html">Contact</a>
+    <a class="btn-deco" href="contact.html">Reserve</a>
   </div>
 </nav>
-<div class="nav-drawer" id="nav-drawer" aria-label="Navigation">
-  <button class="drawer-close" id="drawer-close" aria-label="Close menu">
-    <span></span><span></span>
-  </button>
-  <a href="fleet.html"      class="drawer-link ${isA('fleet')}">Fleet</a>
-  <a href="membership.html" class="drawer-link ${isA('membership')}">Membership</a>
-  <a href="about.html"      class="drawer-link ${isA('about')}">House</a>
-  <a href="#reserve"        class="drawer-link drawer-cta">Reserve</a>
-  <span class="drawer-footer">Drive Beyond · Arrive Elevated</span>
+
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <button class="nav-close" id="nav-close" aria-label="Close menu">×</button>
+  <div class="drawer-inner">
+    <a class="drawer-brand" href="index.html">
+      <svg width="60" height="60"><use href="#crest"/></svg>
+      <span>ELYSIUM</span>
+    </a>
+    <nav class="drawer-links">
+      <a class="${isA('fleet')}" href="fleet.html">Fleet</a>
+      <a class="${isA('rental')}" href="rental.html">Rental &amp; Lease</a>
+      <a class="${isA('membership')}" href="membership.html">Membership</a>
+      <a class="${isA('events')}" href="events.html">Events</a>
+      <a class="${isA('blog')}" href="blog.html">Journal</a>
+      <a class="${isA('about')}" href="about.html">The House</a>
+      <a class="${isA('contact')}" href="contact.html">Contact</a>
+    </nav>
+    <a class="btn-solid" href="contact.html" style="margin-top:32px">Reserve a motorcar</a>
+    <div class="drawer-foot">
+      <a href="tel:+442070000000">+44 20 7000 0000</a>
+      <span>·</span>
+      <a href="mailto:concierge@elysium.co">concierge@elysium.co</a>
+    </div>
+  </div>
 </div>`;
 }
 
@@ -143,7 +161,7 @@ const FOOTER_HTML = `
       <div class="brand">
         <div class="display">ELYSIUM</div>
         <div class="tag">Luxury Car Rentals</div>
-        <p class="desc">A private house for the connoisseur driver. By appointment, in confidence, across Europe.</p>
+        <p class="desc">A private house for the connoisseur driver. By appointment, in confidence, across the United Kingdom.</p>
       </div>
       <div>
         <h4>House</h4>
@@ -151,16 +169,19 @@ const FOOTER_HTML = `
           <li><a href="about.html">Our story</a></li>
           <li><a href="membership.html">Membership</a></li>
           <li><a href="fleet.html">The fleet</a></li>
-          <li><a href="#">Journal</a></li>
+          <li><a href="rental.html">Daily rental</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Journal</a></li>
         </ul>
       </div>
       <div>
-        <h4>Locations</h4>
+        <h4>Legal</h4>
         <ul>
-          <li><a href="#">London · Mayfair</a></li>
-          <li><a href="#">Paris · VIII<sup>e</sup></a></li>
-          <li><a href="#">Monaco · Monte-Carlo</a></li>
-          <li><a href="#">Como · Bellagio</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of hire</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="modern-slavery.html">Modern slavery</a></li>
+          <li><a href="imprint.html">Imprint &amp; company</a></li>
         </ul>
       </div>
       <div>
@@ -168,15 +189,15 @@ const FOOTER_HTML = `
         <ul>
           <li><a href="mailto:concierge@elysium.co">concierge@elysium.co</a></li>
           <li><a href="tel:+442070000000">+44 20 7000 0000</a></li>
-          <li><a href="#">Press &amp; partnerships</a></li>
+          <li><a href="contact.html">Press &amp; partnerships</a></li>
           <li><a href="membership.html">Become a member</a></li>
         </ul>
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 Elysium Motorcars Ltd.</span>
+      <span>© 2026 Elysium Motorcars Ltd. · Reg. England 14872003</span>
       <span>Drive Beyond · Arrive Elevated</span>
-      <span>Privacy · Terms</span>
+      <span>VAT GB 433 9921 88</span>
     </div>
   </div>
 </footer>`;
@@ -194,23 +215,14 @@ function mountPartials(activeNav){
   document.addEventListener('scroll', updateNav, {passive:true});
   updateNav();
 
-  // mobile menu toggle
-  const toggle = document.getElementById('nav-toggle');
+  // Mobile drawer
   const drawer = document.getElementById('nav-drawer');
-  if (toggle && drawer) {
-    const close = () => {
-      toggle.classList.remove('open');
-      drawer.classList.remove('open');
-      toggle.setAttribute('aria-expanded','false');
-      document.body.style.overflow = '';
-    };
-    toggle.addEventListener('click', () => {
-      const opening = !toggle.classList.contains('open');
-      opening ? (toggle.classList.add('open'), drawer.classList.add('open'),
-        toggle.setAttribute('aria-expanded','true'), document.body.style.overflow='hidden')
-               : close();
-    });
-    drawer.querySelectorAll('a, #drawer-close').forEach(a => a.addEventListener('click', close));
-    document.addEventListener('keydown', e => e.key === 'Escape' && close());
-  }
+  const toggle = document.getElementById('nav-toggle');
+  const close  = document.getElementById('nav-close');
+  const openD  = () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+  const closeD = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
+  if (toggle) toggle.addEventListener('click', openD);
+  if (close)  close.addEventListener('click', closeD);
+  if (drawer) drawer.addEventListener('click', (e) => { if (e.target === drawer) closeD(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeD(); });
 }

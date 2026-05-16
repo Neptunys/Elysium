@@ -1,0 +1,105 @@
+/* ═════════════════ Elysium — legal page styles ═════════════════ */
+.legal{
+  padding:180px 56px 120px;background:#171717;
+}
+.legal .wrap{max-width:840px;margin:0 auto}
+.legal .eyebrow{display:block;margin-bottom:18px}
+.legal h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(48px,5.4vw,88px);letter-spacing:.02em;line-height:1;color:var(--ivory);
+}
+.legal h1 em{font-style:italic;color:var(--gold)}
+.legal .lede{
+  margin-top:32px;color:rgba(242,239,233,.7);font-size:16px;line-height:1.85;max-width:680px;
+}
+.legal .updated{
+  margin-top:28px;font-family:var(--sans);font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;color:rgba(242,239,233,.45);
+  padding-bottom:36px;border-bottom:1px solid var(--gold-faint);
+}
+.legal article{margin-top:60px}
+.legal h2{
+  font-family:var(--serif);font-weight:300;font-size:32px;letter-spacing:.02em;line-height:1.15;
+  color:var(--ivory);margin:48px 0 18px;
+  padding-top:12px;
+}
+.legal h2:first-child{margin-top:0;padding-top:0}
+.legal h2 .num{
+  display:inline-block;font-family:var(--serif);font-style:italic;color:var(--gold);
+  margin-right:16px;font-size:24px;letter-spacing:.06em;vertical-align:middle;
+}
+.legal h3{
+  font-family:var(--serif);font-weight:300;font-size:20px;letter-spacing:.02em;
+  color:var(--gold);margin:28px 0 10px;
+}
+.legal p{
+  font-size:15px;line-height:1.85;color:rgba(242,239,233,.78);margin-bottom:14px;
+}
+.legal ul, .legal ol{
+  margin:0 0 14px 0;padding-left:0;list-style:none;
+  display:flex;flex-direction:column;gap:10px;
+}
+.legal ul li, .legal ol li{
+  font-size:15px;line-height:1.7;color:rgba(242,239,233,.78);
+  padding-left:26px;position:relative;
+}
+.legal ul li::before{
+  content:"";position:absolute;left:0;top:12px;width:14px;height:1px;background:var(--gold);
+}
+.legal ol{counter-reset:lst}
+.legal ol li{counter-increment:lst}
+.legal ol li::before{
+  content:counter(lst,upper-roman)".";position:absolute;left:0;top:0;
+  font-family:var(--serif);font-style:italic;color:var(--gold);
+}
+.legal a{color:var(--gold);text-decoration:underline;text-decoration-color:var(--gold-line);text-underline-offset:3px}
+.legal a:hover{text-decoration-color:var(--gold)}
+
+.legal .info-box{
+  margin:32px 0;padding:28px 32px;
+  border:1px solid var(--gold-faint);background:#1c1c1c;
+  position:relative;
+}
+.legal .info-box::before, .legal .info-box::after{
+  content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);
+}
+.legal .info-box::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.legal .info-box::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.legal .info-box h3{margin-top:0}
+.legal .info-box p{margin-bottom:6px}
+
+/* Page nav — table of contents */
+.legal .toc{
+  margin-top:48px;padding:24px 28px;background:#1c1c1c;border:1px solid var(--gold-faint);
+  position:relative;
+}
+.legal .toc h4{
+  font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;font-weight:400;
+}
+.legal .toc ul{gap:8px;margin:0}
+.legal .toc ul li{padding-left:18px;font-size:13px}
+.legal .toc ul li::before{width:10px}
+.legal .toc a{color:rgba(242,239,233,.75);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .2s}
+.legal .toc a:hover{color:var(--gold);border-bottom-color:var(--gold-line)}
+
+/* Other legal links footer */
+.legal-other{padding:80px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+.legal-other .wrap{max-width:840px;margin:0 auto;text-align:center}
+.legal-other .grid{
+  margin-top:36px;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;
+}
+.legal-other .grid a{
+  font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(242,239,233,.65);padding-bottom:6px;border-bottom:1px solid var(--gold-line);
+  transition:color .2s, border-color .2s;
+}
+.legal-other .grid a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.legal-other .grid a.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+@media (max-width:640px){
+  .legal{padding:140px 22px 80px}
+  .legal h2{font-size:24px}
+  .legal h2 .num{font-size:18px;display:block;margin-bottom:6px;margin-right:0}
+  .legal .info-box{padding:22px 22px}
+}

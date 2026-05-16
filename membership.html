@@ -3,177 +3,261 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Membership — Elysium</title>
+<title>Membership — Elysium Club Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;440;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <style>
+  body{background:#171717}
+
+  /* ─── HERO ─── */
   .m-hero{
-    height:46vh;min-height:400px;position:relative;overflow:hidden;
-    display:flex;align-items:center;justify-content:center;text-align:center;padding:0 56px;
-    background:radial-gradient(ellipse at 50% 60%, rgba(203,166,106,.10), transparent 60%),
-               linear-gradient(180deg, #171717 0%, #1d1d1d 60%, #171717 100%);
+    min-height:78vh;padding:160px 56px 100px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(ellipse at 50% 60%, rgba(203,166,106,.10), transparent 60%), #171717;
   }
-  .m-hero::before{content:"";position:absolute;inset:0;
-    background-image:repeating-linear-gradient(115deg, rgba(203,166,106,.04) 0 2px, transparent 2px 14px);opacity:.6}
-  .m-hero .inner{position:relative;z-index:2;max-width:900px}
-  .m-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.5vw,156px);letter-spacing:.04em;line-height:1}
+  .m-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(203,166,106,.04) 0 2px, transparent 2px 14px);opacity:.55;
+  }
+  .m-hero .inner{position:relative;z-index:2;max-width:1100px}
+  .m-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.4vw,156px);letter-spacing:.04em;line-height:.98;color:var(--ivory)}
   .m-hero h1 em{font-style:italic;color:var(--gold)}
   .m-hero .sub{margin-top:24px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--sand)}
-  /* Card showcase */
-  .card-show{padding:140px 56px;background:var(--ivory);color:#2a2520;position:relative;overflow:hidden}
-  .card-show::before,.card-show::after{
-    content:"";position:absolute;width:520px;height:520px;
-    background:repeating-conic-gradient(from 0deg at 50% 100%,
-      rgba(138,106,54,.12) 0deg 2deg, transparent 2deg 8deg);
-    opacity:.5;pointer-events:none;
-  }
-  .card-show::before{top:-180px;left:-160px;transform:rotate(180deg)}
-  .card-show::after{bottom:-180px;right:-160px}
-  .card-show .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;position:relative;z-index:1}
-  .card-show h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.5vw,68px);line-height:1.04;color:#1c1812;letter-spacing:.02em}
-  .card-show .eyebrow{color:#8a6a36}
-  .card-show .body{color:rgba(34,28,20,.72)}
-  .card-show .card-img{
-    position:relative;aspect-ratio:5/7;background:#171717;overflow:hidden;
-    box-shadow:0 40px 80px -30px rgba(17,17,17,.55), 0 18px 40px -20px rgba(17,17,17,.4);
-  }
-  .card-show .card-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .card-show .card-img .badge{
-    position:absolute;top:18px;right:18px;
-    font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);
-    padding:6px 12px;border:1px solid rgba(203,166,106,.45);
-    background:rgba(17,17,17,.4);backdrop-filter:blur(6px);
-  }
-  .card-show ul.benefits{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:14px}
-  .card-show ul.benefits li{display:flex;gap:14px;font-size:13px;color:rgba(34,28,20,.78);line-height:1.55;align-items:flex-start}
-  .card-show ul.benefits li::before{
-    content:"";flex:0 0 8px;height:8px;margin-top:7px;
-    background:#8a6a36;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
-  }
-  @media (max-width:900px){.card-show .wrap{grid-template-columns:1fr;gap:48px}}
+  .m-hero .body{margin:32px auto 0;max-width:620px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
 
-  .m-hero .body{margin-top:32px;max-width:560px;margin:32px auto 0}
-  .how{padding:140px 56px;background:var(--charcoal)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;
-    border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);}
+  /* ─── PHILOSOPHY PULL ─── */
+  .philosophy{padding:120px 56px;background:#171717;border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint);text-align:center}
+  .philosophy .wrap{max-width:900px;margin:0 auto}
+  .philosophy blockquote{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(28px,3.4vw,48px);line-height:1.3;color:var(--ivory);letter-spacing:.01em;margin:0;
+  }
+  .philosophy blockquote em{color:var(--gold);font-style:italic}
+  .philosophy cite{margin-top:36px;display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+
+  /* ─── MEMBERSHIP CARD ─── */
+  .card-showcase{padding:140px 56px;background:#171717;position:relative;overflow:hidden}
+  .card-showcase::before{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:1200px;height:1200px;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(203,166,106,.05) 0deg 1.5deg, transparent 1.5deg 8deg);
+    border-radius:50%;opacity:.5;pointer-events:none;
+    mask-image:radial-gradient(circle, #000 30%, transparent 70%);
+  }
+  .card-showcase .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:center;position:relative;z-index:1}
+  .card-showcase h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .card-showcase h2 em{font-style:italic;color:var(--gold)}
+  .card-showcase .body{margin-top:28px;color:rgba(242,239,233,.72);font-size:16px;line-height:1.85;max-width:480px}
+  .card-showcase .perks-mini{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+  .card-showcase .perks-mini li{list-style:none;display:flex;gap:14px;align-items:center;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,239,233,.78)}
+  .card-showcase .perks-mini li::before{content:"";flex:0 0 18px;height:1px;background:var(--gold)}
+
+  /* The card itself */
+  .mcard{
+    position:relative;width:100%;max-width:520px;justify-self:center;
+    aspect-ratio:1.585/1;
+    background:linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+    border:1px solid rgba(203,166,106,.4);
+    box-shadow:
+      0 50px 80px -30px rgba(0,0,0,.7),
+      0 20px 40px -20px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(203,166,106,.15);
+    padding:40px;display:flex;flex-direction:column;justify-content:space-between;
+    transform:rotate(-3deg);transition:transform .6s ease;overflow:hidden;
+  }
+  .mcard:hover{transform:rotate(0deg) scale(1.02)}
+  .mcard::before{
+    /* sunburst behind */
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:120%;height:200%;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(203,166,106,.08) 0deg 1.5deg, transparent 1.5deg 8deg);
+    opacity:.4;pointer-events:none;
+  }
+  .mcard::after{
+    /* art-deco frame */
+    content:"";position:absolute;inset:14px;border:1px solid rgba(203,166,106,.35);pointer-events:none;
+  }
+  .mcard .corner{position:absolute;width:24px;height:24px;color:var(--gold);z-index:2}
+  .mcard .corner.tl{top:18px;left:18px}
+  .mcard .corner.tr{top:18px;right:18px;transform:scaleX(-1)}
+  .mcard .corner.bl{bottom:18px;left:18px;transform:scaleY(-1)}
+  .mcard .corner.br{bottom:18px;right:18px;transform:scale(-1,-1)}
+  .mcard .head-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+  .mcard .wordmark{font-family:var(--serif);font-size:18px;letter-spacing:.42em;color:var(--gold);line-height:1}
+  .mcard .wordmark .tag{display:block;margin-top:6px;font-size:8px;letter-spacing:.32em;color:rgba(242,239,233,.5);font-style:italic;font-family:var(--serif)}
+  .mcard .tier-badge{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.16em;text-align:right}
+  .mcard .tier-badge .name{display:block;font-size:24px;color:var(--ivory);letter-spacing:.06em;font-style:normal;font-weight:300}
+  .mcard .crest{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;color:var(--gold);opacity:.55;z-index:2}
+  .mcard .foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+  .mcard .number{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.32em;color:rgba(242,239,233,.7)}
+  .mcard .since{font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(242,239,233,.5);letter-spacing:.06em;text-align:right}
+  .mcard .since .v{display:block;color:var(--gold);font-size:13px;letter-spacing:.1em;margin-top:2px}
+
+  /* tier selector pills under card */
+  .mcard-row{display:flex;flex-direction:column;align-items:center;gap:24px}
+  .mcard-tiers{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .mcard-tiers button{
+    font-family:var(--sans);font-size:9px;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(242,239,233,.5);padding:6px 12px;border:1px solid rgba(203,166,106,.25);background:transparent;
+    transition:color .25s, border-color .25s;
+  }
+  .mcard-tiers button.active{color:var(--gold);border-color:var(--gold)}
+  .mcard-tiers button:hover{color:var(--gold)}
+
+  /* ─── VEHICLE CLASSES EXPLAINER ─── */
+  .classes-explainer{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .classes-explainer .head{text-align:center;margin-bottom:64px;max-width:760px;margin-left:auto;margin-right:auto}
+  .classes-explainer h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .classes-explainer h2 em{font-style:italic;color:var(--gold)}
+  .classes-explainer .lede{margin-top:24px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
+  .cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1280px;margin:0 auto}
+  .cls-card{
+    position:relative;background:#1c1c1c;padding:40px 32px 32px;
+    border:1px solid var(--gold-faint);
+  }
+  .cls-card::before,.cls-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+  .cls-card::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .cls-card::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .cls-card .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.2em}
+  .cls-card h3{font-family:var(--serif);font-weight:300;font-size:32px;letter-spacing:.04em;color:var(--ivory);margin-top:10px;line-height:1}
+  .cls-card .limit{margin-top:18px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);padding:8px 12px;border:1px solid var(--gold-line);display:inline-block}
+  .cls-card .desc{margin-top:20px;font-size:14px;color:rgba(242,239,233,.72);line-height:1.7}
+  .cls-card .examples{margin-top:18px;font-family:var(--serif);font-style:italic;color:rgba(242,239,233,.55);font-size:13px;line-height:1.6;letter-spacing:.04em}
+  .cls-card .examples strong{color:var(--gold);font-weight:400;font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;display:block;margin-bottom:8px}
+
+  /* ─── JOINING FEE STRIP ─── */
+  .joining{padding:120px 56px;background:#171717}
+  .joining .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:96px;align-items:center}
+  .joining h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,80px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .joining h2 em{font-style:italic;color:var(--gold)}
+  .joining .price-line{margin-top:32px;font-family:var(--serif);font-size:64px;color:var(--gold);line-height:1;letter-spacing:.02em}
+  .joining .price-line .unit{font-family:var(--sans);font-size:12px;letter-spacing:.32em;color:rgba(242,239,233,.6);text-transform:uppercase;margin-left:12px}
+  .joining .body{margin-top:28px;font-size:15px;line-height:1.85;color:rgba(242,239,233,.72);max-width:480px}
+  .joining .perks{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--gold-line)}
+  .joining .perk{padding:28px 0;border-bottom:1px solid var(--gold-line);display:grid;grid-template-columns:60px 1fr auto;gap:24px;align-items:center}
+  .joining .perk .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.2em}
+  .joining .perk .t{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--ivory);line-height:1.2}
+  .joining .perk .t .d{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;letter-spacing:.04em;text-transform:none;color:rgba(242,239,233,.6);line-height:1.5}
+  .joining .perk .v{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+
+  /* ─── HOW IT WORKS ─── */
+  .how{padding:140px 56px;background:#171717}
+  .how .head{text-align:center;margin-bottom:60px}
+  .how h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .how h2 em{font-style:italic;color:var(--gold)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1280px;margin:0 auto;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
   .step{padding:56px 40px;border-left:1px solid var(--gold-line);text-align:center}
   .step:first-child{border-left:0}
-  .step .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:42px;line-height:1;margin-bottom:18px}
-  .step .name{font-family:var(--serif);font-size:24px;letter-spacing:.04em;margin-bottom:14px}
-  .step .desc{font-size:13px;color:rgba(242,239,233,.65);line-height:1.7;max-width:260px;margin:0 auto}
+  .step .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:48px;line-height:1;margin-bottom:22px}
+  .step .name{font-family:var(--serif);font-size:28px;letter-spacing:.04em;color:var(--ivory);margin-bottom:14px;line-height:1.15}
+  .step .desc{font-size:14px;color:rgba(242,239,233,.66);line-height:1.7;max-width:280px;margin:0 auto}
 
-  /* Tiers */
-  .tiers{padding:140px 56px;background:var(--graphite);border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint)}
-  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1280px;margin:0 auto}
+  /* ─── TIERS ─── */
+  .tiers{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .tiers .head{text-align:center;margin-bottom:80px;max-width:760px;margin-left:auto;margin-right:auto}
+  .tiers h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,5.4vw,88px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .tiers h2 em{font-style:italic;color:var(--gold)}
+  .tiers .lede{margin-top:26px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
+  .tier-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;max-width:1640px;margin:0 auto}
   .tier{
-    position:relative;background:var(--graphite-2);padding:48px 36px 36px;
+    position:relative;background:#1c1c1c;padding:44px 28px 32px;
     border:1px solid var(--gold-faint);transition:transform .4s ease, border-color .4s ease;
+    display:flex;flex-direction:column;
   }
-  .tier::before, .tier::after{
-    content:"";position:absolute;width:18px;height:18px;border:1px solid var(--gold);
-  }
+  .tier::before,.tier::after{content:"";position:absolute;width:16px;height:16px;border:1px solid var(--gold)}
   .tier::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
   .tier::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
   .tier:hover{transform:translateY(-6px);border-color:var(--gold-soft)}
+  .tier.featured{background:linear-gradient(180deg, #221d12 0%, #181612 100%);border-color:var(--gold)}
+  .tier .gem{
+    width:42px;height:42px;display:block;margin:0 auto 18px;color:var(--gold);
+  }
+  .tier .name{font-family:var(--serif);font-size:34px;letter-spacing:.06em;text-align:center;line-height:1;color:var(--ivory)}
+  .tier .roman{text-align:center;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:13px;letter-spacing:.2em;margin-top:8px}
+  .tier .price{text-align:center;margin:24px 0 4px;font-family:var(--serif);font-weight:300;font-size:36px;letter-spacing:.02em;line-height:1;color:var(--ivory)}
+  .tier .price .unit{font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,239,233,.55);display:block;margin-top:8px}
+  .tier .vat{text-align:center;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+  .tier .rule{height:1px;background:var(--gold-line);margin:20px 0}
+  .tier .access{
+    text-align:center;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);
+    letter-spacing:.04em;line-height:1.4;
+  }
+  .tier ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin:20px 0 28px;flex:1}
+  .tier ul li{display:flex;gap:14px;font-size:12px;color:rgba(242,239,233,.82);line-height:1.6;align-items:flex-start}
+  .tier ul li::before{content:"";flex:0 0 10px;height:1px;background:var(--gold);margin-top:9px}
+  .tier ul li strong{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400;font-size:13px;display:block;margin-bottom:2px}
+  .tier .cta{display:flex;justify-content:center}
   .tier .feature-tag{
     position:absolute;top:-12px;left:50%;transform:translateX(-50%);
-    background:var(--gold);color:var(--charcoal);
+    background:var(--gold);color:#171717;
     font-size:9px;letter-spacing:.4em;text-transform:uppercase;padding:5px 14px;
   }
-  .tier .crest{width:48px;height:48px;color:var(--gold);margin:0 auto 18px;display:block}
-  .tier .name{font-family:var(--serif);font-size:42px;letter-spacing:.06em;text-align:center;line-height:1}
-  .tier .roman{text-align:center;font-family:var(--serif);font-style:italic;color:var(--gold);margin-top:8px;font-size:14px;letter-spacing:.2em}
-  .tier .price{
-    text-align:center;margin:28px 0 4px;
-    font-family:var(--serif);font-weight:300;font-size:54px;letter-spacing:.02em;line-height:1;
-  }
-  .tier .price .unit{font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,239,233,.6);display:block;margin-top:8px}
-  .tier .price-aux{
-    text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;
-    color:var(--gold);margin-bottom:32px;
-  }
-  .tier .rule{height:1px;background:var(--gold-line);margin:28px 0}
-  .tier ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
-  .tier ul li{display:flex;gap:14px;font-size:13px;color:rgba(242,239,233,.78);line-height:1.55;align-items:flex-start}
-  .tier ul li::before{
-    content:"";flex:0 0 10px;height:10px;margin-top:6px;
-    background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
-  }
-  .tier .cta{display:flex;justify-content:center}
-  .tier.featured{background:linear-gradient(180deg, #1e1f24 0%, #15171b 100%);border-color:var(--gold)}
 
-  /* Benefits matrix */
-  .matrix{padding:140px 56px;background:var(--charcoal)}
-  .matrix .head{margin-bottom:56px}
-  .matrix-table{
-    max-width:1100px;margin:0 auto;
-    border-top:1px solid var(--gold-line);
-  }
-  .matrix-row{
-    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
-    padding:22px 0;border-bottom:1px solid var(--gold-line);
-    align-items:center;
-  }
+  /* ─── BENEFITS MATRIX ─── */
+  .matrix{padding:140px 56px;background:#171717}
+  .matrix .head{margin-bottom:56px;text-align:center}
+  .matrix h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .matrix h2 em{font-style:italic;color:var(--gold)}
+  .matrix-table{max-width:1280px;margin:0 auto;border-top:1px solid var(--gold-line)}
+  .matrix-row{display:grid;grid-template-columns:1.4fr repeat(5, 1fr);padding:18px 0;border-bottom:1px solid var(--gold-line);align-items:center;gap:12px}
   .matrix-row.head-row{border-bottom-color:var(--gold)}
-  .matrix-row .label{
-    font-family:var(--serif);font-size:18px;letter-spacing:.02em;
-  }
-  .matrix-row.head-row .label{
-    font-size:10px;letter-spacing:.36em;text-transform:uppercase;
-    color:rgba(242,239,233,.55);font-family:var(--sans);
-  }
-  .matrix-row .col{
-    text-align:center;font-size:13px;color:rgba(242,239,233,.8);
-    letter-spacing:.04em;
-  }
-  .matrix-row.head-row .col{
-    font-family:var(--serif);font-size:20px;letter-spacing:.06em;color:var(--gold);
-  }
-  .matrix-row .col.dot::before{
-    content:"";display:inline-block;width:8px;height:8px;background:var(--gold);
-    clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
-  }
-  .matrix-row .col.dash{color:rgba(242,239,233,.3)}
+  .matrix-row .label{font-family:var(--serif);font-size:16px;letter-spacing:.02em;color:var(--ivory)}
+  .matrix-row.head-row .label{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.55);font-family:var(--sans)}
+  .matrix-row .col{text-align:center;font-family:var(--sans);font-size:13px;color:rgba(242,239,233,.82);letter-spacing:.02em}
+  .matrix-row.head-row .col{font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--gold)}
 
-  /* Application */
-  .apply{padding:140px 56px;background:var(--graphite);border-top:1px solid var(--gold-faint)}
-  .apply .card{
-    max-width:880px;margin:0 auto;background:var(--graphite-2);
-    padding:64px 56px;position:relative;border:1px solid var(--gold-faint);
-  }
-  .apply .card::before, .apply .card::after{
-    content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold);
-  }
+  /* ─── APPLY ─── */
+  .apply{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .apply .head{text-align:center;margin-bottom:60px}
+  .apply h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,84px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .apply h2 em{font-style:italic;color:var(--gold)}
+  .apply .lede{margin:28px auto 0;max-width:580px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
+  .apply .card{max-width:880px;margin:0 auto;background:#1c1c1c;padding:56px;position:relative;border:1px solid var(--gold-faint)}
+  .apply .card::before,.apply .card::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold)}
   .apply .card::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
   .apply .card::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
-  .apply .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .apply .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
   .field{display:flex;flex-direction:column;gap:10px}
   .field label{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
-  .field input, .field select{
-    background:transparent;border:0;border-bottom:1px solid var(--gold-line);
-    padding:10px 0 12px;color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:15px;
-    outline:none;transition:border-color .25s;appearance:none;
-  }
-  .field input:focus, .field select:focus{border-bottom-color:var(--gold)}
-  .field select{
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23CBA66A' stroke-width='1' fill='none'/></svg>");
-    background-repeat:no-repeat;background-position:right .25rem center;padding-right:20px;
-  }
-  .field select option{background:var(--graphite);color:var(--ivory)}
+  .field input,.field select{background:transparent;border:0;border-bottom:1px solid var(--gold-line);padding:10px 0 12px;color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:15px;outline:none;appearance:none}
+  .field input:focus,.field select:focus{border-bottom-color:var(--gold)}
+  .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23CBA66A' stroke-width='1' fill='none'/></svg>");background-repeat:no-repeat;background-position:right .25rem center;padding-right:20px}
+  .field select option{background:#171717;color:var(--ivory)}
   .apply .actions{margin-top:48px;display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--gold-faint);gap:24px;flex-wrap:wrap}
   .apply .hint{font-size:11px;letter-spacing:.18em;color:rgba(242,239,233,.55)}
   .apply .confirmation{display:none;text-align:center;padding-top:24px}
   .apply .confirmation.show{display:block}
 
+  @media (max-width:1280px){
+    .tier-grid{grid-template-columns:repeat(3,1fr)}
+    .matrix-row{grid-template-columns:1.2fr repeat(5, 1fr);font-size:11px}
+    .matrix-row .label{font-size:14px}
+  }
   @media (max-width:1100px){
+    .joining .wrap{grid-template-columns:1fr;gap:48px}
+    .card-showcase .wrap{grid-template-columns:1fr;gap:48px}
+    .mcard{transform:rotate(0deg)}
+    .cls-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .step{border-left:0;border-top:1px solid var(--gold-line)}
     .step:first-child{border-top:0}
+    .tier-grid{grid-template-columns:repeat(2,1fr)}
+    .matrix-row{grid-template-columns:1.6fr repeat(5, 1fr);gap:8px}
+    .apply .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .m-hero{padding:140px 22px 60px}
+    .philosophy,.joining,.card-showcase,.classes-explainer,.how,.tiers,.matrix,.apply{padding:80px 22px}
+    .mcard{padding:28px}
+    .mcard .wordmark{font-size:14px}
     .tier-grid{grid-template-columns:1fr;max-width:520px}
-    .matrix-row{grid-template-columns:1.4fr repeat(3,1fr);font-size:12px}
-    .apply .field-grid{grid-template-columns:1fr}
+    .matrix-table{font-size:11px;overflow-x:auto;display:block}
+    .matrix-row{grid-template-columns:1.5fr repeat(5, minmax(50px, 1fr));min-width:640px}
+    .apply .card{padding:48px 24px}
   }
 </style>
 </head>
@@ -190,214 +274,336 @@
     <svg class="corner br"><use href="#deco-corner"/></svg>
   </div>
   <div class="inner">
-    <span class="eyebrow" style="display:block;margin-bottom:18px">By Invitation · By Application</span>
+    <span class="eyebrow" style="display:block;margin-bottom:18px">A private luxury collective</span>
     <h1><em>Membership.</em></h1>
-    <p class="sub">The keys, the rooms, the routes</p>
+    <p class="sub">Access · Without Compromise</p>
+    <p class="body">An elite membership ecosystem reserved for the upper echelon of society. Unrestricted interchange between supercars, hypercars and luxury SUVs — delivered with discretion, across the United Kingdom.</p>
   </div>
 </header>
 
-<!-- The Card — ivory showcase -->
-<section class="card-show" data-screen-label="Member card">
+<!-- PHILOSOPHY -->
+<section class="philosophy" data-screen-label="Philosophy">
+  <div class="wrap">
+    <blockquote>"True luxury is not ownership — it is <em>unrestricted access.</em>"</blockquote>
+    <cite>— The Elysium Philosophy</cite>
+  </div>
+</section>
+
+<!-- ════ MEMBERSHIP CARD SHOWCASE ════ -->
+<section class="card-showcase" data-screen-label="Card">
   <div class="wrap">
     <div>
       <span class="eyebrow">The Member's Card</span>
-      <h2 style="margin-top:18px">A monogrammed&nbsp;key,<br/>quietly carried.</h2>
-      <div class="rule-short" style="margin-top:32px;background:#8a6a36"></div>
-      <p class="body" style="margin-top:28px;max-width:480px">Each member is given a card and a leather tag, hand‑stamped at the house. It opens the concierge line, the doors that don't open for everyone, and — quietly — the collection.</p>
-      <ul class="benefits">
+      <h2 style="margin-top:18px">A monogrammed&nbsp;<em>key.</em></h2>
+      <p class="body">Each member receives a hand-stamped numbered card and a Florentine leather tag — pressed at the house. It opens the concierge line, the private viewings, and the doors that do not open for everyone.</p>
+      <ul class="perks-mini">
         <li>Hand-stamped serial, never reissued</li>
-        <li>One named specialist, on the back, in italic</li>
-        <li>Presented at the house, in confidence</li>
+        <li>Florentine leather tag, monogrammed</li>
+        <li>Presented at the Welcome Experience Day</li>
+        <li>Direct concierge line printed on the reverse</li>
       </ul>
     </div>
-    <div class="card-img">
-      <span class="badge">By Appointment</span>
-      <img src="images/membership-card.png" alt="Elysium membership card" />
+    <div class="mcard-row">
+      <div class="mcard" id="mcard">
+        <svg class="corner tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="corner tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="corner bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="corner br"><use href="#deco-corner-sm"/></svg>
+        <div class="head-row">
+          <div class="wordmark">ELYSIUM<span class="tag">Club Hub · By Invitation</span></div>
+          <div class="tier-badge">— Tier —<span class="name" id="mcard-name">Ruby</span></div>
+        </div>
+        <svg class="crest"><use href="#crest"/></svg>
+        <div class="foot">
+          <div class="number">N° 0042 · 2026</div>
+          <div class="since">Member since<span class="v">MMXXVI</span></div>
+        </div>
+      </div>
+      <div class="mcard-tiers" id="mcard-tiers">
+        <button data-tier="Sapphire">Sapphire</button>
+        <button data-tier="Emerald">Emerald</button>
+        <button class="active" data-tier="Ruby">Ruby</button>
+        <button data-tier="Diamond">Diamond</button>
+        <button data-tier="Obsidian">Obsidian</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- How it works -->
+<!-- JOINING FEE -->
+<section class="joining" data-screen-label="Joining fee">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The Joining Fee</span>
+      <h2 style="margin-top:18px">A single&nbsp;<em>handshake.</em></h2>
+      <div class="price-line">£2,750<span class="unit">+ VAT</span></div>
+      <p class="body">A one-off joining fee secures lifetime access to the Elysium ecosystem. It includes fully comprehensive insurance with a leading market underwriter, and your Welcome Member Experience Day — the way we introduce ourselves, in person.</p>
+    </div>
+    <div>
+      <div class="perks">
+        <div class="perk">
+          <span class="n">I.</span>
+          <span class="t">Welcome Member Experience Day<span class="d">A four-hour drive with one of our professional drivers, on a route of your choosing.</span></span>
+          <span class="v">Included</span>
+        </div>
+        <div class="perk">
+          <span class="n">II.</span>
+          <span class="t">All-expenses dinner<span class="d">At one of our partnering restaurants, to conclude the experience.</span></span>
+          <span class="v">Included</span>
+        </div>
+        <div class="perk">
+          <span class="n">III.</span>
+          <span class="t">Fully comprehensive insurance<span class="d">Through a leading market underwriter, across every motorcar in the fleet.</span></span>
+          <span class="v">Included</span>
+        </div>
+        <div class="perk">
+          <span class="n">IV.</span>
+          <span class="t">Concierge enrolment<span class="d">Your named specialist, available 24 hours a day for the duration of your membership.</span></span>
+          <span class="v">Included</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ VEHICLE CLASSES EXPLAINER ════ -->
+<section class="classes-explainer" data-screen-label="Vehicle classes">
+  <div class="head">
+    <span class="eyebrow">The Fleet · Three classes</span>
+    <h2>Where your<br/>tier <em>opens.</em></h2>
+    <p class="lede">Our fleet is organised into three classes. Membership tiers grant graduated access — with single-use day limits that scale with the rarity of each motorcar.</p>
+  </div>
+  <div class="cls-grid">
+    <div class="cls-card">
+      <div class="roman">— Class I —</div>
+      <h3>Foundation Fleet</h3>
+      <div class="limit">28-day single use</div>
+      <div class="desc">Luxury supercars, executive SUVs and grand tourers built for daily use — the bedrock of any membership tier.</div>
+      <div class="examples"><strong>Examples</strong>Audi R8 Spyder · Bentley GTC · Lamborghini Huracán EVO · McLaren 720S · Mercedes G63 AMG</div>
+    </div>
+    <div class="cls-card">
+      <div class="roman">— Class II —</div>
+      <h3>Performance Fleet</h3>
+      <div class="limit">14-day single use</div>
+      <div class="desc">Ferrari V8s, Lamborghini Huracán STO, and the full Rolls-Royce range. For occasions of statement.</div>
+      <div class="examples"><strong>Examples</strong>Ferrari 488 Spyder · Huracán STO · Cullinan (Black Badge) · Phantom · Spectre · Ghost</div>
+    </div>
+    <div class="cls-card">
+      <div class="roman">— Class III —</div>
+      <h3>Hypercar Fleet</h3>
+      <div class="limit">3-day single use</div>
+      <div class="desc">The pinnacle. Limited-production hypercars, reserved for short intentional drives.</div>
+      <div class="examples"><strong>Examples</strong>Ferrari SF90 Stradale &amp; Spider · Lamborghini Revuelto · Aventador SVJ · 911 GT3 RS</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
 <section class="how" data-screen-label="How it works">
-  <div class="container">
-    <div class="head">
-      <span class="eyebrow">How it works</span>
-      <h2 class="display">A house, joined&nbsp;quietly.</h2>
-      <svg style="width:48px;height:8px;color:var(--gold);margin-top:8px"><use href="#rule-orn"/></svg>
+  <div class="head">
+    <span class="eyebrow">How it works</span>
+    <h2>A house, joined&nbsp;<em>quietly.</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">I.</div>
+      <div class="name">Apply</div>
+      <p class="desc">A short note of intent. A specialist will respond within the week, in confidence.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="num">I.</div>
-        <div class="name">Apply</div>
-        <p class="desc">A short note of intent. A specialist will respond within the week, in confidence.</p>
-      </div>
-      <div class="step">
-        <div class="num">II.</div>
-        <div class="name">A conversation</div>
-        <p class="desc">We meet — at the house, or wherever you keep your evenings. The fit is mutual.</p>
-      </div>
-      <div class="step">
-        <div class="num">III.</div>
-        <div class="name">The key</div>
-        <p class="desc">A monogrammed leather tag, the concierge line, and the run of the collection.</p>
-      </div>
+    <div class="step">
+      <div class="num">II.</div>
+      <div class="name">A conversation</div>
+      <p class="desc">We meet — at the house, or wherever you keep your evenings. The fit is mutual.</p>
+    </div>
+    <div class="step">
+      <div class="num">III.</div>
+      <div class="name">The key</div>
+      <p class="desc">Joining fee settled, the Welcome Experience Day arranged, and the collection at your disposal.</p>
     </div>
   </div>
 </section>
 
-<!-- Tiers -->
+<!-- TIERS -->
 <section class="tiers" data-screen-label="Tiers">
-  <div class="container">
-    <div class="head">
-      <span class="eyebrow">The Tiers</span>
-      <h2 class="display">Three keys.<br/>Three afternoons.</h2>
-      <p class="body">All memberships are annual, by application, and renewable by invitation. Pricing inclusive of insurance, delivery and concierge.</p>
+  <div class="head">
+    <span class="eyebrow">Five Tiers · By application</span>
+    <h2>Choose your<br/><em>standard.</em></h2>
+    <p class="lede">All tiers operate on twelve-month terms, with single-use maximums of 28 days (Class I), 14 days (Class II) and 3 days (Class III).</p>
+  </div>
+
+  <div class="tier-grid">
+
+    <!-- Sapphire -->
+    <div class="tier">
+      <svg class="gem" viewBox="0 0 42 42" fill="none"><path d="M21 4 L37 16 L29 36 L13 36 L5 16 Z" stroke="currentColor" stroke-width="1.2"/><path d="M5 16 L37 16 M13 36 L21 4 L29 36" stroke="currentColor" stroke-width="0.8"/></svg>
+      <div class="name">Sapphire</div>
+      <div class="roman">— I —</div>
+      <div class="price">£17,995<span class="unit">+ VAT / annum</span></div>
+      <div class="vat">Joining fee · £2,750</div>
+      <div class="rule"></div>
+      <div class="access">Class I access</div>
+      <ul>
+        <li><strong>15 days</strong> Vehicle usage, annual</li>
+        <li><strong>750 mi</strong> Total mileage limit</li>
+        <li><strong>4×</strong> Vehicle interchange allowance</li>
+        <li><strong>Class I</strong> Ferrari 488 Spyder · G63 AMG (E1)</li>
+      </ul>
+      <div class="cta"><a class="btn-deco" href="#apply">Apply</a></div>
     </div>
 
-    <div class="tier-grid">
-      <div class="tier">
-        <svg class="crest"><use href="#crest"/></svg>
-        <div class="name">Sand</div>
-        <div class="roman">— I —</div>
-        <div class="price">£12,000<span class="unit">per annum</span></div>
-        <div class="price-aux">Joining fee £2,500</div>
-        <div class="rule"></div>
-        <ul>
-          <li>Six days of driving, drawn from the collection</li>
-          <li>Concierge line, weekdays</li>
-          <li>Single-city delivery — your choice of house</li>
-          <li>Standard insurance, full tank</li>
-          <li>Guest of the house at members' suppers</li>
-        </ul>
-        <div class="cta"><a class="btn-deco" href="#apply">Apply</a></div>
-      </div>
-
-      <div class="tier featured">
-        <span class="feature-tag">Most Requested</span>
-        <svg class="crest"><use href="#crest"/></svg>
-        <div class="name">Gold</div>
-        <div class="roman">— II —</div>
-        <div class="price">£32,000<span class="unit">per annum</span></div>
-        <div class="price-aux">Joining fee £5,000</div>
-        <div class="rule"></div>
-        <ul>
-          <li>Twenty days of driving, supercars included</li>
-          <li>Concierge line, 24 hours, named specialist</li>
-          <li>Cross-border delivery — Europe-wide</li>
-          <li>Composed routing, included by request</li>
-          <li>Priority on launches and new arrivals</li>
-          <li>Two guest keys for the season</li>
-        </ul>
-        <div class="cta"><a class="btn-solid" href="#apply">Apply</a></div>
-      </div>
-
-      <div class="tier">
-        <svg class="crest"><use href="#crest"/></svg>
-        <div class="name">Ivory</div>
-        <div class="roman">— III —</div>
-        <div class="price">By&nbsp;Invitation<span class="unit">private terms</span></div>
-        <div class="price-aux">From £85,000 per annum</div>
-        <div class="rule"></div>
-        <ul>
-          <li>Unlimited use of the collection, all marques</li>
-          <li>Garaged car of choice, six months at a time</li>
-          <li>Chauffeur on retainer, by arrangement</li>
-          <li>House-organised journeys — Como to Mont&nbsp;Blanc</li>
-          <li>Atelier visits, private viewings, marque events</li>
-          <li>Discretion clauses written into contract</li>
-        </ul>
-        <div class="cta"><a class="btn-deco" href="#apply">Enquire</a></div>
-      </div>
+    <!-- Emerald -->
+    <div class="tier">
+      <svg class="gem" viewBox="0 0 42 42" fill="none"><path d="M21 4 L37 16 L29 36 L13 36 L5 16 Z" stroke="currentColor" stroke-width="1.2"/><path d="M11 14 L31 14 L34 22 L29 32 L13 32 L8 22 Z" stroke="currentColor" stroke-width="0.8"/></svg>
+      <div class="name">Emerald</div>
+      <div class="roman">— II —</div>
+      <div class="price">£29,995<span class="unit">+ VAT / annum</span></div>
+      <div class="vat">Joining fee · £2,750</div>
+      <div class="rule"></div>
+      <div class="access">Class I &amp; II access</div>
+      <ul>
+        <li><strong>30 days</strong> 10 Class II + 20 Class I</li>
+        <li><strong>1,500 mi</strong> Total mileage limit</li>
+        <li><strong>6×</strong> Vehicle interchange allowance</li>
+        <li><strong>Class II</strong> Rolls Cullinan · Huracán STO</li>
+      </ul>
+      <div class="cta"><a class="btn-deco" href="#apply">Apply</a></div>
     </div>
+
+    <!-- Ruby (Featured) -->
+    <div class="tier featured">
+      <span class="feature-tag">Most Requested</span>
+      <svg class="gem" viewBox="0 0 42 42" fill="none"><path d="M21 4 L37 16 L29 36 L13 36 L5 16 Z" stroke="currentColor" stroke-width="1.2"/><path d="M21 4 L21 36 M5 16 L37 16" stroke="currentColor" stroke-width="0.8"/><path d="M13 16 L21 36 L29 16" stroke="currentColor" stroke-width="0.8"/></svg>
+      <div class="name">Ruby</div>
+      <div class="roman">— III —</div>
+      <div class="price">£55,995<span class="unit">+ VAT / annum</span></div>
+      <div class="vat">Joining fee · £2,750</div>
+      <div class="rule"></div>
+      <div class="access">All three classes</div>
+      <ul>
+        <li><strong>60 days</strong> 3 Class III + 20 Class II + remainder Class I</li>
+        <li><strong>3,000 mi</strong> Total mileage limit</li>
+        <li><strong>9×</strong> Vehicle interchange allowance</li>
+        <li><strong>Class III</strong> Lamborghini Revuelto · Rolls Spectre (BB)</li>
+      </ul>
+      <div class="cta"><a class="btn-solid" href="#apply">Apply</a></div>
+    </div>
+
+    <!-- Diamond -->
+    <div class="tier">
+      <svg class="gem" viewBox="0 0 42 42" fill="none"><path d="M21 3 L36 18 L21 39 L6 18 Z" stroke="currentColor" stroke-width="1.2"/><path d="M6 18 L36 18 M14 18 L21 3 L28 18 M14 18 L21 39 L28 18" stroke="currentColor" stroke-width="0.7"/></svg>
+      <div class="name">Diamond</div>
+      <div class="roman">— IV —</div>
+      <div class="price">£94,995<span class="unit">+ VAT / annum</span></div>
+      <div class="vat">Joining fee · £2,750</div>
+      <div class="rule"></div>
+      <div class="access">All three classes</div>
+      <ul>
+        <li><strong>120 days</strong> 6 Class III + 40 Class II + remainder Class I</li>
+        <li><strong>6,000 mi</strong> Total mileage limit</li>
+        <li><strong>17×</strong> Vehicle interchange allowance</li>
+        <li><strong>Concierge</strong> Named specialist, 24 hours</li>
+      </ul>
+      <div class="cta"><a class="btn-deco" href="#apply">Apply</a></div>
+    </div>
+
+    <!-- Obsidian -->
+    <div class="tier">
+      <svg class="gem" viewBox="0 0 42 42" fill="none"><path d="M21 3 L36 14 L34 30 L21 39 L8 30 L6 14 Z" stroke="currentColor" stroke-width="1.2"/><path d="M21 3 L21 39 M8 30 L34 30 M6 14 L36 14" stroke="currentColor" stroke-width="0.7"/></svg>
+      <div class="name">Obsidian</div>
+      <div class="roman">— V —</div>
+      <div class="price">£164,995<span class="unit">+ VAT / annum</span></div>
+      <div class="vat">Joining fee · £2,750</div>
+      <div class="rule"></div>
+      <div class="access">All three classes</div>
+      <ul>
+        <li><strong>365 days</strong> 9 Class III + remainder Class I &amp; II</li>
+        <li><strong>12,000 mi</strong> Total mileage limit</li>
+        <li><strong>52×</strong> Vehicle interchange allowance</li>
+        <li><strong>Priority</strong> First access to new arrivals &amp; events</li>
+      </ul>
+      <div class="cta"><a class="btn-deco" href="#apply">Apply</a></div>
+    </div>
+
   </div>
 </section>
 
-<!-- Matrix -->
-<section class="matrix" data-screen-label="Benefits matrix">
-  <div class="container">
-    <div class="head">
-      <span class="eyebrow">Benefits, side by side</span>
-      <h2 class="display">A comparison.</h2>
+<!-- BENEFITS MATRIX -->
+<section class="matrix" data-screen-label="Matrix">
+  <div class="head">
+    <span class="eyebrow">Benefits, side by side</span>
+    <h2>A <em>comparison.</em></h2>
+  </div>
+  <div class="matrix-table">
+    <div class="matrix-row head-row">
+      <div class="label">Benefit</div>
+      <div class="col">Sapphire</div>
+      <div class="col">Emerald</div>
+      <div class="col">Ruby</div>
+      <div class="col">Diamond</div>
+      <div class="col">Obsidian</div>
     </div>
-    <div class="matrix-table">
-      <div class="matrix-row head-row">
-        <div class="label">Benefit</div>
-        <div class="col">Sand</div>
-        <div class="col">Gold</div>
-        <div class="col">Ivory</div>
-      </div>
-      <div class="matrix-row"><div class="label">Days of driving, per annum</div><div class="col">6</div><div class="col">20</div><div class="col">Unlimited</div></div>
-      <div class="matrix-row"><div class="label">Supercars in scope</div><div class="col dash">—</div><div class="col dot"></div><div class="col dot"></div></div>
-      <div class="matrix-row"><div class="label">Cross-border delivery</div><div class="col dash">—</div><div class="col dot"></div><div class="col dot"></div></div>
-      <div class="matrix-row"><div class="label">Concierge line</div><div class="col">Weekdays</div><div class="col">24 hour</div><div class="col">Named</div></div>
-      <div class="matrix-row"><div class="label">Composed routing</div><div class="col dash">—</div><div class="col dot"></div><div class="col dot"></div></div>
-      <div class="matrix-row"><div class="label">Garaged motorcar (6 months)</div><div class="col dash">—</div><div class="col dash">—</div><div class="col dot"></div></div>
-      <div class="matrix-row"><div class="label">Chauffeur on retainer</div><div class="col dash">—</div><div class="col dash">—</div><div class="col dot"></div></div>
-      <div class="matrix-row"><div class="label">Guest keys for the season</div><div class="col">—</div><div class="col">2</div><div class="col">4</div></div>
-      <div class="matrix-row"><div class="label">Members' suppers</div><div class="col">Guest</div><div class="col dot"></div><div class="col dot"></div></div>
-    </div>
+    <div class="matrix-row"><div class="label">Days of usage, annual</div><div class="col">15</div><div class="col">30</div><div class="col">60</div><div class="col">120</div><div class="col">365</div></div>
+    <div class="matrix-row"><div class="label">Mileage limit</div><div class="col">750</div><div class="col">1,500</div><div class="col">3,000</div><div class="col">6,000</div><div class="col">12,000</div></div>
+    <div class="matrix-row"><div class="label">Vehicle interchanges</div><div class="col">4×</div><div class="col">6×</div><div class="col">9×</div><div class="col">17×</div><div class="col">52×</div></div>
+    <div class="matrix-row"><div class="label">Class I access</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
+    <div class="matrix-row"><div class="label">Class II access</div><div class="col">—</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
+    <div class="matrix-row"><div class="label">Class III access</div><div class="col">—</div><div class="col">—</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
+    <div class="matrix-row"><div class="label">Class III days included</div><div class="col">—</div><div class="col">—</div><div class="col">3</div><div class="col">6</div><div class="col">9</div></div>
+    <div class="matrix-row"><div class="label">Fully comprehensive insurance</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
+    <div class="matrix-row"><div class="label">Welcome Experience Day</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
+    <div class="matrix-row"><div class="label">Named concierge</div><div class="col">—</div><div class="col">—</div><div class="col">●</div><div class="col">●</div><div class="col">●</div></div>
   </div>
 </section>
 
-<!-- Application -->
+<!-- APPLY -->
 <section class="apply" id="apply" data-screen-label="Apply">
-  <div class="container">
-    <div class="head">
-      <span class="eyebrow">Application</span>
-      <h2 class="display">A note of&nbsp;intent.</h2>
-      <p class="body">A short conversation follows. We treat every application in confidence.</p>
-    </div>
-
-    <form class="card" id="apply-form" autocomplete="off">
-      <div class="field-grid">
-        <div class="field">
-          <label for="name">Full name</label>
-          <input id="name" type="text" placeholder="As on your passport" required />
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" type="email" placeholder="you@domain.com" required />
-        </div>
-        <div class="field">
-          <label for="phone">Telephone</label>
-          <input id="phone" type="tel" placeholder="+44 …" />
-        </div>
-        <div class="field">
-          <label for="tier">Tier</label>
-          <select id="tier" required>
-            <option value="">Select a tier</option>
-            <option>Sand — £12,000 / annum</option>
-            <option>Gold — £32,000 / annum</option>
-            <option>Ivory — By invitation</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="city">Preferred house</label>
-          <select id="city">
-            <option>London — Mayfair</option>
-            <option>Paris — VIIIᵉ</option>
-            <option>Monaco — Monte-Carlo</option>
-            <option>Como — Bellagio</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="ref">Referred by</label>
-          <input id="ref" type="text" placeholder="Optional" />
-        </div>
-      </div>
-      <div class="actions">
-        <span class="hint">A specialist responds within the week, in confidence.</span>
-        <button class="btn-solid" type="submit">
-          Submit application
-          <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
-        </button>
-      </div>
-      <div class="confirmation" id="apply-confirm">
-        <div class="display" style="font-size:32px;color:var(--gold);margin-bottom:12px">Thank you.</div>
-        <p class="body">Your application has been received in confidence. A specialist will be in touch within the week.</p>
-      </div>
-    </form>
+  <div class="head">
+    <span class="eyebrow">By application</span>
+    <h2>A note of&nbsp;<em>intent.</em></h2>
+    <p class="lede">A short conversation follows. We treat every application in confidence — and respond within the week.</p>
   </div>
+
+  <form class="card" id="apply-form" autocomplete="off">
+    <div class="grid">
+      <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="As on your passport" required /></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@domain.com" required /></div>
+      <div class="field"><label for="phone">Telephone</label><input id="phone" type="tel" placeholder="+44 …" /></div>
+      <div class="field">
+        <label for="tier">Tier of interest</label>
+        <select id="tier" required>
+          <option value="">Select a tier</option>
+          <option>Sapphire — £17,995 + VAT</option>
+          <option>Emerald — £29,995 + VAT</option>
+          <option>Ruby — £55,995 + VAT</option>
+          <option>Diamond — £94,995 + VAT</option>
+          <option>Obsidian — £164,995 + VAT</option>
+          <option>I would like a recommendation</option>
+        </select>
+      </div>
+      <div class="field"><label for="ref">Referred by</label><input id="ref" type="text" placeholder="Optional" /></div>
+      <div class="field"><label for="city">Preferred delivery region</label>
+        <select id="city">
+          <option>London</option>
+          <option>Greater London &amp; the Home Counties</option>
+          <option>The Cotswolds</option>
+          <option>The Borders &amp; Edinburgh</option>
+          <option>The South West</option>
+          <option>Anywhere, UK-wide</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="hint">A specialist responds within the week, in confidence.</span>
+      <button class="btn-solid" type="submit">
+        Submit application
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
+    <div class="confirmation" id="apply-confirm">
+      <div class="display" style="font-size:32px;color:var(--gold);margin-bottom:12px">Thank you.</div>
+      <p class="body">Your application has been received in confidence. A specialist will be in touch within the week.</p>
+    </div>
+  </form>
 </section>
 
 <div id="footer-host"></div>
@@ -405,12 +611,22 @@
 <script src="partials.js"></script>
 <script>
   mountPartials('membership');
+
+  // Membership card tier toggle
+  const tierBtns = document.getElementById('mcard-tiers');
+  const cardName = document.getElementById('mcard-name');
+  tierBtns.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tierBtns.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    cardName.textContent = b.dataset.tier;
+  });
+
   const f = document.getElementById('apply-form');
   const c = document.getElementById('apply-confirm');
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     c.classList.add('show');
-    f.querySelector('.field-grid').style.opacity='.3';
+    f.querySelector('.grid').style.opacity='.3';
     f.querySelector('.actions').style.display='none';
   });
 </script>

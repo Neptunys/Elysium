@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daily Supercar Rental &amp; Short-Term Lease UK — Elysium Club Hub</title>
+<meta name="description" content="Hire a supercar, hypercar or luxury SUV across the United Kingdom. Daily rental from 24 hours, short-term lease up to one month. Fully insured, hand-delivered. By Elysium Club Hub." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  /* ───────── HERO ───────── */
+  .r-hero{
+    min-height:100vh;padding:140px 56px 80px;position:relative;overflow:hidden;
+    display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:80px;
+    background:#171717;
+  }
+  .r-hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 30% 60%, rgba(203,166,106,.10), transparent 60%);
+    pointer-events:none;
+  }
+  .r-hero .text{position:relative;z-index:2;max-width:680px}
+  .r-hero .badge{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--gold);padding:8px 16px;border:1px solid rgba(203,166,106,.4);
+    background:rgba(0,0,0,.3);
+  }
+  .r-hero .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .r-hero h1{
+    margin-top:28px;
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(56px,8vw,140px);letter-spacing:.01em;line-height:.98;color:var(--ivory);
+  }
+  .r-hero h1 em{font-style:italic;color:var(--gold)}
+  .r-hero .lede{margin-top:32px;max-width:540px;font-size:18px;line-height:1.75;color:rgba(242,239,233,.78)}
+  .r-hero .trust{margin-top:32px;display:flex;gap:32px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,239,233,.55)}
+  .r-hero .trust span{display:inline-flex;align-items:center;gap:10px}
+  .r-hero .trust span::before{content:"";width:8px;height:1px;background:var(--gold)}
+  .r-hero .quick{margin-top:48px;display:flex;gap:18px;flex-wrap:wrap}
+
+  .r-hero .visual{
+    position:relative;z-index:2;
+    aspect-ratio:4/5;max-width:560px;justify-self:end;width:100%;
+    background:#0e0e0e;overflow:hidden;border:1px solid var(--gold-faint);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.6);
+  }
+  .r-hero .visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .r-hero .visual .deco-edge{position:absolute;inset:14px;pointer-events:none;color:var(--gold);z-index:3}
+  .r-hero .visual .deco-edge .e{position:absolute;background:var(--gold);opacity:.7}
+  .r-hero .visual .deco-edge .e.t,.r-hero .visual .deco-edge .e.b{height:1px;left:36px;right:36px}
+  .r-hero .visual .deco-edge .e.t{top:0}.r-hero .visual .deco-edge .e.b{bottom:0}
+  .r-hero .visual .deco-edge .e.l,.r-hero .visual .deco-edge .e.r{width:1px;top:36px;bottom:36px}
+  .r-hero .visual .deco-edge .e.l{left:0}.r-hero .visual .deco-edge .e.r{right:0}
+  .r-hero .visual .deco-edge .c{position:absolute;width:36px;height:36px}
+  .r-hero .visual .deco-edge .c.tl{top:0;left:0}
+  .r-hero .visual .deco-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .r-hero .visual .deco-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .r-hero .visual .deco-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .r-hero .visual .badge-vis{position:absolute;bottom:24px;left:24px;z-index:4;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;letter-spacing:.04em}
+
+  /* ───────── HOW IT WORKS ───────── */
+  .how{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .sec-head{text-align:center;max-width:780px;margin:0 auto 64px}
+  .sec-head .eyebrow{display:block;margin-bottom:18px}
+  .sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:var(--ivory);letter-spacing:.02em}
+  .sec-head h2 em{font-style:italic;color:var(--gold)}
+  .sec-head .lede{margin-top:24px;font-size:16px;line-height:1.85;color:rgba(242,239,233,.7)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1440px;margin:0 auto;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
+  .step{padding:48px 32px;border-left:1px solid var(--gold-line);text-align:left}
+  .step:first-child{border-left:0}
+  .step .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:36px;line-height:1;margin-bottom:18px}
+  .step h3{font-family:var(--serif);font-weight:300;font-size:24px;letter-spacing:.04em;color:var(--ivory);margin-bottom:12px;line-height:1.15}
+  .step p{font-size:13px;color:rgba(242,239,233,.65);line-height:1.7}
+
+  /* ───────── DURATION OPTIONS ───────── */
+  .durations{padding:140px 56px;background:#171717}
+  .dur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto}
+  .dur-card{
+    position:relative;background:#1c1c1c;padding:40px 32px 32px;
+    border:1px solid var(--gold-faint);
+    display:flex;flex-direction:column;
+    transition:transform .4s, border-color .4s;
+  }
+  .dur-card::before,.dur-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+  .dur-card::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .dur-card::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .dur-card:hover{transform:translateY(-4px);border-color:var(--gold-soft)}
+  .dur-card .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.2em}
+  .dur-card .duration{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.5);margin-top:6px}
+  .dur-card h3{font-family:var(--serif);font-weight:300;font-size:38px;letter-spacing:.04em;color:var(--ivory);margin-top:16px;line-height:1}
+  .dur-card .tag{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:16px;letter-spacing:.02em;line-height:1.3}
+  .dur-card ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .dur-card ul li{font-size:13px;color:rgba(242,239,233,.75);line-height:1.5;padding-left:18px;position:relative}
+  .dur-card ul li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:1px;background:var(--gold)}
+  .dur-card .cta{margin-top:24px;padding-top:20px;border-top:1px solid var(--gold-faint)}
+  .dur-card .cta a{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px;transition:gap .25s}
+  .dur-card:hover .cta a{gap:16px}
+  .dur-card .cta a svg{width:16px;height:8px}
+
+  /* ───────── OCCASIONS ───────── */
+  .occasions{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .occ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;max-width:1440px;margin:0 auto}
+  .occ-card{
+    position:relative;aspect-ratio:4/5;overflow:hidden;background:#0e0e0e;
+    border:1px solid var(--gold-faint);
+  }
+  .occ-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s}
+  .occ-card:hover img{transform:scale(1.05)}
+  .occ-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 100%);pointer-events:none}
+  .occ-card .label{position:absolute;left:32px;right:32px;bottom:36px;z-index:2}
+  .occ-card .label .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.2em;display:block;margin-bottom:14px}
+  .occ-card .label .t{font-family:var(--serif);font-size:34px;color:var(--ivory);letter-spacing:.02em;line-height:1.05}
+  .occ-card .label .d{margin-top:14px;font-size:14px;color:rgba(242,239,233,.78);line-height:1.6;max-width:340px}
+  .occ-card .label .examples{margin-top:18px;font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(203,166,106,.7)}
+
+  /* ───────── FLEET TEASER ───────── */
+  .fleet-teaser{padding:140px 56px;background:#171717}
+  .ft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1640px;margin:0 auto;margin-bottom:64px}
+  .ft-card{display:block;cursor:pointer}
+  .ft-card .img{position:relative;aspect-ratio:3/4;background:#0e0e0e;overflow:hidden}
+  .ft-card .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+  .ft-card:hover .img img{transform:scale(1.04)}
+  .ft-card .pill{position:absolute;top:14px;right:14px;font-family:var(--sans);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);padding:4px 10px;border:1px solid rgba(203,166,106,.5);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:2}
+  .ft-card .meta{margin-top:14px;text-align:center}
+  .ft-card .meta .m{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.5)}
+  .ft-card .meta .n{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--ivory);margin-top:4px}
+  .fleet-teaser .cta-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+
+  /* ───────── INCLUDED ───────── */
+  .included{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1440px;margin:0 auto;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
+  .inc{padding:48px 32px;text-align:center;border-left:1px solid var(--gold-line);display:flex;flex-direction:column;align-items:center;gap:18px}
+  .inc:first-child{border-left:0}
+  .inc svg{width:44px;height:44px;color:var(--gold);stroke-width:1.2}
+  .inc .t{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--ivory);line-height:1.15}
+  .inc .d{font-size:13px;color:rgba(242,239,233,.65);line-height:1.7;max-width:220px}
+
+  /* ───────── REQUIREMENTS ───────── */
+  .reqs.section-ivory{padding:140px 56px}
+  .reqs .wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:96px;align-items:center;position:relative;z-index:1}
+  .reqs h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,76px);line-height:1.05;color:#1c1812;letter-spacing:.02em}
+  .reqs h2 em{font-style:italic;color:#8a6a36}
+  .reqs .lede{margin-top:24px;color:rgba(34,28,20,.72);font-size:16px;line-height:1.85;max-width:480px}
+  .reqs .list{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(138,106,54,.4)}
+  .reqs .item{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid rgba(138,106,54,.4);align-items:flex-start}
+  .reqs .item .n{font-family:var(--serif);font-style:italic;color:#8a6a36;font-size:14px;letter-spacing:.2em;padding-top:4px}
+  .reqs .item .t{font-family:var(--serif);font-size:20px;letter-spacing:.02em;color:#1c1812;line-height:1.25}
+  .reqs .item .d{margin-top:6px;font-size:13px;color:rgba(34,28,20,.65);line-height:1.65}
+
+  /* ───────── PROCESS DETAILED ───────── */
+  .process{padding:140px 56px;background:#171717}
+  .process .timeline{max-width:920px;margin:0 auto;position:relative;padding-left:60px}
+  .process .timeline::before{content:"";position:absolute;left:24px;top:20px;bottom:20px;width:1px;background:var(--gold-line)}
+  .process .stage{position:relative;padding:28px 0 28px;border-bottom:1px solid var(--gold-faint)}
+  .process .stage:last-child{border-bottom:0}
+  .process .stage::before{content:"";position:absolute;left:-44px;top:40px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+  .process .stage .time{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.18em;margin-bottom:10px}
+  .process .stage h3{font-family:var(--serif);font-weight:300;font-size:26px;letter-spacing:.02em;color:var(--ivory);margin-bottom:10px;line-height:1.2}
+  .process .stage p{font-size:14px;color:rgba(242,239,233,.7);line-height:1.75;max-width:600px}
+
+  /* ───────── PRICING TRANSPARENCY ───────── */
+  .pricing{padding:140px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .pricing .wrap{max-width:1080px;margin:0 auto}
+  .pricing .ptable{margin-top:48px;border-top:1px solid var(--gold-line)}
+  .pricing .prow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--gold-line);align-items:baseline}
+  .pricing .prow.head-row{border-bottom-color:var(--gold)}
+  .pricing .prow .k{font-family:var(--serif);font-size:18px;color:var(--ivory);letter-spacing:.02em}
+  .pricing .prow.head-row .k{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.55)}
+  .pricing .prow .col{text-align:right;font-family:var(--sans);font-size:13px;color:rgba(242,239,233,.78);letter-spacing:.02em}
+  .pricing .prow.head-row .col{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:16px;letter-spacing:.04em;text-align:right}
+  .pricing .note{margin-top:24px;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:rgba(242,239,233,.5);line-height:1.7;text-align:center}
+
+  /* ───────── MEMBERSHIP HINT ───────── */
+  .member-hint{padding:160px 56px;background:#171717;text-align:center;border-top:1px solid var(--gold-faint)}
+  .member-hint .inner{
+    max-width:880px;margin:0 auto;position:relative;
+    padding:64px 56px;border:1px solid var(--gold-faint);background:#1c1c1c;
+  }
+  .member-hint .inner::before,.member-hint .inner::after{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--gold)}
+  .member-hint .inner::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+  .member-hint .inner::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+  .member-hint h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.8vw,68px);line-height:1.05;color:var(--ivory);letter-spacing:.02em;margin-top:18px}
+  .member-hint h2 em{font-style:italic;color:var(--gold)}
+  .member-hint p{margin:24px auto 0;max-width:540px;font-size:15px;color:rgba(242,239,233,.72);line-height:1.85}
+  .member-hint .cta-row{margin-top:40px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+
+  /* ───────── FAQ ───────── */
+  .faq{padding:140px 56px;background:#171717}
+  .faq .list{max-width:920px;margin:0 auto;border-top:1px solid var(--gold-line)}
+  .faq-item{border-bottom:1px solid var(--gold-line)}
+  .faq-q{
+    width:100%;text-align:left;padding:28px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--serif);font-size:24px;letter-spacing:.02em;color:var(--ivory);
+    cursor:pointer;line-height:1.3;gap:24px;
+  }
+  .faq-q .plus{flex:0 0 16px;color:var(--gold);font-family:var(--serif);font-size:32px;transition:transform .3s;line-height:1}
+  .faq-item.open .plus{transform:rotate(45deg)}
+  .faq-a{overflow:hidden;max-height:0;transition:max-height .4s ease, padding .3s ease}
+  .faq-item.open .faq-a{max-height:400px;padding:0 0 28px}
+  .faq-a p{font-size:15px;color:rgba(242,239,233,.7);line-height:1.85;max-width:720px}
+
+  /* ───────── CLOSER ───────── */
+  .closer{padding:180px 56px;background:#171717;text-align:center;border-top:1px solid var(--gold-faint)}
+  .closer h2{font-family:var(--serif);font-weight:300;font-size:clamp(56px,7vw,128px);line-height:1;color:var(--ivory);letter-spacing:.02em}
+  .closer h2 em{font-style:italic;color:var(--gold)}
+  .closer .lede{margin:36px auto 0;max-width:540px;color:rgba(242,239,233,.7);font-size:17px;line-height:1.85}
+  .closer .cta-row{margin-top:48px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:1100px){
+    .r-hero{grid-template-columns:1fr;padding:140px 32px 80px;gap:48px}
+    .r-hero .visual{justify-self:center;max-width:440px}
+    .steps{grid-template-columns:1fr 1fr}
+    .step:nth-child(odd){border-left:0}
+    .step:nth-child(n+3){border-top:1px solid var(--gold-line)}
+    .dur-grid{grid-template-columns:repeat(2,1fr)}
+    .occ-grid{grid-template-columns:repeat(2,1fr)}
+    .ft-grid{grid-template-columns:repeat(2,1fr)}
+    .inc-grid{grid-template-columns:repeat(2,1fr)}
+    .inc:nth-child(3){border-left:0;border-top:1px solid var(--gold-line)}
+    .inc:nth-child(4){border-top:1px solid var(--gold-line)}
+    .reqs .wrap{grid-template-columns:1fr;gap:48px}
+    .pricing .prow{grid-template-columns:1fr 1fr}
+    .pricing .prow .col:nth-child(3){grid-column:1/-1;text-align:left}
+  }
+  @media (max-width:640px){
+    .r-hero{padding:120px 22px 60px}
+    .r-hero h1{font-size:54px}
+    .how,.durations,.occasions,.fleet-teaser,.included,.process,.pricing,.member-hint,.faq,.closer{padding:80px 22px}
+    .reqs.section-ivory{padding:80px 22px}
+    .steps{grid-template-columns:1fr}
+    .step{border-left:0;border-top:1px solid var(--gold-line)}
+    .step:first-child{border-top:0}
+    .dur-grid,.occ-grid,.ft-grid{grid-template-columns:1fr;gap:18px}
+    .inc-grid{grid-template-columns:1fr}
+    .inc{border-left:0 !important;border-top:1px solid var(--gold-line)}
+    .inc:first-child{border-top:0}
+    .process .timeline{padding-left:36px}
+    .process .stage::before{left:-26px}
+    .member-hint .inner{padding:48px 28px}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<!-- ════ HERO ════ -->
+<header class="r-hero" data-screen-label="Rental hero">
+  <div class="text">
+    <span class="badge"><span class="dot"></span>UK · Daily · Short Lease · By Appointment</span>
+    <h1>Hire a supercar.<br/>By the day, or the&nbsp;<em>month.</em></h1>
+    <p class="lede">Daily rental and short-term lease of supercars, hypercars and luxury motorcars across the United Kingdom. Hand-delivered, fully insured, available from 24 hours.</p>
+    <div class="trust">
+      <span>24-hr minimum</span>
+      <span>Comprehensive insurance</span>
+      <span>UK-wide delivery</span>
+    </div>
+    <div class="quick">
+      <a class="btn-solid" href="#fleet">Browse the Fleet
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+      <a class="btn-deco" href="contact.html">Check Availability</a>
+    </div>
+  </div>
+  <div class="visual">
+    <img src="images/fleet/aston-dbs.png" alt="Supercar rental UK"/>
+    <span class="badge-vis">— Aston Martin DBS —</span>
+    <div class="deco-edge" aria-hidden="true">
+      <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+      <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+      <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+      <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+      <svg class="c br"><use href="#deco-corner-sm"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- ════ HOW IT WORKS ════ -->
+<section class="how" data-screen-label="How">
+  <div class="sec-head">
+    <span class="eyebrow">How it works</span>
+    <h2>From enquiry,<br/>to <em>the keys.</em></h2>
+    <p class="lede">A simple, transparent process. No queues, no counters, no paperwork at the kerb.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">I.</div>
+      <h3>Choose a motorcar</h3>
+      <p>Browse the fleet by class. Filter for occasion, drivetrain or marque. Each motorcar opens to a dedicated page.</p>
+    </div>
+    <div class="step">
+      <div class="num">II.</div>
+      <h3>Confirm your dates</h3>
+      <p>Tell us when and where. A specialist confirms availability within the hour, in writing, with a transparent quote.</p>
+    </div>
+    <div class="step">
+      <div class="num">III.</div>
+      <h3>Sign &amp; secure</h3>
+      <p>A simple contract, a refundable deposit, and a DVLA licence check. Fully comprehensive insurance is included.</p>
+    </div>
+    <div class="step">
+      <div class="num">IV.</div>
+      <h3>Drive or be driven</h3>
+      <p>The motorcar is hand-delivered, polished and fuelled, on a thirty-minute window. Or we drive. Your choice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DURATIONS ════ -->
+<section class="durations" data-screen-label="Durations">
+  <div class="sec-head">
+    <span class="eyebrow">Four durations</span>
+    <h2>From a single day,<br/>to a <em>full month.</em></h2>
+    <p class="lede">Built around the way you live. Self-drive or chauffeured. Delivered anywhere in the UK.</p>
+  </div>
+  <div class="dur-grid">
+    <div class="dur-card">
+      <div class="num">— I —</div>
+      <div class="duration">24 Hours</div>
+      <h3>Daily</h3>
+      <div class="tag">"A single, considered afternoon."</div>
+      <ul>
+        <li>One 24-hour window</li>
+        <li>300 miles included</li>
+        <li>Self-drive or chauffeured</li>
+        <li>Insurance &amp; full tank</li>
+      </ul>
+      <div class="cta"><a href="contact.html">Enquire<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    </div>
+    <div class="dur-card">
+      <div class="num">— II —</div>
+      <div class="duration">Fri – Mon</div>
+      <h3>Weekend</h3>
+      <div class="tag">"London out. Cotswolds back."</div>
+      <ul>
+        <li>Three nights, one motorcar</li>
+        <li>800 miles included</li>
+        <li>Two named drivers</li>
+        <li>Composed routing, optional</li>
+      </ul>
+      <div class="cta"><a href="contact.html">Enquire<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    </div>
+    <div class="dur-card">
+      <div class="num">— III —</div>
+      <div class="duration">7 Days</div>
+      <h3>Weekly</h3>
+      <div class="tag">"A motorcar for the holiday."</div>
+      <ul>
+        <li>Seven days, one motorcar</li>
+        <li>1,500 miles included</li>
+        <li>Mid-week marque swap available</li>
+        <li>Two named drivers</li>
+      </ul>
+      <div class="cta"><a href="contact.html">Enquire<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    </div>
+    <div class="dur-card">
+      <div class="num">— IV —</div>
+      <div class="duration">30 Days</div>
+      <h3>Monthly</h3>
+      <div class="tag">"A car between cars."</div>
+      <ul>
+        <li>Thirty days, garaged with you</li>
+        <li>4,000 miles included</li>
+        <li>Servicing covered throughout</li>
+        <li>Two named drivers</li>
+      </ul>
+      <div class="cta"><a href="contact.html">Enquire<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ OCCASIONS ════ -->
+<section class="occasions" data-screen-label="Occasions">
+  <div class="sec-head">
+    <span class="eyebrow">For the occasion</span>
+    <h2>Reserved for<br/>the <em>moment.</em></h2>
+    <p class="lede">Three of the most-requested reasons. We arrange many more — discreetly, on request.</p>
+  </div>
+  <div class="occ-grid">
+    <div class="occ-card">
+      <img src="images/event/champagne.png" alt="Wedding supercar hire"/>
+      <div class="label">
+        <span class="roman">— I —</span>
+        <div class="t">Weddings &amp; Celebrations</div>
+        <div class="d">The arrival, considered. White-glove handover at the venue. Decoration on request — never imposed.</div>
+        <div class="examples">Rolls-Royce Phantom · Bentley GTC · Aston Martin DB12</div>
+      </div>
+    </div>
+    <div class="occ-card">
+      <img src="images/cars/aston-0-2.png" alt="Weekend supercar hire"/>
+      <div class="label">
+        <span class="roman">— II —</span>
+        <div class="t">Weekend Escapes</div>
+        <div class="d">A Friday afternoon delivery. Long roads, one inn, the long way home. The classic British escape.</div>
+        <div class="examples">McLaren 720S · Lamborghini Huracán · Porsche 911 GT3 RS</div>
+      </div>
+    </div>
+    <div class="occ-card">
+      <img src="images/cars/maybach-0-0.png" alt="Executive corporate hire"/>
+      <div class="label">
+        <span class="roman">— III —</span>
+        <div class="t">Corporate &amp; Executive</div>
+        <div class="d">Boardroom to boardroom, with a vetted chauffeur. Discretion written into the contract.</div>
+        <div class="examples">Rolls-Royce Cullinan · Mercedes-Maybach S 680 · Bentley Bentayga</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FLEET TEASER ════ -->
+<section class="fleet-teaser" id="fleet" data-screen-label="Fleet teaser">
+  <div class="sec-head">
+    <span class="eyebrow">Eight of thirty</span>
+    <h2>The <em>fleet.</em></h2>
+    <p class="lede">A short selection. The full collection of supercars, hypercars and luxury motorcars opens through the link below.</p>
+  </div>
+  <div class="ft-grid">
+    <a class="ft-card" href="car.html?car=porsche-gt3rs"><div class="img"><span class="pill">Class III</span><img src="images/fleet/porsche-gt3rs.png" alt="Porsche 911 GT3 RS hire"/></div><div class="meta"><div class="m">Porsche</div><div class="n">911 GT3 RS</div></div></a>
+    <a class="ft-card" href="car.html?car=mclaren-765lt"><div class="img"><span class="pill">Class I</span><img src="images/fleet/mclaren-765lt.png" alt="McLaren rental UK"/></div><div class="meta"><div class="m">McLaren</div><div class="n">720S</div></div></a>
+    <a class="ft-card" href="car.html?car=aston-dbs"><div class="img"><span class="pill">Class I</span><img src="images/fleet/aston-dbs.png" alt="Aston Martin DB12 rental"/></div><div class="meta"><div class="m">Aston Martin</div><div class="n">DBS Superleggera</div></div></a>
+    <a class="ft-card" href="car.html?car=rolls-cullinan"><div class="img"><span class="pill">Class II</span><img src="images/fleet/rolls-cullinan.png" alt="Rolls-Royce Cullinan hire"/></div><div class="meta"><div class="m">Rolls-Royce</div><div class="n">Cullinan (Black Badge)</div></div></a>
+    <a class="ft-card" href="car.html?car=lambo-revuelto"><div class="img"><span class="pill">Class III</span><img src="images/fleet/lambo-revuelto.png" alt="Lamborghini Revuelto rental"/></div><div class="meta"><div class="m">Lamborghini</div><div class="n">Revuelto</div></div></a>
+    <a class="ft-card" href="car.html?car=ferrari-sf90"><div class="img"><span class="pill">Class III</span><img src="images/fleet/ferrari-sf90.png" alt="Ferrari SF90 hire"/></div><div class="meta"><div class="m">Ferrari</div><div class="n">SF90 Stradale</div></div></a>
+    <a class="ft-card" href="car.html?car=bentley-gt-speed"><div class="img"><span class="pill">Class I</span><img src="images/fleet/bentley-gt-speed.png" alt="Bentley GTC rental"/></div><div class="meta"><div class="m">Bentley</div><div class="n">Continental GTC</div></div></a>
+    <a class="ft-card" href="car.html?car=amg-gt-black"><div class="img"><span class="pill">Class I</span><img src="images/fleet/amg-gt-black.png" alt="Mercedes G63 rental"/></div><div class="meta"><div class="m">Mercedes-AMG</div><div class="n">G63 (Edition 1)</div></div></a>
+  </div>
+  <div class="cta-row">
+    <a class="btn-solid" href="fleet.html">View the Full Fleet
+      <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ════ INCLUDED ════ -->
+<section class="included" data-screen-label="Included">
+  <div class="sec-head">
+    <span class="eyebrow">Standard with every rental</span>
+    <h2>What's <em>included.</em></h2>
+    <p class="lede">No upsells. No surprise fees. The day rate is the day rate.</p>
+  </div>
+  <div class="inc-grid">
+    <div class="inc">
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="14" cy="24" r="8" stroke="currentColor" stroke-width="1.2"/><path d="M22 24 L42 24 L42 30 M36 24 L36 30" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="t">Hand delivery</div>
+      <div class="d">Kerbside, courtyard or hotel forecourt. Free within London Zone 1.</div>
+    </div>
+    <div class="inc">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 L40 10 V24 C40 33 33 41 24 44 C15 41 8 33 8 24 V10 Z" stroke="currentColor" stroke-width="1.2"/><path d="M17 24 L22 29 L31 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div class="t">Comprehensive insurance</div>
+      <div class="d">Fully insured through a leading market underwriter. Low excess.</div>
+    </div>
+    <div class="inc">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M16 6 L32 6 L30 22 C30 28, 26 32, 24 32 C22 32, 18 28, 18 22 Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M24 32 L24 42 M18 42 L30 42" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div class="t">Full tank, polished</div>
+      <div class="d">Always. Refuel only if you prefer to.</div>
+    </div>
+    <div class="inc">
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.2"/><path d="M24 14 L24 24 L30 28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div class="t">24-hr concierge</div>
+      <div class="d">A specialist on the line for the duration of the hire.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REQUIREMENTS (ivory) ════ -->
+<section class="reqs section-ivory" data-screen-label="Requirements">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Eligibility</span>
+      <h2 style="margin-top:18px">A few honest&nbsp;<em>requirements.</em></h2>
+      <p class="lede">Set out clearly, in plain English. We confirm everything in writing before the keys change hands.</p>
+    </div>
+    <div class="list">
+      <div class="item">
+        <span class="n">I.</span>
+        <div>
+          <div class="t">Driver age &amp; licence</div>
+          <div class="d">Minimum 25 for Class I &amp; II, minimum 30 for Class III. Full driving licence held five years, clean record. DVLA check at booking.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="n">II.</span>
+        <div>
+          <div class="t">Identification</div>
+          <div class="d">A passport or national ID, plus a recent utility bill or proof of address.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="n">III.</span>
+        <div>
+          <div class="t">Refundable security deposit</div>
+          <div class="d">£2,500 for Class I &amp; II, £5,000 for Class III. Held against your card and released within seven working days of a clean return.</div>
+        </div>
+      </div>
+      <div class="item">
+        <span class="n">IV.</span>
+        <div>
+          <div class="t">Cancellation</div>
+          <div class="d">Full refund up to 24 hours before delivery. 50% refund within 24 hours. No refund inside 2 hours of delivery.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROCESS DETAILED ════ -->
+<section class="process" data-screen-label="Process detail">
+  <div class="sec-head">
+    <span class="eyebrow">A typical timeline</span>
+    <h2>From enquiry,<br/>to <em>handover.</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="stage">
+      <div class="time">— Hour 1 —</div>
+      <h3>Enquiry</h3>
+      <p>Submit your dates, motorcar preference, and delivery address. A specialist confirms availability and a written quote within the hour.</p>
+    </div>
+    <div class="stage">
+      <div class="time">— Hour 2 —</div>
+      <h3>Booking confirmed</h3>
+      <p>You receive the rental agreement, a DVLA licence check link, and an invoice. The card is pre-authorised — not charged.</p>
+    </div>
+    <div class="stage">
+      <div class="time">— Day before —</div>
+      <h3>Pre-delivery call</h3>
+      <p>Your delivery specialist calls to confirm timing, the thirty-minute delivery window, and any final preferences. The motorcar is polished and fuelled.</p>
+    </div>
+    <div class="stage">
+      <div class="time">— On the day —</div>
+      <h3>The handover</h3>
+      <p>Delivery on your window. A short walkthrough — controls, infotainment, any model-specific notes. Photographs taken in your presence. Off you go.</p>
+    </div>
+    <div class="stage">
+      <div class="time">— During —</div>
+      <h3>Concierge line</h3>
+      <p>Your named specialist is reachable twenty-four hours a day — for the route, the restaurant, the unplanned change.</p>
+    </div>
+    <div class="stage">
+      <div class="time">— On return —</div>
+      <h3>Collection</h3>
+      <p>We collect on a thirty-minute window of your choosing. Brief photographic walkthrough; deposit released within seven working days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRICING TRANSPARENCY ════ -->
+<section class="pricing" data-screen-label="Pricing">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:32px">
+      <span class="eyebrow">Plain pricing</span>
+      <h2>From, <em>per day.</em></h2>
+      <p class="lede">Indicative ranges. Final quotes are confirmed in writing, in confidence. Discounts apply to weekly and monthly rentals.</p>
+    </div>
+    <div class="ptable">
+      <div class="prow head-row">
+        <div class="k">Class</div>
+        <div class="col">Daily, from</div>
+        <div class="col">Weekly, from</div>
+      </div>
+      <div class="prow">
+        <div class="k">Class I — Foundation Fleet</div>
+        <div class="col">£950</div>
+        <div class="col">£5,500</div>
+      </div>
+      <div class="prow">
+        <div class="k">Class II — Performance Fleet</div>
+        <div class="col">£1,650</div>
+        <div class="col">£9,500</div>
+      </div>
+      <div class="prow">
+        <div class="k">Class III — Hypercar Fleet</div>
+        <div class="col">£2,950</div>
+        <div class="col">£17,500</div>
+      </div>
+    </div>
+    <p class="note">Insurance, delivery within London Zone 1, full tank and 24-hour concierge are included as standard. Mileage allowance scales with duration. Deposits refundable.</p>
+  </div>
+</section>
+
+<!-- ════ MEMBERSHIP HINT ════ -->
+<section class="member-hint" data-screen-label="Membership hint">
+  <div class="inner">
+    <span class="eyebrow">A quiet invitation</span>
+    <h2>For those who<br/>return <em>often.</em></h2>
+    <p>If you anticipate driving with us more than three times a year, our annual membership offers priority access, preferred rates across all three classes, and a named concierge — for a single annual fee.</p>
+    <div class="cta-row">
+      <a class="btn-solid" href="membership.html">Explore Membership
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+      <a class="btn-deco" href="contact.html">Continue with Rental</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section class="faq" data-screen-label="FAQ">
+  <div class="sec-head">
+    <span class="eyebrow">In brief</span>
+    <h2>Frequently <em>asked.</em></h2>
+  </div>
+  <div class="list">
+    <div class="faq-item">
+      <button class="faq-q">How quickly can a motorcar be delivered?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Same-day delivery is often possible within Greater London, subject to availability. We recommend booking at least forty-eight hours in advance for Class II and Class III motorcars.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Where do you deliver?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Anywhere in the United Kingdom mainland, by appointment. Delivery is included within London Zone 1; beyond, a small mileage fee applies (£1.50/mile each way).</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I extend during the rental?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — subject to availability of your motorcar. A single call to the concierge line is enough; we extend the contract in writing and re-authorise the card.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What if I damage the motorcar?<span class="plus">+</span></button>
+      <div class="faq-a"><p>The motorcar is fully insured with a low excess. Any damage is reported by you, photographed in your presence, and the excess (or repair cost, whichever is lower) is charged against the deposit.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I be driven instead?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes. A vetted, suited chauffeur may be arranged for any motorcar in the fleet, by the half-day or full day. Often requested with the Rolls Phantom, Cullinan and Maybach.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you offer rentals for film &amp; photography?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — by the day or part-day, with full release paperwork. Locations subject to insurance approval. Speak to the concierge for production-rate availability.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can a business book a rental?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes. Corporate accounts are welcomed; the rental agreement may be entered into the company's name with the appropriate director-level signatory.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do mileage allowances work?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Each duration includes a generous allowance (300 for daily, 800 for weekend, 1,500 for weekly, 4,000 for monthly). Additional mileage is charged at cost — typically £1.50–£3.50/mile depending on class.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is there a difference between rental and membership?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Rental is suited to occasional use — a wedding, a weekend, a single occasion. Membership is suited to regular use — three or more drives per year — and grants priority access, preferred rates, and a named concierge across all three classes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CLOSER ════ -->
+<section class="closer" data-screen-label="Closer">
+  <span class="eyebrow">Reserve the keys</span>
+  <h2 style="margin-top:24px">A motorcar,<br/><em>at your door.</em></h2>
+  <p class="lede">Daily, weekend, weekly or monthly. Self-drive or chauffeured. Across the United Kingdom.</p>
+  <div class="cta-row">
+    <a class="btn-solid" href="contact.html">Check Availability
+      <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+    </a>
+    <a class="btn-deco" href="fleet.html">Browse the Fleet</a>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+mountPartials('rental');
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => item.classList.toggle('open'));
+});
+</script>
+</body>
+</html>

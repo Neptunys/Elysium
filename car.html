@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Motorcar — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  /* Frame */
+  .car-page{
+    padding:140px 56px 80px;background:#171717;position:relative;
+  }
+  /* Big art-deco corners at content extremities */
+  .car-page .frame-corner{position:absolute;width:60px;height:60px;color:var(--gold);z-index:5;pointer-events:none}
+  .car-page .frame-corner.tl{top:16px;left:16px}
+  .car-page .frame-corner.br{bottom:16px;right:16px;transform:scale(-1,-1)}
+
+  .breadcrumb{
+    display:flex;justify-content:flex-start;align-items:center;
+    margin-bottom:6px;
+  }
+  .breadcrumb a{
+    font-family:var(--sans);font-size:10px;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--gold);
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .breadcrumb a:hover{color:var(--ivory)}
+  .breadcrumb svg{width:14px;height:8px;transform:rotate(180deg)}
+
+  .car-wrap{
+    max-width:1640px;margin:0 auto;
+    display:grid;grid-template-columns:1.5fr 1fr;gap:80px;align-items:start;
+    padding:0 16px;
+  }
+
+  /* sticky gallery on scroll */
+  .gallery-sticky{position:sticky;top:120px}
+  @media (max-width:1100px){.gallery-sticky{position:static;top:auto}}
+
+  /* ─── Gallery (left) ─── */
+  .gallery{display:flex;flex-direction:column;gap:16px}
+  .main-img{
+    position:relative;aspect-ratio:3/2;background:#0e0e0e;overflow:hidden;
+    border:1px solid var(--gold-faint);order:1;
+  }
+  .thumbs{
+    display:grid;grid-template-columns:repeat(8, 1fr);gap:10px;
+    order:2;
+  }
+  .thumb{
+    aspect-ratio:1/0.72;background:#0e0e0e;cursor:pointer;
+    border:1px solid transparent;transition:border-color .3s, transform .3s;
+    overflow:hidden;position:relative;
+  }
+  .thumb.active{border-color:var(--gold)}
+  .thumb:hover{transform:translateY(-1px)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;transition:opacity .3s}
+  .thumb.active img{opacity:1}
+  .main-img img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .6s ease;
+  }
+  .main-img img.show{opacity:1}
+  .main-img .frame-edge{position:absolute;inset:14px;pointer-events:none;color:var(--gold);z-index:2}
+  .main-img .frame-edge .e{position:absolute;background:var(--gold);opacity:.6}
+  .main-img .frame-edge .e.t,.main-img .frame-edge .e.b{height:1px;left:36px;right:36px}
+  .main-img .frame-edge .e.t{top:0}.main-img .frame-edge .e.b{bottom:0}
+  .main-img .frame-edge .e.l,.main-img .frame-edge .e.r{width:1px;top:36px;bottom:36px}
+  .main-img .frame-edge .e.l{left:0}.main-img .frame-edge .e.r{right:0}
+  .main-img .frame-edge .c{position:absolute;width:36px;height:36px}
+  .main-img .frame-edge .c.tl{top:0;left:0}
+  .main-img .frame-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .main-img .frame-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .main-img .frame-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .main-img .frame-label{
+    position:absolute;left:24px;bottom:18px;z-index:3;
+    font-family:var(--sans);font-size:9px;letter-spacing:.36em;
+    text-transform:uppercase;color:rgba(242,239,233,.5);
+  }
+  .main-img .frame-counter{
+    position:absolute;right:24px;bottom:18px;z-index:3;
+    font-family:var(--serif);font-style:italic;font-size:18px;
+    color:var(--gold);
+  }
+  .main-img .frame-counter .total{color:rgba(242,239,233,.35)}
+
+  /* ─── Info (right) ─── */
+  .info{padding-top:8px}
+  .info .marque{font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+  .info h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(48px,5.4vw,84px);letter-spacing:.01em;line-height:1.02;
+    color:var(--ivory);margin-top:14px;
+  }
+  .info .category{
+    margin-top:18px;padding:10px 0;
+    border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);
+    font-family:var(--sans);font-size:10px;letter-spacing:.36em;
+    text-transform:uppercase;color:rgba(242,239,233,.78);
+  }
+
+  .colour-block{margin-top:36px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .colour-block .lbl{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .swatches{display:flex;gap:16px}
+  .swatch{
+    width:36px;height:36px;border-radius:50%;cursor:pointer;
+    position:relative;transition:transform .25s;
+    border:1px solid rgba(203,166,106,.4);
+  }
+  .swatch::after{
+    content:"";position:absolute;inset:-6px;border:1px solid var(--gold);border-radius:50%;
+    opacity:0;transition:opacity .25s;
+  }
+  .swatch:hover{transform:scale(1.08)}
+  .swatch.active::after{opacity:1}
+  .colour-block .name{margin-left:8px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:22px;letter-spacing:.04em}
+
+  /* Spec cells */
+  .spec-grid{
+    margin-top:48px;
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:1px solid var(--gold-line);
+  }
+  .spec-cell{
+    padding:28px 32px;border-right:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);
+  }
+  .spec-cell:nth-child(2n){border-right:0}
+  .spec-cell:nth-last-child(-n+2){border-bottom:0}
+  .spec-cell .num{font-family:var(--serif);font-weight:300;font-size:46px;color:var(--ivory);line-height:1;letter-spacing:.01em}
+  .spec-cell .num .u{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-left:6px;vertical-align:top}
+  .spec-cell .lbl{margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.5)}
+
+  /* Description */
+  .desc{margin-top:48px}
+  .desc h2{font-family:var(--serif);font-style:italic;font-weight:300;font-size:32px;color:var(--ivory);letter-spacing:.02em;line-height:1.15}
+  .desc p{margin-top:18px;font-size:15px;line-height:1.85;color:rgba(242,239,233,.72)}
+
+  /* Features */
+  .features{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+  .features li{
+    list-style:none;font-family:var(--sans);font-size:12px;letter-spacing:.32em;
+    text-transform:uppercase;color:rgba(242,239,233,.82);
+    display:flex;align-items:center;gap:16px;
+  }
+  .features li::before{
+    content:"";flex:0 0 24px;height:1px;background:var(--gold);
+  }
+
+  /* Spec table */
+  .spec-table{margin-top:48px;border-top:1px solid var(--gold-line)}
+  .spec-row{
+    display:grid;grid-template-columns:1fr 1.4fr;gap:24px;
+    padding:18px 0;border-bottom:1px solid var(--gold-line);
+    align-items:baseline;
+  }
+  .spec-row .k{font-family:var(--sans);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.5)}
+  .spec-row .v{font-family:var(--serif);font-size:16px;color:var(--ivory);text-align:right;letter-spacing:.04em}
+
+  /* CTA */
+  .unlock{
+    margin-top:48px;width:100%;
+    padding:22px 28px;background:transparent;
+    border:1px solid var(--gold);color:var(--gold);
+    font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    transition:all .3s;cursor:pointer;
+    position:relative;
+  }
+  .unlock::before,.unlock::after{
+    content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);background:#171717;
+  }
+  .unlock::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+  .unlock::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+  .unlock:hover{background:var(--gold);color:#171717}
+  .unlock:hover::before,.unlock:hover::after{background:var(--gold)}
+  .unlock svg{width:18px;height:10px}
+
+  /* Other motorcars below */
+  .others{padding:120px 56px 160px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .others .head{margin-bottom:48px;text-align:left;align-items:flex-start;max-width:1640px;margin-left:auto;margin-right:auto}
+  .others .head h2{font-size:clamp(36px,4vw,60px)}
+  .others-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1640px;margin:0 auto}
+  .other-card{display:block;cursor:pointer}
+  .other-card .img{aspect-ratio:3/2;background:#0e0e0e;overflow:hidden;position:relative}
+  .other-card .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+  .other-card:hover .img img{transform:scale(1.06)}
+  .other-card .label{margin-top:14px}
+  .other-card .label .m{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,239,233,.5)}
+  .other-card .label .n{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--ivory);margin-top:6px}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .car-page{padding:100px 32px 60px}
+    .car-wrap{grid-template-columns:1fr;gap:48px}
+    .others-grid{grid-template-columns:repeat(2,1fr)}
+    .car-page .frame-corner{width:40px;height:40px}
+    .thumbs{grid-template-columns:repeat(4, 1fr)}
+  }
+  @media (max-width:640px){
+    .car-page{padding:100px 18px 60px}
+    .breadcrumb{margin-bottom:24px}
+    .info h1{font-size:48px}
+    .spec-grid{grid-template-columns:1fr}
+    .spec-cell{border-right:0}
+    .spec-cell:not(:last-child){border-bottom:1px solid var(--gold-line) !important}
+    .others{padding:80px 22px 100px}
+    .others-grid{grid-template-columns:1fr}
+    .colour-block{gap:14px}
+    .car-page .frame-corner{display:none}
+    .main-img .frame-edge{inset:8px}
+    .main-img .frame-edge .e.t,.main-img .frame-edge .e.b{left:20px;right:20px}
+    .main-img .frame-edge .e.l,.main-img .frame-edge .e.r{top:20px;bottom:20px}
+    .main-img .frame-edge .c{width:20px;height:20px}
+    .thumbs{grid-template-columns:repeat(4, 1fr)}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<!-- BACK ribbon removed per request -->
+
+<section class="car-page" data-screen-label="Car detail">
+  <svg class="frame-corner tl"><use href="#deco-corner"/></svg>
+  <svg class="frame-corner br"><use href="#deco-corner"/></svg>
+
+  <div class="car-wrap">
+    <div class="gallery gallery-sticky">
+      <div class="breadcrumb">
+        <a href="fleet.html">
+          <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+          Browse the fleet
+        </a>
+      </div>
+      <div class="main-img" id="main">
+        <div class="frame-edge" aria-hidden="true">
+          <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+          <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+          <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+          <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+          <svg class="c br"><use href="#deco-corner-sm"/></svg>
+        </div>
+        <span class="frame-label" id="frame-label">3/4 FRONT</span>
+        <span class="frame-counter"><span id="frame-current">01</span><span class="total"> / 08</span></span>
+      </div>
+      <div class="thumbs" id="thumbs"><!-- thumbs injected by JS --></div>
+    </div>
+
+    <div class="info">
+      <div class="marque" id="marque">—</div>
+      <h1 id="model">—</h1>
+      <div class="category" id="category">—</div>
+
+      <div class="colour-block">
+        <span class="lbl">Colour</span>
+        <div class="swatches" id="swatches"></div>
+        <span class="name" id="colour-name">—</span>
+      </div>
+
+      <div class="spec-grid" id="spec-grid"></div>
+
+      <div class="desc">
+        <h2 id="blurb">—</h2>
+        <p id="body">—</p>
+      </div>
+
+      <ul class="features" id="features"></ul>
+
+      <div class="spec-table" id="spec-table"></div>
+
+      <a class="unlock" href="membership.html">
+        Unlock the Experience
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Other motorcars -->
+<section class="others" data-screen-label="Other motorcars">
+  <div class="head">
+    <span class="eyebrow">From the same stable</span>
+    <h2 class="display">Other motorcars.</h2>
+  </div>
+  <div class="others-grid" id="others-grid"></div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script src="cars-data.js"></script>
+<script>
+mountPartials('fleet');
+
+const FRAME_LABELS = ['3/4 FRONT','3/4 REAR','SIDE PROFILE','WHEEL DETAIL','HEADLIGHT','BADGE','CABIN','DASHBOARD'];
+const NFRAMES = FRAME_LABELS.length;
+
+const params = new URLSearchParams(location.search);
+const slug = params.get('car') || Object.keys(CARS)[0];
+const car = CARS[slug] || CARS[Object.keys(CARS)[0]];
+
+document.title = `${car.marque} ${car.model} — Elysium`;
+document.getElementById('marque').textContent = car.marque;
+document.getElementById('model').textContent = car.model;
+document.getElementById('category').textContent = car.classLabel;
+document.getElementById('blurb').textContent = car.blurb;
+document.getElementById('body').textContent = car.body;
+
+// Spec cells (4)
+const specHost = document.getElementById('spec-grid');
+const specMap = [
+  {n:car.specs.power.replace(/\s*HP/i,''), u:'HP', l:'Power'},
+  {n:car.specs.accel, u:'', l:'0 — 100 km/h'},
+  {n:car.specs.top.replace(/\s*km\/h/i,''), u:'km/h', l:'Top Speed'},
+  {n:car.specs.drivetrain, u:'', l:'Drivetrain'},
+];
+specMap.forEach(s => {
+  const d = document.createElement('div'); d.className='spec-cell';
+  d.innerHTML = `<div class="num">${s.n}${s.u?`<span class="u">${s.u}</span>`:''}</div><div class="lbl">${s.l}</div>`;
+  specHost.appendChild(d);
+});
+
+// Features list
+const fl = document.getElementById('features');
+car.features.forEach(f => {
+  const li = document.createElement('li');
+  li.textContent = f;
+  fl.appendChild(li);
+});
+
+// Secondary spec table — only complementary info (no duplication of the 4 cells above)
+const colourList = car.colors.map(c => c.name).join(' · ');
+const tbl = document.getElementById('spec-table');
+[
+  ['Marque', car.marque],
+  ['Class', car.classLabel],
+  ['Maximum single use', car.class === 1 ? '28 days' : car.class === 2 ? '14 days' : '3 days'],
+  ['Available colours', colourList],
+  ['Insurance', 'Fully comprehensive, included'],
+  ['Delivery', 'By hand, UK-wide'],
+].forEach(([k,v]) => {
+  const r = document.createElement('div'); r.className='spec-row';
+  r.innerHTML = `<span class="k">${k}</span><span class="v">${v}</span>`;
+  tbl.appendChild(r);
+});
+
+// Swatches
+const swatchHost = document.getElementById('swatches');
+const colourName = document.getElementById('colour-name');
+let currentColor = 0;
+let currentFrame = 0;
+
+car.colors.forEach((col, i) => {
+  const s = document.createElement('button');
+  s.className = 'swatch' + (i===0?' active':'');
+  s.style.background = col.hex;
+  s.dataset.i = i;
+  s.title = col.name;
+  s.setAttribute('aria-label', col.name);
+  swatchHost.appendChild(s);
+});
+colourName.textContent = car.colors[0].name;
+
+// Main image — single poster per car
+const mainEl = document.getElementById('main');
+const posterImg = document.createElement('img');
+posterImg.src = car.poster;
+posterImg.alt = `${car.marque} ${car.model}`;
+posterImg.classList.add('show');
+mainEl.insertBefore(posterImg, mainEl.firstChild);
+const imgEls = [posterImg];
+
+// Thumbnails — one per colour variant, shown beneath main image
+const thumbsHost = document.getElementById('thumbs');
+thumbsHost.style.gridTemplateColumns = `repeat(${car.colors.length}, 1fr)`;
+const thumbEls = car.colors.map((col, i) => {
+  const t = document.createElement('button');
+  t.className = 'thumb' + (i===0 ? ' active' : '');
+  t.dataset.i = i;
+  t.title = col.name;
+  const im = document.createElement('img');
+  im.src = car.poster;
+  im.alt = `${car.marque} ${car.model} — ${col.name}`;
+  t.appendChild(im);
+  // colour pill overlay
+  const pill = document.createElement('span');
+  pill.style.cssText = `position:absolute;left:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:${col.hex};border:1px solid rgba(203,166,106,.5);z-index:2`;
+  t.appendChild(pill);
+  thumbsHost.appendChild(t);
+  return t;
+});
+
+// Hide frame counter & label (single-image mode)
+const _flbl = document.getElementById('frame-label'); if(_flbl) _flbl.style.display='none';
+const _fctr = document.querySelector('.frame-counter'); if(_fctr) _fctr.style.display='none';
+
+function setFrame(){}
+function setColor(c){
+  currentColor = c;
+  swatchHost.querySelectorAll('.swatch').forEach((s,i)=>s.classList.toggle('active', i===c));
+  thumbEls.forEach((t,i)=>t.classList.toggle('active', i===c));
+  colourName.textContent = car.colors[c].name;
+}
+
+swatchHost.addEventListener('click', e => {
+  const b = e.target.closest('.swatch'); if (!b) return;
+  setColor(+b.dataset.i);
+});
+thumbsHost.addEventListener('click', e => {
+  const t = e.target.closest('.thumb'); if (!t) return;
+  setColor(+t.dataset.i);
+});
+
+// Others
+const others = Object.keys(CARS).filter(s=>s!==slug).slice(0,4);
+const og = document.getElementById('others-grid');
+others.forEach(s => {
+  const o = CARS[s];
+  const a = document.createElement('a');
+  a.className='other-card';
+  a.href = `car.html?car=${s}`;
+  a.innerHTML = `
+    <div class="img"><img src="${o.poster}" alt="${o.marque} ${o.model}"/></div>
+    <div class="label"><div class="m">${o.marque}</div><div class="n">${o.model}</div></div>`;
+  og.appendChild(a);
+});
+</script>
+</body>
+</html>

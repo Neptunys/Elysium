@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Journal — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  /* Hero */
+  .b-hero{
+    padding:200px 56px 80px;text-align:center;
+    border-bottom:1px solid var(--gold-faint);
+  }
+  .b-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(56px,8vw,148px);letter-spacing:.04em;line-height:1;color:var(--ivory)}
+  .b-hero h1 em{font-style:italic;color:var(--gold)}
+  .b-hero .sub{margin-top:24px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--sand)}
+  .b-hero .body{margin-top:32px;max-width:560px;margin:32px auto 0}
+
+  /* Featured post */
+  .featured{padding:120px 56px;background:#171717}
+  .featured .wrap{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+  .featured .cover{aspect-ratio:4/3;background:#101010;overflow:hidden;position:relative}
+  .featured .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+  .featured .cover:hover img{transform:scale(1.04)}
+  .featured .cover .deco-edge{position:absolute;inset:14px;pointer-events:none;color:var(--gold);z-index:2}
+  .featured .cover .deco-edge .e{position:absolute;background:var(--gold);opacity:.7}
+  .featured .cover .deco-edge .e.t,.featured .cover .deco-edge .e.b{height:1px;left:40px;right:40px}
+  .featured .cover .deco-edge .e.t{top:0}.featured .cover .deco-edge .e.b{bottom:0}
+  .featured .cover .deco-edge .e.l,.featured .cover .deco-edge .e.r{width:1px;top:40px;bottom:40px}
+  .featured .cover .deco-edge .e.l{left:0}.featured .cover .deco-edge .e.r{right:0}
+  .featured .cover .deco-edge .c{position:absolute;width:40px;height:40px}
+  .featured .cover .deco-edge .c.tl{top:0;left:0}
+  .featured .cover .deco-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .featured .cover .deco-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .featured .cover .deco-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .featured .meta{display:flex;gap:14px;align-items:center;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .featured .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .featured h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4vw,60px);line-height:1.05;color:var(--ivory);margin-top:20px;letter-spacing:.02em}
+  .featured .lede{color:rgba(242,239,233,.72);font-size:15px;line-height:1.85;margin-top:24px;max-width:520px}
+  .featured .cta-row{margin-top:36px}
+
+  /* Filter rail */
+  .topics{
+    border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint);
+    padding:22px 56px;background:#171717;
+    display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+  }
+  .topics button{
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(242,239,233,.6);padding:6px 2px;transition:color .25s;
+    border-bottom:1px solid transparent;
+  }
+  .topics button.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .topics button:hover{color:var(--gold)}
+
+  /* Post grid */
+  .posts{padding:100px 56px 160px;background:#171717}
+  .posts .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:1440px;margin:0 auto}
+  .post-card{display:block;cursor:pointer}
+  .post-card .cover{aspect-ratio:3/2;background:#101010;overflow:hidden;position:relative}
+  .post-card .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+  .post-card:hover .cover img{transform:scale(1.04)}
+  .post-card .cover::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.4));
+    pointer-events:none;
+  }
+  .post-card .meta{margin-top:20px;display:flex;gap:14px;align-items:center;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .post-card .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+  .post-card .meta .date{color:rgba(242,239,233,.5)}
+  .post-card h3{font-family:var(--serif);font-weight:300;font-size:28px;letter-spacing:.02em;line-height:1.2;color:var(--ivory);margin-top:14px}
+  .post-card .excerpt{margin-top:14px;font-size:14px;color:rgba(242,239,233,.62);line-height:1.7}
+  .post-card .read{margin-top:18px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+  .post-card:hover .read{gap:16px}
+  .post-card .read svg{width:18px;height:8px;transition:transform .3s}
+
+  /* Newsletter strip */
+  .news{padding:120px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .news .wrap{max-width:780px;margin:0 auto;text-align:center}
+  .news h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,56px);line-height:1.05;color:var(--ivory);margin-top:18px}
+  .news .form{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .news input{
+    background:transparent;border:0;border-bottom:1px solid var(--gold-line);
+    padding:14px 0;color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:15px;
+    outline:none;min-width:320px;flex:1;max-width:420px;
+  }
+  .news input:focus{border-bottom-color:var(--gold)}
+  .news input::placeholder{color:rgba(242,239,233,.4)}
+
+  @media (max-width:1100px){
+    .featured .wrap{grid-template-columns:1fr;gap:48px}
+    .posts .grid{grid-template-columns:repeat(2,1fr);gap:36px}
+  }
+  @media (max-width:640px){
+    .posts .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div id="nav-host"></div>
+
+<header class="b-hero" data-screen-label="Journal hero">
+  <span class="eyebrow" style="display:block;margin-bottom:18px">The Journal</span>
+  <h1>The <em>Journal.</em></h1>
+  <p class="sub">Drives · Roads · Marques · Manners</p>
+  <p class="body">Long-form pieces from the house. Read at leisure, on a quiet morning, with strong coffee.</p>
+</header>
+
+<!-- Featured -->
+<section class="featured" data-screen-label="Featured post">
+  <div class="wrap">
+    <a class="cover" href="blog-post.html">
+      <img src="images/blog-1.png" alt="" />
+      <div class="deco-edge" aria-hidden="true">
+        <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+        <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+        <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+        <svg class="c br"><use href="#deco-corner-sm"/></svg>
+      </div>
+    </a>
+    <div>
+      <div class="meta">
+        <span>Featured</span><span class="dot"></span>
+        <span>Drives</span><span class="dot"></span>
+        <span style="color:rgba(242,239,233,.5)">12 min read</span>
+      </div>
+      <h2>A long drive to the <em>Highlands</em>,<br/>in&nbsp;a&nbsp;DB12.</h2>
+      <p class="lede">Three days, eleven hundred miles, and an Aston Martin in Hunter. London to Inverness by way of the Borders — a composed grand tour, and a quiet argument for taking the long way round.</p>
+      <div class="cta-row">
+        <a class="btn-deco" href="blog-post.html">Read the piece
+          <svg width="20" height="8" viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Topics -->
+<div class="topics" id="topics">
+  <button class="active" data-topic="all">All</button>
+  <button data-topic="drives">Drives</button>
+  <button data-topic="marques">Marques</button>
+  <button data-topic="roads">Roads</button>
+  <button data-topic="manners">Manners</button>
+</div>
+
+<!-- Post grid -->
+<section class="posts" data-screen-label="Posts">
+  <div class="grid" id="post-grid">
+    <a class="post-card" href="blog-post.html" data-topic="drives">
+      <div class="cover"><img src="images/blog-2.png" alt=""/></div>
+      <div class="meta"><span>Drives</span><span class="dot"></span><span class="date">May 2026</span></div>
+      <h3>From Daylesford to Edinburgh, in a Continental GT.</h3>
+      <p class="excerpt">A six-hundred-mile route across the Borders, taken slowly. With notes on weather, on luggage, and on the particular kind of grace a W12 lends a long road.</p>
+      <span class="read">Read · 9 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <a class="post-card" href="blog-post.html" data-topic="marques">
+      <div class="cover"><img src="images/blog-3.png" alt=""/></div>
+      <div class="meta"><span>Marques</span><span class="dot"></span><span class="date">April 2026</span></div>
+      <h3>On the last naturally-aspirated V10.</h3>
+      <p class="excerpt">The Huracán's 5.2-litre is, in the house's quiet view, the last great unfiltered engine. A small homage, before the regulators come for it.</p>
+      <span class="read">Read · 7 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <a class="post-card" href="blog-post.html" data-topic="roads">
+      <div class="cover"><img src="images/blog-4.png" alt=""/></div>
+      <div class="meta"><span>Roads</span><span class="dot"></span><span class="date">April 2026</span></div>
+      <h3>The B660, by way of Lavenham.</h3>
+      <p class="excerpt">An afternoon in Suffolk. Half-timbered villages, an exceptional pub lunch, and a B-road that has held the same shape since the Tudors put it there.</p>
+      <span class="read">Read · 6 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <a class="post-card" href="blog-post.html" data-topic="manners">
+      <div class="cover"><img src="images/blog-5.png" alt=""/></div>
+      <div class="meta"><span>Manners</span><span class="dot"></span><span class="date">March 2026</span></div>
+      <h3>How to arrive — quietly, well.</h3>
+      <p class="excerpt">A short field guide for the gentleman driver, and the woman who travels without footnote. On valet stands, on hotel forecourts, on never sounding the horn.</p>
+      <span class="read">Read · 5 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <a class="post-card" href="blog-post.html" data-topic="drives">
+      <div class="cover"><img src="images/blog-6.png" alt=""/></div>
+      <div class="meta"><span>Drives</span><span class="dot"></span><span class="date">February 2026</span></div>
+      <h3>A short Sunday in a 911 Turbo S.</h3>
+      <p class="excerpt">London to the Cotswolds, lunch at the Wild Rabbit, home before dark. The case for the slowest possible 911 — which is to say, still rather quick.</p>
+      <span class="read">Read · 4 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <a class="post-card" href="blog-post.html" data-topic="marques">
+      <div class="cover"><img src="images/blog-1.png" alt=""/></div>
+      <div class="meta"><span>Marques</span><span class="dot"></span><span class="date">January 2026</span></div>
+      <h3>Why the British still make the finest grand tourers.</h3>
+      <p class="excerpt">A small theory of why, in 2026, the most considered long-distance cars are still made in Gaydon and Crewe — and why that is unlikely to change soon.</p>
+      <span class="read">Read · 8 min<svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="news" data-screen-label="Newsletter">
+  <div class="wrap">
+    <span class="eyebrow">The Letter</span>
+    <h2>A quiet letter,<br/>once a&nbsp;month.</h2>
+    <p class="body" style="margin-top:18px">One piece. One road. One motorcar. No more.</p>
+    <form class="form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thank you.'">
+      <input type="email" required placeholder="you@domain.com"/>
+      <button class="btn-solid" type="submit">Subscribe
+        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+  mountPartials('blog');
+  const t = document.getElementById('topics');
+  const cards = document.querySelectorAll('.post-card');
+  t.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    t.querySelectorAll('button').forEach(x=>x.classList.toggle('active', x===b));
+    const topic = b.dataset.topic;
+    cards.forEach(c => c.style.display = (topic==='all' || c.dataset.topic===topic) ? '' : 'none');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>A long drive to the Highlands — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  /* Post header */
+  .post-hero{
+    padding:200px 56px 60px;text-align:center;max-width:920px;margin:0 auto;
+  }
+  .post-hero .topic{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+  .post-hero h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(48px,5.4vw,88px);letter-spacing:.02em;line-height:1.05;
+    color:var(--ivory);margin-top:24px;
+  }
+  .post-hero .dek{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--sand)}
+  .post-hero .meta{margin-top:36px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,239,233,.55)}
+  .post-hero .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+
+  /* Lead image */
+  .lead-img{max-width:1280px;margin:0 auto 80px;position:relative;padding:0 56px}
+  .lead-img .frame{aspect-ratio:16/9;background:#101010;overflow:hidden;position:relative}
+  .lead-img .frame img{width:100%;height:100%;object-fit:cover}
+  .lead-img .frame .deco-edge{position:absolute;inset:18px;pointer-events:none;color:var(--gold);z-index:2}
+  .lead-img .frame .deco-edge .e{position:absolute;background:var(--gold);opacity:.7}
+  .lead-img .frame .deco-edge .e.t,.lead-img .frame .deco-edge .e.b{height:1px;left:40px;right:40px}
+  .lead-img .frame .deco-edge .e.t{top:0}.lead-img .frame .deco-edge .e.b{bottom:0}
+  .lead-img .frame .deco-edge .e.l,.lead-img .frame .deco-edge .e.r{width:1px;top:40px;bottom:40px}
+  .lead-img .frame .deco-edge .e.l{left:0}.lead-img .frame .deco-edge .e.r{right:0}
+  .lead-img .frame .deco-edge .c{position:absolute;width:40px;height:40px}
+  .lead-img .frame .deco-edge .c.tl{top:0;left:0}
+  .lead-img .frame .deco-edge .c.tr{top:0;right:0;transform:scaleX(-1)}
+  .lead-img .frame .deco-edge .c.bl{bottom:0;left:0;transform:scaleY(-1)}
+  .lead-img .frame .deco-edge .c.br{bottom:0;right:0;transform:scale(-1,-1)}
+  .lead-img figcaption{margin-top:14px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,239,233,.45);text-align:center}
+
+  /* Body */
+  article.prose{max-width:720px;margin:0 auto;padding:0 56px 120px;font-family:var(--serif);font-weight:300}
+  article.prose > p{font-size:20px;line-height:1.7;color:rgba(242,239,233,.85);margin-bottom:32px}
+  article.prose > p:first-of-type::first-letter{
+    font-family:var(--serif);font-size:88px;float:left;line-height:.85;padding:8px 16px 0 0;color:var(--gold);
+  }
+  article.prose h2{
+    font-family:var(--serif);font-weight:300;font-size:36px;letter-spacing:.02em;line-height:1.15;
+    color:var(--ivory);margin:56px 0 20px;
+  }
+  article.prose h2::before{
+    content:"";display:block;width:48px;height:1px;background:var(--gold);margin-bottom:18px;
+  }
+  article.prose blockquote{
+    border:0;border-left:1px solid var(--gold);
+    padding:8px 0 8px 32px;margin:40px 0;
+    font-style:italic;font-size:24px;line-height:1.5;color:var(--sand);
+  }
+  article.prose figure{margin:48px 0}
+  article.prose figure .frame{aspect-ratio:3/2;background:#101010;overflow:hidden;position:relative}
+  article.prose figure img{width:100%;height:100%;object-fit:cover}
+  article.prose figcaption{margin-top:12px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,239,233,.45);text-align:center;font-family:var(--sans)}
+  article.prose .pullquote{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:36px;line-height:1.3;color:var(--gold);
+    text-align:center;margin:64px 0;padding:32px 0;
+    border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint);
+  }
+
+  /* Author */
+  .author-strip{
+    max-width:720px;margin:0 auto;padding:48px 56px;border-top:1px solid var(--gold-faint);
+    display:flex;align-items:center;gap:24px;
+  }
+  .author-strip .avatar{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg, #2a2a2a, #0f0f0f);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold);
+    border:1px solid var(--gold-faint);
+  }
+  .author-strip .info .name{font-family:var(--serif);font-size:20px;letter-spacing:.04em;color:var(--ivory)}
+  .author-strip .info .bio{margin-top:6px;font-size:12px;color:rgba(242,239,233,.6);line-height:1.6}
+
+  /* More */
+  .more{padding:120px 56px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .more .head{margin-bottom:48px}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1280px;margin:0 auto}
+  .more-card{display:block}
+  .more-card .cover{aspect-ratio:3/2;background:#101010;overflow:hidden;position:relative}
+  .more-card .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+  .more-card:hover .cover img{transform:scale(1.04)}
+  .more-card h3{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.2;color:var(--ivory);margin-top:18px;letter-spacing:.02em}
+  .more-card .topic{margin-top:10px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+
+  @media (max-width:1100px){
+    .more-grid{grid-template-columns:1fr;max-width:640px}
+  }
+  @media (max-width:640px){
+    .post-hero{padding:140px 22px 40px}
+    .lead-img{padding:0 22px}
+    article.prose{padding:0 22px 80px}
+    article.prose > p{font-size:18px}
+    .author-strip{padding:48px 22px}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<header class="post-hero" data-screen-label="Post hero">
+  <span class="topic">Drives</span>
+  <h1>A long drive to the <em>Highlands</em>, in&nbsp;a&nbsp;DB12.</h1>
+  <p class="dek">Three days, eleven hundred miles, and an Aston Martin in Hunter green. London to Inverness by way of the Borders — and a quiet argument for taking the long way round.</p>
+  <div class="meta">
+    <span>By A. Marleigh-Vaux</span><span class="dot"></span>
+    <span>May 2026</span><span class="dot"></span>
+    <span>12 min read</span>
+  </div>
+</header>
+
+<figure class="lead-img">
+  <div class="frame">
+    <img src="images/blog-1.png" alt="DB12 on an alpine pass" />
+    <div class="deco-edge" aria-hidden="true">
+      <span class="e t"></span><span class="e b"></span><span class="e l"></span><span class="e r"></span>
+      <svg class="c tl"><use href="#deco-corner-sm"/></svg>
+      <svg class="c tr"><use href="#deco-corner-sm"/></svg>
+      <svg class="c bl"><use href="#deco-corner-sm"/></svg>
+      <svg class="c br"><use href="#deco-corner-sm"/></svg>
+    </div>
+  </div>
+  <figcaption>The Cairngorms, dawn · Aston Martin DB12 in Hunter</figcaption>
+</figure>
+
+<article class="prose">
+  <p>The most useful thing one can say about a long drive is that it should be done badly the first time. The route will be wrong, the luggage too much, the hotel chosen too early in the week. None of this matters. The point of the long drive is that, at the end of it, you have one — a thing fixed in memory, which can be polished later, but never replaced.</p>
+  <p>I had three days. London on the Friday, Inverness on the Sunday, and in between — eleven hundred miles of road that the satellite navigation, very politely, kept asking me to skip. The car was a DB12, finished in a green so dark it looked black in any light short of full sun. The luggage was, predictably, too much.</p>
+
+  <h2>I. The first leg</h2>
+  <p>One leaves London by way of the A1 — which is, in the house's view, the only civilised way to leave the south. The early Sunday traffic from Mill Hill thins by Welwyn, and by Peterborough one is alone with the road and a strong coffee. The crossing of the Trent at Newark is, for the moment at least, the boundary of the south.</p>
+  <p>From there, the route is straightforward only if one is in a hurry. The A1 north to York is, for the most part, an unbroken motorway through farmland. It is not unpleasant. But to take the A1 the whole way is to miss the point of the drive entirely, and I had no intention of doing that.</p>
+
+  <blockquote>"A road that has been there since the Romans put it there is rarely a bad one."</blockquote>
+
+  <p>So I left the motorway at Wetherby, took the B-roads west into the Dales, and stopped for an hour at the parish church at Aysgarth, above the Falls. The DB12 is the kind of car that asks you to stop. It is not a car for the unbroken sprint; it is for the long, considered transit, with stops, with petrol-station coffee, with — at some point on a Saturday afternoon — a pint at a pub one had not planned to find.</p>
+
+  <h2>II. The middle</h2>
+  <p>York to Hexham by way of the Yorkshire Dales is a four-hour drive. By motorway it is two. The four hours are worth twice the two, and at the end of them there is a town which still manages to feel like a small village with a particularly good abbey.</p>
+  <p>It is, I think, important to note: the DB12 is not a fast car in the way the McLaren or the 296 is fast. It is a fast car in the way a well-trained horse is fast. There is enormous capability, and a willingness to deliver it, but the way it is delivered is its own kind of pleasure. It rewards the long approach, the considered overtake, the long, unforced glide between corners.</p>
+
+  <figure>
+    <div class="frame"><img src="images/blog-2.png" alt="DB12 at dusk"/></div>
+    <figcaption>The Borders, dusk · DB12</figcaption>
+  </figure>
+
+  <p class="pullquote">"The point of the long drive is that, at the end of it, you have one."</p>
+
+  <h2>III. The last morning</h2>
+  <p>The A93 over the Cairnwell is the route I would recommend to anyone with a free Sunday and an Aston Martin. It is not the steepest pass in Britain, nor the most photographed; that distinction belongs to Hardknott, which is so narrow and so steep that it has rather lost its purpose for any car wider than a Caterham. The Cairnwell is quieter, longer, and ends, very satisfyingly, in the Cairngorms.</p>
+  <p>I crested the pass at six in the morning. There was nobody else on the road. The DB12 was warm by then, and the V8 settled into its long, civilised hum. Ben Macdui was to the north, snow on the top in May, and looked entirely indifferent to the whole exercise — as is its habit.</p>
+  <p>One stops, of course, for the photograph. One does not really need to, but one stops. The car was filthy by then; the wheels were grey with the dust of three counties. It looked exactly as it ought to look.</p>
+
+  <h2>IV. A note on the return</h2>
+  <p>I drove back two days later, by the M6, in nine hours straight. This is also part of the point. The long way is taken once. The return is the practical journey — the espresso at Tebay, the M6 toll at five, dinner in London by half past nine. Both are necessary. One is a discipline; the other is a memory.</p>
+  <p>The DB12 was returned to the house on Tuesday morning, by which point I had already started drafting the route for the next one.</p>
+</article>
+
+<div class="author-strip">
+  <div class="avatar">A.</div>
+  <div class="info">
+    <div class="name">A. Marleigh-Vaux</div>
+    <p class="bio">Founder, Elysium. Lives between Mayfair and the Cotswolds, drives most things, recommends very little. Writes here when the road has been good.</p>
+  </div>
+</div>
+
+<!-- More posts -->
+<section class="more" data-screen-label="More posts">
+  <div class="head">
+    <span class="eyebrow">From the journal</span>
+    <h2 class="display">Other pieces.</h2>
+  </div>
+  <div class="more-grid">
+    <a class="more-card" href="blog-post.html">
+      <div class="cover"><img src="images/blog-3.png" alt=""/></div>
+      <h3>On the last naturally-aspirated V10.</h3>
+      <div class="topic">Marques · 7 min</div>
+    </a>
+    <a class="more-card" href="blog-post.html">
+      <div class="cover"><img src="images/blog-4.png" alt=""/></div>
+      <h3>The B660, by way of Lavenham.</h3>
+      <div class="topic">Roads · 6 min</div>
+    </a>
+    <a class="more-card" href="blog-post.html">
+      <div class="cover"><img src="images/blog-5.png" alt=""/></div>
+      <h3>How to arrive — quietly, well.</h3>
+      <div class="topic">Manners · 5 min</div>
+    </a>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+<script src="partials.js"></script>
+<script>mountPartials('blog');</script>
+</body>
+</html>

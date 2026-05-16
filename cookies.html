@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cookies — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="legal.css" />
+<style>
+  .cookie-table{
+    width:100%;margin:24px 0;border-collapse:collapse;
+    border-top:1px solid var(--gold-line);
+  }
+  .cookie-table th, .cookie-table td{
+    padding:18px 14px;text-align:left;font-size:13px;line-height:1.55;
+    border-bottom:1px solid var(--gold-line);vertical-align:top;
+  }
+  .cookie-table th{
+    font-family:var(--sans);font-size:10px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold);font-weight:400;
+  }
+  .cookie-table td{color:rgba(242,239,233,.78)}
+  .cookie-table td:first-child{font-family:var(--serif);font-size:16px;color:var(--ivory)}
+  @media (max-width:640px){
+    .cookie-table th, .cookie-table td{font-size:12px;padding:14px 8px}
+    .cookie-table td:first-child{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<main class="legal" data-screen-label="Cookies">
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1><em>Cookies.</em></h1>
+    <p class="lede">A short, transparent note on the cookies we use on this site, and the choices you have. We keep the list deliberately small.</p>
+    <div class="updated">Last updated · 14 April 2026</div>
+
+    <article>
+      <h2><span class="num">I.</span>What is a cookie</h2>
+      <p>A cookie is a small text file placed on your device by a website. We use a handful of them — strictly necessary for the booking forms and the navigation — and a single first-party analytics cookie so that we know which pages are read and which are quietly ignored. We do not use advertising cookies, third-party trackers, social-media pixels or fingerprinting.</p>
+
+      <h2><span class="num">II.</span>The list, in full</h2>
+      <table class="cookie-table">
+        <thead>
+          <tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Party</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>elysium_session</td>
+            <td>Holds the state of any booking, enquiry or member-login form during your visit.</td>
+            <td>Session</td>
+            <td>First-party</td>
+          </tr>
+          <tr>
+            <td>elysium_csrf</td>
+            <td>Prevents cross-site request forgery on form submissions. Required.</td>
+            <td>Session</td>
+            <td>First-party</td>
+          </tr>
+          <tr>
+            <td>elysium_consent</td>
+            <td>Stores your cookie preferences so that we do not ask again.</td>
+            <td>12 months</td>
+            <td>First-party</td>
+          </tr>
+          <tr>
+            <td>elysium_analytics</td>
+            <td>Counts unique page reads, anonymously. We do not link it to your account.</td>
+            <td>12 months</td>
+            <td>First-party</td>
+          </tr>
+          <tr>
+            <td>stripe_*</td>
+            <td>Used by our payment processor Stripe to detect fraud during card pre-authorisation.</td>
+            <td>30 days</td>
+            <td>Third-party</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2><span class="num">III.</span>Your choices</h2>
+      <p>The strictly necessary cookies cannot be switched off. The analytics cookie can be disabled at any time from the small banner that appears on your first visit, or by writing to <a href="mailto:privacy@elysium.co">privacy@elysium.co</a>. Most browsers also allow you to manage cookies directly — see, for example, <a href="https://support.apple.com/safari/cookies">Safari</a>, <a href="https://support.google.com/chrome/answer/95647">Chrome</a> or <a href="https://support.mozilla.org/products/firefox/cookies">Firefox</a>.</p>
+
+      <h2><span class="num">IV.</span>Changes to this policy</h2>
+      <p>If we ever add a cookie to this site, we will update this list before that cookie is set. Material changes will be flagged at the top of the page.</p>
+
+      <div class="info-box">
+        <h3>Questions?</h3>
+        <p>Write to <a href="mailto:privacy@elysium.co">privacy@elysium.co</a>. We aim to reply within five working days.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<section class="legal-other">
+  <div class="wrap">
+    <span class="eyebrow">Other legal pages</span>
+    <div class="grid">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms of hire</a>
+      <a href="cookies.html" class="active">Cookies</a>
+      <a href="modern-slavery.html">Modern slavery</a>
+      <a href="imprint.html">Imprint</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+<script src="partials.js"></script>
+<script>mountPartials('legal');</script>
+</body>
+</html>

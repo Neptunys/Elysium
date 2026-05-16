@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — Elysium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body{background:#171717}
+
+  .c-hero{padding:200px 56px 60px;text-align:center;max-width:980px;margin:0 auto}
+  .c-hero .eyebrow{display:block;margin-bottom:18px}
+  .c-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(56px,7.4vw,128px);letter-spacing:.04em;line-height:1;color:var(--ivory)}
+  .c-hero h1 em{font-style:italic;color:var(--gold)}
+  .c-hero .body{margin:36px auto 0;max-width:560px}
+
+  /* Layout */
+  .c-section{padding:80px 56px 140px}
+  .c-wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:96px;align-items:start}
+
+  /* Left — form */
+  .c-form{
+    background:#1c1c1c;padding:56px 48px;
+    border:1px solid var(--gold-faint);position:relative;
+  }
+  .c-form::before,.c-form::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold)}
+  .c-form::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+  .c-form::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+  .c-form h2{font-family:var(--serif);font-weight:300;font-size:36px;letter-spacing:.02em;line-height:1.1;color:var(--ivory);margin-bottom:8px}
+  .c-form .sub{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:36px}
+  .c-form .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .c-form .field{display:flex;flex-direction:column;gap:10px}
+  .c-form .field.full{grid-column:1/-1}
+  .c-form label{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .c-form input,.c-form select,.c-form textarea{
+    background:transparent;border:0;border-bottom:1px solid var(--gold-line);
+    padding:10px 0 12px;color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:15px;
+    outline:none;appearance:none;resize:vertical;
+  }
+  .c-form input:focus,.c-form select:focus,.c-form textarea:focus{border-bottom-color:var(--gold)}
+  .c-form select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23CBA66A' stroke-width='1' fill='none'/></svg>");background-repeat:no-repeat;background-position:right .25rem center;padding-right:20px}
+  .c-form select option{background:#171717;color:var(--ivory)}
+  .c-form textarea{min-height:120px}
+  .c-form .actions{margin-top:40px;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--gold-faint);gap:24px;flex-wrap:wrap}
+  .c-form .hint{font-size:11px;letter-spacing:.18em;color:rgba(242,239,233,.55)}
+  .c-form .confirmation{display:none;text-align:center;padding-top:24px}
+  .c-form .confirmation.show{display:block}
+
+  /* Right — details */
+  .c-detail h3{font-family:var(--serif);font-weight:300;font-size:28px;letter-spacing:.02em;color:var(--ivory);margin-bottom:18px;line-height:1.2}
+  .c-detail h3::before{content:"";display:block;width:36px;height:1px;background:var(--gold);margin-bottom:14px}
+  .c-detail p, .c-detail a{font-size:14px;line-height:1.85;color:rgba(242,239,233,.78)}
+  .c-detail a:hover{color:var(--gold)}
+  .c-detail + .c-detail{margin-top:48px}
+
+  /* Houses grid */
+  .houses{padding:60px 56px 140px;background:#171717;border-top:1px solid var(--gold-faint)}
+  .houses .head{margin-bottom:60px}
+  .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1440px;margin:0 auto}
+  .house{
+    padding:36px 28px;text-align:center;
+    border:1px solid var(--gold-faint);position:relative;
+  }
+  .house::before,.house::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+  .house::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .house::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .house .city{font-family:var(--serif);font-size:32px;letter-spacing:.06em;color:var(--ivory);line-height:1}
+  .house .country{margin-top:6px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+  .house .addr{margin-top:24px;font-size:13px;color:rgba(242,239,233,.65);line-height:1.7}
+  .house .ph{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold);letter-spacing:.04em}
+  .house .hours{margin-top:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,239,233,.45)}
+
+  /* Press strip */
+  .press{padding:120px 56px;background:#171717}
+  .press .wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .press-card{
+    padding:36px 32px;background:#1c1c1c;border:1px solid var(--gold-faint);position:relative;
+  }
+  .press-card::before,.press-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+  .press-card::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .press-card::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .press-card h4{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:400}
+  .press-card .name{font-family:var(--serif);font-size:24px;letter-spacing:.04em;color:var(--ivory);margin-bottom:8px}
+  .press-card p{font-size:13px;color:rgba(242,239,233,.68);line-height:1.7}
+  .press-card .mail{margin-top:18px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:16px;display:inline-block}
+
+  @media (max-width:1100px){
+    .c-wrap{grid-template-columns:1fr;gap:64px}
+    .c-form{padding:48px 32px}
+    .c-form .field-grid{grid-template-columns:1fr}
+    .h-grid{grid-template-columns:repeat(2,1fr)}
+    .press .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .c-hero{padding:140px 22px 32px}
+    .c-section{padding:60px 22px 100px}
+    .h-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div id="nav-host"></div>
+
+<header class="c-hero" data-screen-label="Contact hero">
+  <span class="eyebrow">In confidence</span>
+  <h1>A note to the <em>house.</em></h1>
+  <p class="body">A short message will reach a specialist within the hour. Please be unhurried — there is no form, no template, no automatic reply.</p>
+</header>
+
+<section class="c-section" data-screen-label="Contact form">
+  <div class="c-wrap">
+    <form class="c-form" id="contact-form" autocomplete="off">
+      <h2>Write to us.</h2>
+      <div class="sub">— A specialist will reply within the hour</div>
+      <div class="field-grid">
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="As preferred" required/></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@domain.com" required/></div>
+        <div class="field"><label for="phone">Telephone</label><input id="phone" type="tel" placeholder="+44 …"/></div>
+        <div class="field"><label for="topic">Subject</label>
+          <select id="topic" required>
+            <option value="">Select a subject</option>
+            <option>A reservation</option>
+            <option>Membership enquiry</option>
+            <option>Daily rental</option>
+            <option>An event or partnership</option>
+            <option>Press</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="city">Preferred house</label>
+          <select id="city">
+            <option>London — Mayfair</option>
+            <option>Cotswolds — Daylesford</option>
+            <option>Edinburgh — New Town</option>
+            <option>Bath — Royal Crescent</option>
+          </select>
+        </div>
+        <div class="field"><label for="when">Approximate date</label><input id="when" type="date"/></div>
+        <div class="field full"><label for="msg">Your message</label><textarea id="msg" placeholder="Tell us what you have in mind. We will treat your reply in confidence." required></textarea></div>
+      </div>
+      <div class="actions">
+        <span class="hint">All correspondence is held in strict confidence.</span>
+        <button class="btn-solid" type="submit">Send to the house
+          <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+      </div>
+      <div class="confirmation" id="contact-confirm">
+        <div class="display" style="font-size:32px;color:var(--gold);margin-bottom:12px">Sent.</div>
+        <p class="body">Your note has reached the house. A specialist will be in touch within the hour, in confidence.</p>
+      </div>
+    </form>
+
+    <div>
+      <div class="c-detail">
+        <h3>By telephone</h3>
+        <p>The concierge line is open twenty-four hours, every day.</p>
+        <p><a href="tel:+442070000000" style="font-family:var(--serif);font-size:22px;color:var(--gold)">+44 20 7000 0000</a></p>
+      </div>
+      <div class="c-detail">
+        <h3>By post</h3>
+        <p>Elysium Motorcars Ltd.<br/>14 Mount Street<br/>Mayfair, London W1K 2RA<br/>United Kingdom</p>
+      </div>
+      <div class="c-detail">
+        <h3>By electronic mail</h3>
+        <p><a href="mailto:concierge@elysium.co">concierge@elysium.co</a> — for reservations &amp; membership.<br/>
+        <a href="mailto:press@elysium.co">press@elysium.co</a> — for press &amp; partnerships.<br/>
+        <a href="mailto:founder@elysium.co">founder@elysium.co</a> — read personally.</p>
+      </div>
+      <div class="c-detail">
+        <h3>Visits</h3>
+        <p>The Mount Street house is open to members and prospective members by appointment, Tuesday through Saturday. Champagne is poured at four.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Houses -->
+<section class="houses" data-screen-label="Houses">
+  <div class="head">
+    <span class="eyebrow">The Houses</span>
+    <h2 class="display">Four addresses. One country.</h2>
+  </div>
+  <div class="h-grid">
+    <div class="house">
+      <div class="city">London</div>
+      <div class="country">Mayfair · W1</div>
+      <p class="addr">14 Mount Street<br/>W1K 2RA</p>
+      <div class="ph">+44 20 7000 0000</div>
+      <div class="hours">Tue–Sat · 10–19h</div>
+    </div>
+    <div class="house">
+      <div class="city">Cotswolds</div>
+      <div class="country">Daylesford · GL56</div>
+      <p class="addr">The Old Forge<br/>Daylesford, GL56 0YG</p>
+      <div class="ph">+44 1608 731 100</div>
+      <div class="hours">By appointment</div>
+    </div>
+    <div class="house">
+      <div class="city">Edinburgh</div>
+      <div class="country">New Town · EH2</div>
+      <p class="addr">62 George Street<br/>Edinburgh, EH2 2LR</p>
+      <div class="ph">+44 131 200 0000</div>
+      <div class="hours">Tue–Sat · 10–19h</div>
+    </div>
+    <div class="house">
+      <div class="city">Bath</div>
+      <div class="country">Royal Crescent · BA1</div>
+      <p class="addr">7 Royal Crescent<br/>Bath, BA1 2LR</p>
+      <div class="ph">+44 1225 700 700</div>
+      <div class="hours">By appointment</div>
+    </div>
+  </div>
+</section>
+
+<!-- Press / partnerships -->
+<section class="press" data-screen-label="Press">
+  <div class="wrap">
+    <div class="press-card">
+      <h4>Press</h4>
+      <div class="name">Editorial enquiries</div>
+      <p>For publication, broadcast, and editorial photography. We respond to credentialed press within twenty-four hours.</p>
+      <a class="mail" href="mailto:press@elysium.co">press@elysium.co</a>
+    </div>
+    <div class="press-card">
+      <h4>Partnerships</h4>
+      <div class="name">Houses &amp; ateliers</div>
+      <p>For ateliers, members' clubs, marque events, and discreet collaborations. The shorter the proposal, the more likely we are to read it twice.</p>
+      <a class="mail" href="mailto:partnerships@elysium.co">partnerships@elysium.co</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-host"></div>
+
+<script src="partials.js"></script>
+<script>
+mountPartials('contact');
+const f = document.getElementById('contact-form');
+const c = document.getElementById('contact-confirm');
+f.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  c.classList.add('show');
+  f.querySelector('.field-grid').style.opacity='.3';
+  f.querySelector('.actions').style.display='none';
+});
+</script>
+</body>
+</html>

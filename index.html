@@ -44,24 +44,28 @@
     width:1px;height:36px;background:var(--gold);
   }
 
-  /* Perks — membership experience (ivory) */
-  .perks .grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-    border-top:1px solid rgba(138,106,54,.32);border-bottom:1px solid rgba(138,106,54,.32);
-    margin-bottom:64px;
+  /* Pillars — 4 service cards */
+  .pillars .head{margin-bottom:64px}
+  .pillars .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto;
   }
-  .perks{background:#171717}
-  .perk{
-    padding:56px 36px;text-align:center;border-left:1px solid rgba(138,106,54,.32);
-    display:flex;flex-direction:column;align-items:center;gap:22px;
-    transition:background .35s ease;
+  .pillar{
+    position:relative;padding:48px 28px 36px;text-align:center;
+    border:1px solid var(--gold-faint);background:#1c1c1c;
+    transition:border-color .35s, background .35s;
   }
-  .perk:first-child{border-left:0}
-  .perk:hover{background:rgba(138,106,54,.06)}
-  .perk svg.icon{width:48px;height:48px;color:#8a6a36;stroke-width:1.2}
-  .perk .title{font-family:var(--serif);font-size:20px;letter-spacing:.04em;line-height:1.2;color:var(--ivory);white-space:nowrap}
-  .perk .desc{font-size:12px;letter-spacing:.04em;color:rgba(242,239,233,.6);max-width:200px;line-height:1.75;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .perks .cta-row{display:flex;justify-content:center}
+  .pillar::before,.pillar::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+  .pillar::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+  .pillar::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+  .pillar:hover{border-color:var(--gold);background:#1f1c15}
+  .pillar svg.icon{width:42px;height:42px;color:var(--gold)}
+  .pillar .roman{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;margin-top:14px;letter-spacing:.14em}
+  .pillar h3{font-family:var(--serif);font-weight:300;font-size:28px;letter-spacing:.04em;color:var(--ivory);margin-top:10px;line-height:1.1}
+  .pillar p{margin-top:14px;font-size:13px;line-height:1.7;color:rgba(242,239,233,.65)}
+  .pillar .more{
+    margin-top:22px;display:inline-block;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);
+    border-bottom:1px solid var(--gold-line);padding-bottom:4px;
+  }
 
   /* Fleet teaser */
   .fleet-teaser{background:#111111;overflow:hidden;position:relative}
@@ -189,27 +193,21 @@
   }
 
   @media (max-width:1100px){
-    .perks .grid{grid-template-columns:repeat(2,1fr)}
+    .pillars .grid{grid-template-columns:repeat(2,1fr)}
     .teaser-grid{grid-template-columns:repeat(2,1fr)}
-    .perk:nth-child(3){border-left:0;border-top:1px solid var(--gold-line)}
-    .perk:nth-child(4){border-top:1px solid var(--gold-line)}
     .app-download .container{grid-template-columns:1fr;gap:44px}
     .app-visual{max-width:620px;margin:0 auto;justify-content:center}
     .reserve-strip{padding:100px 32px}
     .newsletter-wrap{padding:0}
   }
   @media (max-width:640px){
-    .perks .grid{grid-template-columns:1fr}
+    .pillars .grid{grid-template-columns:1fr}
     .teaser-grid{grid-template-columns:repeat(2,1fr);gap:12px}
     .perk{border-left:0 !important;border-top:1px solid var(--gold-line)}
     .perk:first-child{border-top:0}
     .app-download .container{gap:26px}
     .app-visual{order:-1;max-width:360px;margin:0 auto 10px}
     .app-download h2{font-size:clamp(28px,10vw,44px);line-height:1.14}
-    .app-perk{grid-template-columns:36px 1fr;gap:12px}
-    .app-perk .icon-wrap{width:36px;height:36px}
-    .app-perk .title{letter-spacing:.16em}
-    .app-perk .desc{font-size:12px;line-height:1.55;max-height:none;opacity:1}
     .store-row{gap:10px;margin-top:24px}
     .store-badge img{height:40px}
     .reserve-strip{padding:72px 22px}
@@ -304,43 +302,43 @@
   </div>
 </section>
 
-<!-- ════ PERKS / MEMBERSHIP EXPERIENCE ════ -->
-<section class="perks" data-screen-label="Perks">
-  <div class="container">
-    <div class="head">
-      <span class="eyebrow">The Elysium Standard</span>
-      <h2 class="display">Some cars are rented. Others are experienced.</h2>
-      <svg style="width:48px;height:8px;color:var(--gold);margin-top:8px"><use href="#rule-orn"/></svg>
-    </div>
+<!-- ════ PILLARS ════ -->
+<section class="pillars" data-screen-label="Pillars">
+  <div class="head">
+    <span class="eyebrow">The House</span>
+    <h2 class="display">Four ways to&nbsp;arrive.</h2>
+    <p class="body">A small, fastidiously kept stable — and the services to put a motorcar at your door, kerbside, by name.</p>
+  </div>
 
-    <div class="grid">
-      <div class="perk">
-        <svg class="icon"><use href="#icon-key"/></svg>
-        <div class="title">Hand Delivery</div>
-        <p class="desc">Your motorcar is brought to you — kerbside, courtyard, or hotel forecourt.</p>
-      </div>
-      <div class="perk">
-        <svg class="icon"><use href="#icon-fleet"/></svg>
-        <div class="title">Curated Fleet</div>
-        <p class="desc">A fastidiously kept roster of the world's most desired marques.</p>
-      </div>
-      <div class="perk">
-        <svg class="icon"><use href="#icon-concierge"/></svg>
-        <div class="title">Concierge at Hand</div>
-        <p class="desc">Reservations, ateliers, drivers' clubs — quietly arranged at any hour.</p>
-      </div>
-      <div class="perk">
-        <svg class="icon"><use href="#icon-route"/></svg>
-        <div class="title">Composed Routes</div>
-        <p class="desc">Private itineraries plotted by our drivers — from Mayfair to the Riviera.</p>
-      </div>
-    </div>
-
-    <div class="cta-row">
-      <a class="btn-solid" href="membership.html">Discover Membership
-        <svg viewBox="0 0 36 8" fill="none"><path d="M0 4 L34 4 M28 1 L34 4 L28 7" stroke="currentColor" stroke-width="1"/></svg>
-      </a>
-    </div>
+  <div class="grid">
+    <a class="pillar" href="fleet.html">
+      <svg class="icon"><use href="#icon-fleet"/></svg>
+      <div class="roman">— I —</div>
+      <h3>The Fleet</h3>
+      <p>Sixteen motorcars in private rotation — supercars, hypercars, grand tourers, and one or two SUVs.</p>
+      <span class="more">View collection →</span>
+    </a>
+    <a class="pillar" href="rental.html">
+      <svg class="icon"><use href="#icon-key"/></svg>
+      <div class="roman">— II —</div>
+      <h3>Rental &amp; Lease</h3>
+      <p>By the day, the weekend, or the month. Delivered kerbside, full tank, single owner.</p>
+      <span class="more">Request a motorcar →</span>
+    </a>
+    <a class="pillar" href="membership.html">
+      <svg class="icon"><use href="#icon-bespoke"/></svg>
+      <div class="roman">— III —</div>
+      <h3>Membership</h3>
+      <p>A private list, kept short. Reserved keys, a concierge line, and an annual evening at the house.</p>
+      <span class="more">The membership →</span>
+    </a>
+    <a class="pillar" href="events.html">
+      <svg class="icon"><use href="#icon-champagne"/></svg>
+      <div class="roman">— IV —</div>
+      <h3>Events</h3>
+      <p>Concours dinners, expeditions, the annual <em>Grand Soirée</em>. By invitation only.</p>
+      <span class="more">This season's diary →</span>
+    </a>
   </div>
 </section>
 
